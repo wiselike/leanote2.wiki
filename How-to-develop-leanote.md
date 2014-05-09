@@ -2,13 +2,13 @@
 
 Install golang and set the `GOPATH` environment variable
 
-# Install revel
+## Install revel
 ```
 $> go get github.com/revel/revel
 $> go get github.com/revel/cmd/revel
 ```
 
-# Get leanote
+## Get leanote
 ```
 $> go get github.com/leanote/leanote/app
 ```
