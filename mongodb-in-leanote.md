@@ -1,18 +1,18 @@
-# Install mongodb
+## Install mongodb
 
 see http://www.mongodb.org to install mongodb first.
 
-# export initial data to mongodb
+## Inport initial data to mongodb
 
 ```
 $> mongod
 
-open another terminal and 
+Open another terminal and 
 
-$> mongorestore -h localhost -d leanote --directoryperdb path_to_leante/mongodb_backup/leanote_install_data
+$> mongorestore -h localhost -d leanote --directoryperdb PATH_TO_LEANOTE/mongodb_backup/leanote_install_data
 ```
 
-# set user and password
+## Set user and password
 
 ```
 $> mongo
@@ -22,5 +22,5 @@ $> mongo
 > db.auth("root", "root123");
 ```
 
-# config app/app.conf
-put the mongodb configuration into app/app.conf
+# Config app/app.conf
+Put the mongodb configuration into app/app.conf
