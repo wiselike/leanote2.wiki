@@ -1,26 +1,30 @@
-# install golang
+## Install golang
 
-install golang and set GOPATH
+Install golang and set the `GOPATH` environment variable
 
-# install revel
-* go get github.com/revel/revel
-* go get github.com/revel/cmd/revel
-
-# get leanote
-* go get github.com/leanote/leanote/app
-
-# build/run leanote via revel
-
-now you can modify leanote source and build/run with revel
-
+# Install revel
 ```
-revel run github.com/leanote/leanote
+$> go get github.com/revel/revel
+$> go get github.com/revel/cmd/revel
 ```
 
-# develop leanote with eclipse
+# Get leanote
+```
+$> go get github.com/leanote/leanote/app
+```
 
-firstly, you must install goclipse plugin.
+## Build/Run leanote via revel
 
-leanote is already a eclipse project, just import it to eclipse to modify it.
+Now you can modify the leanote source and build/run using `revel`
 
-tips: you may make a link leanote/src to leanote/app. src is goclipse's default source code directory. 
+```
+$> revel run github.com/leanote/leanote
+```
+
+## Develop leanote with eclipse
+
+Firstly, you must install `goclipse plugin`.
+
+Leanote is already a eclipse project, just import it to eclipse to modify it.
+
+Tips: you may make a link leanote/src to leanote/app. src is goclipse's default source code directory. 
