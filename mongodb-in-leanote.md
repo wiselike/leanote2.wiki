@@ -22,5 +22,5 @@ $> mongo
 > db.auth("root", "root123");
 ```
 
-# Config app/app.conf
+## Config app/app.conf
 Put the mongodb configuration into app/app.conf
