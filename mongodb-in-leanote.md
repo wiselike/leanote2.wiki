@@ -1,4 +1,4 @@
-# install mongodb
+# Install mongodb
 
 see http://www.mongodb.org to install mongodb first.
 
