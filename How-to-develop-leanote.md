@@ -30,8 +30,8 @@ $> revel run github.com/leanote/leanote
 
 ## Develop leanote with eclipse
 
-Firstly, you must install `goclipse plugin`.
+Firstly, you should install `goclipse plugin`.
 
 Leanote is already a eclipse project, just import it to eclipse to modify it.
 
-Tips: you may make a link leanote/src to leanote/app. src is goclipse's default source code directory. 
+Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse's default source code directory. 
