@@ -9,7 +9,7 @@ leanote/app/
     view 视图
 ```
 
-## controller 控制器
+## Controller 控制器
 ```
 init.go 初始化方法, 注入service
 
@@ -31,7 +31,7 @@ BlogController.go 博客
 FileController.go 文件上传, 现只有图片上传
 ```
 
-## service 服务
+## Service 服务
 leanote的服务相当于php mvc的model. 服务之间可相互调用, 但服务是根据功能来划分的, 而不是根据数据表(model)
 ```
 init.go 初始化, 注入各个service
@@ -53,3 +53,29 @@ BlogService.go 博客
 
 SuggestionService.go 建议(已废弃)
 ```
+
+## leanote db
+
+在db/目录下只有一个文件 Mgo.go.
+* 包含表的Collection对象, 在leanote启动时会实例化所有表的Collection对象. 如
+```
+NoteContents = Session.DB(dbname).C("note_contents")
+NoteContentHistories = Session.DB(dbname).C("note_content_histories")
+```
+* 包含处理数据的公用方法, 如
+```
+func Insert(collection *mgo.Collection, i interface{}) bool {
+	err := collection.Insert(i)
+	return Err(err)
+}
+
+// 适合一条记录全部更新
+func Update(collection *mgo.Collection, query interface{}, i interface{}) bool {
+	err := collection.Update(query, i)
+	return Err(err)
+}
+func Upsert(collection *mgo.Collection, query interface{}, i interface{}) bool {
+	_, err := collection.Upsert(query, i)
+	return Err(err)
+}
+``` 
