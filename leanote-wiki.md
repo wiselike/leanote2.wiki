@@ -1,3 +1,0 @@
-* [Install Mongodb](https://github.com/leanote/leanote/wiki/Install-Mongodb)
-* [How to develop leanote 如何开发leanote](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-如何开发leanote)
-* [Leanote source leanote源码导读](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
