@@ -54,14 +54,20 @@ BlogService.go 博客
 SuggestionService.go 建议(已废弃)
 ```
 
-## leanote db
+## Leanote db
 
 在db/目录下只有一个文件 Mgo.go.
-* 包含表的Collection对象, 在leanote启动时会实例化所有表的Collection对象. 如
+* 包含表的Collection对象, 在leanote启动时会连接数据库, 并实例化所有表的Collection对象. 如
 ```
+// 数据库连接
+var err error
+Session, err = mgo.Dial(url)
+
+// 实例化各个Collection
 NoteContents = Session.DB(dbname).C("note_contents")
 NoteContentHistories = Session.DB(dbname).C("note_content_histories")
 ```
+
 * 包含处理数据的公用方法, 如
 ```
 func Insert(collection *mgo.Collection, i interface{}) bool {
@@ -79,3 +85,13 @@ func Upsert(collection *mgo.Collection, query interface{}, i interface{}) bool {
 	return Err(err)
 }
 ``` 
+
+## Leanote controller, service, db流程
+leanote controller处理用户的请求, 但只做请求的分发, 会处理一些用户传的参数. 但真正实现用户的请求是通过调用service来进行处理.
+
+controller的作用:
+* 接收用户的请求
+* 处理用户的参数, 构造合适的数据
+* 调用service
+
+service之间可相互调用, service其实就是数据库的操作, 是通过db来完成的.
