@@ -90,6 +90,7 @@ func Upsert(collection *mgo.Collection, query interface{}, i interface{}) bool {
 leanote controller处理用户的请求, 但只做请求的分发, 会处理一些用户传的参数. 但真正实现用户的请求是通过调用service来进行处理.
 
 controller的作用:
+
 * 接收用户的请求
 * 处理用户的参数, 构造合适的数据
 * 调用service
