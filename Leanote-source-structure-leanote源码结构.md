@@ -1,4 +1,4 @@
-'''
+```
 leanote/app/
     controllers 控制器
     db mongodb通用数据库访问方法
@@ -6,4 +6,4 @@ leanote/app/
     lea 能用方法
     service 服务
     view 视图
-'''
+```
