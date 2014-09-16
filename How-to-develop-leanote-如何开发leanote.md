@@ -1,6 +1,6 @@
 ## Install golang
 
-Install golang and set the `GOPATH` environment variable
+Install golang 1.3.1( or later ) and set the `GOPATH` environment variable
 
 ## Install revel
 ```
