@@ -13,7 +13,7 @@ $> go get github.com/revel/cmd/revel
 $> go get github.com/leanote/leanote/app
 ```
 
-## Install MongoDB
+## Install MongoDB & Import Data
 
 Please see: https://github.com/leanote/leanote/wiki/Install-Mongodb
 
@@ -57,7 +57,7 @@ $> go get github.com/revel/cmd/revel
 $> go get github.com/leanote/leanote/app
 ```
 
-## 安装MongoDB
+## 安装MongoDB和导入数据
 
 请查看: https://github.com/leanote/leanote/wiki/Install-Mongodb
 
