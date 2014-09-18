@@ -3,14 +3,14 @@
 Install golang 1.3.1( or later ) and set the `GOPATH` environment variable
 
 ## Install revel
-```
-$> go get github.com/revel/revel
-$> go get github.com/revel/cmd/revel
+```bash
+go get github.com/revel/revel
+go get github.com/revel/cmd/revel
 ```
 
 ## Get leanote
-```
-$> go get github.com/leanote/leanote/app
+```bash
+go get github.com/leanote/leanote/app
 ```
 
 ## Install MongoDB & Import Data
@@ -20,16 +20,16 @@ Please see: https://github.com/leanote/leanote/wiki/Install-Mongodb
 ## Build/Run leanote via revel
 
 Firstly, you should rename app.conf-default and routes-default.
-```
-$> cd PATH_TO_LEANOTE
-$> cp conf/app.conf-default conf/app.conf
-$> cp conf/routes-default conf/routes
+```bash
+# cd PATH_TO_LEANOTE
+cp conf/app.conf-default conf/app.conf
+cp conf/routes-default conf/routes
 ```
 
 Now you can modify the leanote source and build/run using `revel`
 
-```
-$> revel run github.com/leanote/leanote
+```bash
+revel run github.com/leanote/leanote
 ```
 
 ## Develop leanote with eclipse
