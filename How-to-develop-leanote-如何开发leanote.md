@@ -57,6 +57,10 @@ $> go get github.com/revel/cmd/revel
 $> go get github.com/leanote/leanote/app
 ```
 
+## 安装MongoDB
+
+请查看: https://github.com/leanote/leanote/wiki/Install-Mongodb
+
 ## 通过revel来编译并运行leanote
 
 首先, 你需要重命名app.conf-default 和 routes-default.
