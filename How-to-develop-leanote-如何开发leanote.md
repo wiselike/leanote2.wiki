@@ -13,6 +13,10 @@ $> go get github.com/revel/cmd/revel
 $> go get github.com/leanote/leanote/app
 ```
 
+## Install MongoDB
+
+Please see: https://github.com/leanote/leanote/wiki/Install-Mongodb
+
 ## Build/Run leanote via revel
 
 Firstly, you should rename app.conf-default and routes-default.
