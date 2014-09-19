@@ -1,12 +1,21 @@
 # 1. Install Golang and revel
 ```bash
 cd /tmp
-if [ $(arch) = 'x86_64']
+if [ $(arch) = 'x86_64']; then
     wget https://storage.googleapis.com/golang/go1.3.1.linux-amd64.tar.gz
 else
     wget https://storage.googleapis.com/golang/go1.3.1.linux-386.tar.gz
-endif
+fi
 sudo tar -C /usr/local -xzf go*.tar.gz
+cat >> ~/.bashrc <<EOF
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/gocode
+export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
+EOF
+source ~/.bashrc
+# install revel & leanote
+go get github.com/revel/cmd/revel
+go get github.com/leanote/leanote/app
 ```
 
 # 2. [Install MongoDB on Ubuntu](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
