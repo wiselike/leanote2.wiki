@@ -122,7 +122,9 @@ OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一
 ```
 $> mongod --dbpath /home/user1/data --auth
 ```
+
 ## 配置leanote
+
 修改/home/user1/leanote/conf/app.conf, mongodb的配置一般只需要修改db.username和db.password就行了
 ```
 # mongdb
