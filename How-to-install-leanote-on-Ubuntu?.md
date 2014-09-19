@@ -1,7 +1,6 @@
-# Install Golang and revel
+# 1. Install Golang and revel
 ```bash
 cd /tmp
-
 if [ $(arch) = 'x86_64']
     wget https://storage.googleapis.com/golang/go1.3.1.linux-amd64.tar.gz
 else
@@ -10,7 +9,7 @@ endif
 sudo tar -C /usr/local -xzf go*.tar.gz
 ```
 
-# [Install MongoDB on Ubuntu](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
+# 2. [Install MongoDB on Ubuntu](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
 ```bash
 # 
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
