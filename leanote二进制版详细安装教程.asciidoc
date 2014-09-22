@@ -2,11 +2,11 @@
 
 安装步骤:
 
-* 下载leanote二进制版
-* 安装mongodb
-* 导入初始数据
-* 配置leanote
-* 运行leanote
+1. 下载leanote二进制版
+2. 安装mongodb
+3. 导入初始数据
+4. 配置leanote
+5. 运行leanote
 
 ## 下载leanote二进制版
 请下载二进制版(64位, 暂无32位, 暂无window版)
@@ -100,6 +100,14 @@ tokens
 user_blogs
 users
 ```
+
+初始数据users表中已有3个用户:
+```
+user1 username: leanote, password: abc123
+user2 username: admin, password: abc123 
+user3 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
+```
+
 OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
 ```
 # 首先切换到leanote数据库下
