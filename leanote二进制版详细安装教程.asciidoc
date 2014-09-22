@@ -11,8 +11,9 @@
 ## 下载leanote二进制版
 请下载二进制版(64位, 暂无32位, 暂无window版)
 
-* Linux: leanote-linux-v0.4.bin.tar.gz 12.5M
-* MacOS X: leanote-mac-v0.4.bin.tar.gz 12.5M
+* Linux: [leanote-linux-v0.4.bin.tar.gz](https://github.com/leanote/leanote/releases/download/0.4/leanote-linux-v0.4.bin.tar.gz)
+* MacOS X: [leanote-mac-v0.4.bin.tar.gz](https://github.com/leanote/leanote/releases/download/0.4/leanote-mac-v0.4.bin.tar.gz)
+
 
 假设将文件下载到 /home/user1下, 解压文件 
 ```
