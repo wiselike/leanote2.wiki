@@ -11,14 +11,13 @@
 ## 下载leanote二进制版
 请下载二进制版(64位, 暂无32位, 暂无window版)
 
-* Linux: [leanote-linux-v0.4.bin.tar.gz](https://github.com/leanote/leanote/releases/download/0.4/leanote-linux-v0.4.bin.tar.gz)
-* MacOS X: [leanote-mac-v0.4.bin.tar.gz](https://github.com/leanote/leanote/releases/download/0.4/leanote-mac-v0.4.bin.tar.gz)
-
+* Linux: [leanote-linux-x86_64.v1.0-beta.bin.tar.gz](https://github.com/leanote/leanote/releases/download/1.0-beta/leanote-linux-x86_64.v1.0-beta.bin.tar.gz)
+* MacOS X: [leanote-mac-x86_64.v1.0-beta.bin.tar.gz](https://github.com/leanote/leanote/releases/download/1.0-beta/leanote-mac-x86_64.v1.0-beta.bin.tar.gz)
 
 假设将文件下载到 /home/user1下, 解压文件 
 ```
 $> cd /home/user1
-$> tar -xvzf leanote-linux-v0.4.bin.tar.gz
+$> tar -xvzf leanote-linux-x86_64.v1.0-beta.bin.tar.gz
 ```
 此时在/home/user1目录下有leanote目录, 可以看看里面有什么:
 ```
@@ -102,10 +101,9 @@ user_blogs
 users
 ```
 
-初始数据users表中已有3个用户:
+初始数据users表中已有2个用户:
 ```
-user1 username: leanote, password: abc123
-user2 username: admin, password: abc123 
+user2 username: admin, password: abc123 (管理员, 只有该用户才有权管理后台)
 user3 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
 
@@ -143,6 +141,7 @@ db.dbname=leanote # required
 db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
+注意!! 还需要修改app.secret, 请随意修改一个值, 若不修改, 会有安全问题!
 
 ## 运行leanote
 
