@@ -84,7 +84,7 @@ package code.google.com/p/go.net/websocket: Get https://code.google.com/p/go/sou
 
 到http://www.mongodb.org/downloads去下载
 
-64位linux mongodb下载链接: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
+传送门: 64位linux mongodb下载链接 http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 
 下载到/home/user1下, 直接解压即可
 ```
@@ -163,7 +163,7 @@ user_blogs
 users
 ```
 
-初始数据users表中已有3个用户:
+初始数据users表中已有2个用户:
 ```
 user2 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
 user3 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
@@ -213,6 +213,14 @@ db.password=abc123 # if not exists, please leave blank
 $> revel run github.com/leanote/leanote
 ```
 恭喜你, 打开浏览器输入: localhost体验leanote吧
+
+## 如何更新leanote?
+可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
+```
+git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
+git diff tmp # 查看tmp与本地的不同
+git merge tmp # 合并到本地
+```
 
 ## 问题汇总
 ### 问题1: 
