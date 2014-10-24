@@ -215,6 +215,7 @@ $> revel run github.com/leanote/leanote
 恭喜你, 打开浏览器输入: localhost体验leanote吧
 
 ## 如何更新leanote?
+
 可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
 ```
 git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
@@ -223,6 +224,7 @@ git merge tmp # 合并到本地
 ```
 
 ## 问题汇总
+
 ### 问题1: 
 ```
 Go to /@tests to run the tests.
