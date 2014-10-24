@@ -165,8 +165,7 @@ users
 
 初始数据users表中已有3个用户:
 ```
-user1 username: leanote, password: abc123
-user2 username: admin, password: abc123 
+user2 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
 user3 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
 
@@ -207,6 +206,7 @@ db.dbname=leanote # required
 db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
+注意!! 还需要修改app.secret, 请随意修改一个值, 若不修改, 会有安全问题!
 
 ## 运行leanote
 ```
