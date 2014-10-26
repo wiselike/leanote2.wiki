@@ -82,7 +82,7 @@ package code.google.com/p/go.net/websocket: Get https://code.google.com/p/go/sou
 
 ## 安装mongodb
 
-到http://www.mongodb.org/downloads去下载
+到 http://www.mongodb.org/downloads 去下载
 
 传送门: 64位linux mongodb下载链接 http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 
