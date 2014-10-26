@@ -188,8 +188,8 @@ users
 
 初始数据users表中已有2个用户:
 ```
-user2 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
-user3 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
+user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
+user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
 
 OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
