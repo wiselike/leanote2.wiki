@@ -62,6 +62,29 @@ centos下安装git 请参考: http://www.ccvita.com/370.html
 
 ### 获取revel和leanote
 
+#### 方法1
+考虑到国内(你懂的)原因, 下载google, leanote会很慢, 此时可使用该方法.
+
+1) 下载leanote依赖包
+
+leanote已准备好的所有依赖包: http://pan.baidu.com/s/1mguVPhu 下载好后解压, 将里面的3个文件夹 github.com, code.google.com, gopkg.in 放到`/home/user1/gopackage/src`下.
+
+之后还需要运行来生成revel二进制命令
+```
+$> go get github.com/revel/cmd/revel
+```
+
+2) 下载leanote
+
+直接从github.com下下载zip包, 或使用`git clone git@github.com:leanote/leanote.git`下载, 将leanote放至 `/home/user1/gopackage/src/github.com/leanote/下`
+
+之后最好还执行下, 为避免有些依赖包没有
+```
+$> go get github.com/leanote/leanote/app
+```
+
+#### 方法2
+
 打开终端, 以下命令会下载revel和leanote及依赖包, 时间可能会有点久, 请耐心等待.
 ```
 $> go get github.com/revel/cmd/revel
@@ -69,7 +92,7 @@ $> go get github.com/leanote/leanote/app
 ```
 leanote的源码在/home/user1/gopackage/src/github.com/leanote/leanote下
 
-### 很可能遇到的问题:
+### 方法2很可能遇到的问题:
 ```
 $> go get github.com/revel/cmd/revel
 package code.google.com/p/go.net/websocket: Get https://code.google.com/p/go/source/checkout?repo=net: dial tcp 74.125.235.102:443: i/o timeout
