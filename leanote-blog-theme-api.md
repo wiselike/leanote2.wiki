@@ -5,7 +5,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 * 输出: `{{$.blogInfo.UserId}}` 表示输出`blogInfo.UserId`变量, 比如 `<span>{{$.blogInfo.UserId}}</span>`
 * 判断: `{{if $.blogInfo.OpendComment}} 为真的处理 {{else}} 为假为处理 {{end}}` 判断语句
 * range循环: `{{range $.posts}} {{.Title}} {{end}}` range循环输出所有文章标题
-* 调用函数: `{{$.post.CreatedTime|datetime}}` 使用datetime函数来模式化时间, 会输出类型 `2014-11-5 12:33:22` 数据
+* 调用函数: `{{$.post.CreatedTime|datetime}}` 使用datetime函数来模式化时间, 会输出类似 `2014-11-5 12:33:22` 的数据
 
 关于golang模板更多信息请查看 "golang模板语法帮助"
 
@@ -31,15 +31,15 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 
 ## 公用变量
 公用变量表示在每个页面都可以使用的变量.
-包括一些公用的url, 页面判断变量, $.cates 分类列表信息, $.singles 单页面列表 $.themeInfo 主题信息, $.blogInfo 博客信息, 
+包括一些公用的url, 页面判断变量, `$.cates` 分类列表信息, `$.singles` 单页面列表 `$.themeInfo` 主题信息, `$.blogInfo` 博客信息, 
 ### url 地址
 
 因为leanote支持二级域名和自定义域名, 所以url会根据用户的定义而不同, 这里假设用户设置了`http://demo.leanote.com`二级域名, 和` http://demo.com` 自定义域名, 而leanote默认的博客域名为`http://blog.leanote.com`
 
 | 变量        | 描述           | 
 | ------------- |:-------------:|
-| $.siteUrl      | 当前站点地址, 比如 http://leanote.com, http://localhost:9000 |
-| $.indexUrl     | 我的博客首页地址, 比如 http://blog.leanote.com/用户名, http://demo.leanote.com, http://demo.com, 优先级从低到高, 即如果你有自定义域名, 那么就是你的自定义域名 (下同) |
+| $.siteUrl      | 当前站点地址, 比如 `http://leanote.com`, `http://localhost:9000` |
+| $.indexUrl     | 我的博客首页地址, 比如 `http://blog.leanote.com/用户名`, `http://demo.leanote.com`, `http://demo.com`, 优先级从低到高, 即如果你有自定义域名, 那么就是你的自定义域名 (下同) |
 | $.cateUrl| 分类页url, 如 `http://blog.leanote.com/cate`, 或 `http://demo.leanote.com/cate` 或 `http://demo.com/cate`|
 | $.viewUrl | 文章详情页url, 如 `http://blog.leanote.com/view`, 或 `http://demo.leanote.com/view` 或 `http://demo.com/view` |
 | $.searchUrl| 搜索页url, 如 `http://blog.leanote.com/search/用户名` 或 `http://demo.leanote.com/search` 或 `http://demo.com/search` |
@@ -58,12 +58,13 @@ leanote还定义了一些公用的静态文件url:
 | $.commentCssUrl | 博客的分享与评论css路径 |
 | $.bootstrapCssUrl | bootstrap css 路径 |
 | $.bootstrapJsUrl | bootstrap js 路径 |
+ $.blogCommonJsUrl | blog common js 路径 |
 
-在leanote的public/blog/js目录下含有以下js, 你可以使用`/public/blog/js/xx.js` 来引用
+
+在leanote的public/blog/js目录下含有以下js, 你可以使用`/public/blog/js/xx.js` 来加载, 如` <script src="/public/blog/js/jquery-cookie-min.js"></script>`
 
 * bootstrap-dialog.min.js
 * bootstrap-hover-dropdown.js
-* common.js
 * jquery-cookie-min.js
 * jquery.qrcode.min.js
 * jsrender.js
