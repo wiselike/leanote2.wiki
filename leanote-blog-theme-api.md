@@ -11,17 +11,18 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 
 ## 模板组织结构
 
-标准的leanote主题模板组织结构如下, 其中`header.html`, `footer.html`, `paging.html`, `comment.html`这些仅供其它模板引用, 可以不需要.
+标准的leanote主题模板组织结构如下, 其中`header.html`, `footer.html`, `paging.html`, `share_comment.html`, `highlight.html` 这些仅供其它模板引用, 可以不需要.
 
 * theme.json 主题配置 [必须]
 * header.html 头部模板, 供其它模板引用
 * footer.html 底部模板, 供其它模板引用
 * index.html 首页 [必须]
 * cate.html 分类页 [必须]
-* view.html 文章详情页 [必须]
+* post.html 文章详情页 [必须]
 * archive.html 归档页 [必须]
 * single.html 单页 [必须]
-* comment.html 评论页, 供view.html引用
+* share_comment.html 分享与评论页, 供post.html引用
+* highlight.html 代码高亮页, 供其它页面引用, index, cate, search, tag_posts, view
 * paging.html 分页, 供其它模板引用
 * tags.html 标签列表页 [必须]
 * tag_posts.html 标签文章页 [必须]
@@ -31,7 +32,8 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 
 ## 公用变量
 公用变量表示在每个页面都可以使用的变量.
-包括一些公用的url, 页面判断变量, `$.cates` 分类列表信息, `$.singles` 单页面列表 `$.themeInfo` 主题信息, `$.blogInfo` 博客信息, 
+包括一些公用的url, 页面判断变量, `$.cates` 分类列表信息, `$.singles` 单页面列表 `$.themeInfo` 主题信息, `$.blogInfo` 博客信息, `$.latestPosts` 最近发表的5篇文章
+
 ### url 地址
 
 因为leanote支持二级域名和自定义域名, 所以url会根据用户的定义而不同, 这里假设用户设置了`http://demo.leanote.com`二级域名, 和` http://demo.com` 自定义域名, 而leanote默认的博客域名为`http://blog.leanote.com`
@@ -41,25 +43,38 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 | $.siteUrl      | 当前站点地址, 比如 `http://leanote.com`, `http://localhost:9000` |
 | $.indexUrl     | 我的博客首页地址, 比如 `http://blog.leanote.com/用户名`, `http://demo.leanote.com`, `http://demo.com`, 优先级从低到高, 即如果你有自定义域名, 那么就是你的自定义域名 (下同) |
 | $.cateUrl| 分类页url, 如 `http://blog.leanote.com/cate`, 或 `http://demo.leanote.com/cate` 或 `http://demo.com/cate`|
-| $.viewUrl | 文章详情页url, 如 `http://blog.leanote.com/view`, 或 `http://demo.leanote.com/view` 或 `http://demo.com/view` |
+| $.postUrl | 文章详情页url, 如 `http://blog.leanote.com/post`, 或 `http://demo.leanote.com/post` 或 `http://demo.com/post` |
 | $.searchUrl| 搜索页url, 如 `http://blog.leanote.com/search/用户名` 或 `http://demo.leanote.com/search` 或 `http://demo.com/search` |
 |$.singleUrl | 单面面url, 如 `http://blog.leanote.com/single` 或 `http://demo.leanote.com/single` 或 `http://demo.com/single` |
 |$.archiveUrl | 归档页url, 如 `http://blog.leanote.com/archive/用户名` 或 `http://demo.leanote.com/archive` 或 `http://demo.com/archive` |
 | $.tagsUrl | 标签列表页url,  如 `http://blog.leanote.com/tags/用户名` 或 `http://demo.leanote.com/tags` 或 `http://demo.com/tags` |
-| $.tagPostsUrl | 标签文章页url,  如 `http://blog.leanote.com/tag/用户名/标签名` 或 `http://demo.leanote.com/tag/标签名` 或 `http://demo.com/tag/标签名` |
+| $.tagPostsUrl | 标签文章页url,  如 `http://blog.leanote.com/tag/用户名` 或 `http://demo.leanote.com/tag` 或 `http://demo.com/tag` |
 | $.themeBaseUrl | 主题路径, 用于加载图片, css, js, 如 `/public/upload/123232/themes/32323` |
+
+** 注意 ** 
+
+上面的 `$.postUrl`, `$.searchUrl`, `$.singleUrl`, `$.cateUrl`, `$.tagPostsUrl`, `$.themeBaseUrl`是基地址, 还需要在后面加其它信息才能使用, 比如
+
+* 查看一篇文章的链接为 `{{$.posturl}}/相应的文章Id`
+* 以某关键字进行搜索时 `{{$.searchUrl}}?keywords=相应的关键字`
+* 查看某分类下的文章列表时 `{{$.cateurl}}/相应的cateId`
+* 查看某单页面时 `{{$.singleUrl}}/某单页面id`
+* 查看某标签的文章列表时 `{{$.tagPostsUrl}}/某tag`
+* 引用主题下style.css文件时 `{{$.themeBaseUrl}}/style.css`
 
 leanote还定义了一些公用的静态文件url:
 
 | 变量        | 描述           | 
 | ------------- |:-------------:|
-| $.jQueryUrl| jQuery路径|
-| $.fontAwesomeUrl| font awsome 路径 |
-| $.commentCssUrl | 博客的分享与评论css路径 |
-| $.bootstrapCssUrl | bootstrap css 路径 |
-| $.bootstrapJsUrl | bootstrap js 路径 |
- $.blogCommonJsUrl | blog common js 路径 |
-
+ $.blogCommonJsUrl | blog 公用 js 地址 |
+| $.jQueryUrl | jQuery地址(1.9.0) |
+| $.fontAwesomeUrl | font awsome 地址 |
+| $.shareCommentCssUrl | 博客的分享与评论css地址 |
+| $.shareCommentJsUrl | 博客的分享与评论js地址 |
+| $.bootstrapCssUrl | bootstrap css 地址 |
+| $.bootstrapJsUrl | bootstrap js 地址 |
+| $.prettifyJsUrl | google code prettify js 地址 |
+| $.prettifyCssUrl | google code prettify css 地址 |
 
 在leanote的public/blog/js目录下含有以下js, 你可以使用`/public/blog/js/xx.js` 来加载, 如` <script src="/public/blog/js/jquery-cookie-min.js"></script>`
 
@@ -68,7 +83,6 @@ leanote还定义了一些公用的静态文件url:
 * jquery-cookie-min.js
 * jquery.qrcode.min.js
 * jsrender.js
-* share_comment.js
 
 若你还需要其它的js, css, 你可以在主题下新建js, css, 到时只需使用 `{{$.themeBaseUrl}}/你的.js或css` 来加载就行
 
@@ -79,7 +93,7 @@ leanote还定义了一些公用的静态文件url:
 | ------------- |:-------------:|
 | $.curIsIndex| 是否在博客主页 |
 | $.curIsCate | 是否在分类页|
-| $.curIsView | 是否在文章详情页|
+| $.curIsPost | 否在文章详情页|
 | $.curIsSearch | 是否在搜索页|
 | $.curIsArchive | 是否在归档页|
 | $.curIsSingle | 是否在单页|
@@ -100,7 +114,7 @@ leanote还定义了一些公用的静态文件url:
 {{else if $.curIsTags}}
     我的标签
 {{else if $.curIsTagPosts}}
-    标签-{{$.tag}}
+    标签-{{$.curTag}}
 {{else}}
     我的博客
 {{end}}
@@ -259,10 +273,10 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 | $.pagingBaseUrl | 分页基本url|
 | $.posts| 类型是 []Post, 当前分类下的文章列表|
 
-## view.html 文章详情页
+## post.html 文章详情页
 | 变量        | 描述           | 
 | ------------- |:-------------:|
-| $.post| 类型是Post, 当前文章信息 |
+| $.post | 类型是Post, 当前文章信息 |
 | $.prePost| 类型是Post, 上一篇文章, 无Content信息|
 | $.nextPost| 类型是Post, 下一篇文章, 无Content信息|
 
