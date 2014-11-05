@@ -29,6 +29,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 * 404.html 错误页 [必须]
 * style.css 样式
 * images/ 图片文件夹
+* images/screenshot.png 主题预览图
 
 ## 公用变量
 公用变量表示在每个页面都可以使用的变量.
