@@ -330,8 +330,77 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 
 ### 模板引用
 
-### 使用函数
+一个模板可以包含其它模板, 比如在 `index.html`中
+`{{template "header.html" $}}`
 
-### if else
+**注意**
+
+这里还需要传递上下文 `$`, 不然在`header.html`中不能引用变量.
+
+### 函数函数
+有两种方法可以调用函数, 1) 管道 2) 函数调用
+
+推荐使用函数调用的方式, 比管道更容易理解.
+
+golang官方文档上很详细:
+```
+{{printf "%q" "output"}}
+	A function call. 函数调用
+{{"output" | printf "%q"}}
+	A function call whose final argument comes from the previous command. printf有两个参数, 参数1为"%q", 参数2为"output". 相当于  {{printf "%q" "output"}}
+{{printf "%q" (print "out" "put")}}
+	A parenthesized argument. 使用()来嵌套函数调用
+
+下面是更复杂的例子
+{{"put" | printf "%s%s" "out" | printf "%q"}}
+	A more elaborate call. 
+{{"output" | printf "%s" | printf "%q"}}
+	A longer chain.
+```
+
+1) 管道
+
+`{{参数1| 函数名}}`
+
+`{{$.post.CreatedTime | datetime}}`, 这里datetime是一个函数, `$.post.CreatedTime`作为其参数
+
+2) 函数调用
+
+`{{函数名 参数1 参数2 参数3}}`
+
+上面的例子也可以像函数一样这样调用 
+`{{datetime $.post.CreatedTime}}`
+
+### if else 条件判断
+if 是一个值, 这个值可以是变量(bool, string, object都行, 字符串不空为值, object不为nil为值, 值也可以是表达式.
+
+如果值是变量, 在`header.html`中有一段经典的 if else 条件判断:
+```
+<title>
+{{if $.curIsIndex}}
+    {{$.blogInfo.Title}}
+{{else if $.curIsCate}}
+    分类-{{$.curCateTitle}}
+{{else if $.curIsView}}
+    {{$.post.Title}}
+{{else if $.curIsSearch}}
+    搜索-{{$.keywords}}
+{{else if $.curIsTags}}
+    我的标签
+{{else if $.curIsTagPosts}}
+    标签-{{$.curTag}}
+{{else}}
+    我的博客
+{{end}}
+```
+
+如果值是表达式, 在`share_comment.html`中有一段复杂的例子:
+```
+{{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
+{{end}}
+```
+golang模板可以使用`eq`, `lt`, `gt`之类的来作比较, 也有`and`, `or`, 需要注意的是 `eq`, `lt`, `gt`, `and`, `or`全是函数
+
+### 使用函数
 
 ### for, range
