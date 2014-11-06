@@ -3,7 +3,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 一些最基本的用法:
 
 * 输出: `{{$.blogInfo.UserId}}` 表示输出`blogInfo.UserId`变量, 比如 `<span>{{$.blogInfo.UserId}}</span>`
-* 判断: `{{if $.blogInfo.OpendComment}} 为真的处理 {{else}} 为假为处理 {{end}}` 判断语句
+* 判断: `{{if $.blogInfo.OpendComment}} 为真的处理 {{else}} 为假为处理 {{end}}`
 * range循环: `{{range $.posts}} {{.Title}} {{end}}` range循环输出所有文章标题
 * 调用函数: `{{$.post.CreatedTime|datetime}}` 使用datetime函数来模式化时间, 会输出类似 `2014-11-5 12:33:22` 的数据
 
@@ -22,7 +22,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 * archive.html 归档页 [必须]
 * single.html 单页 [必须]
 * share_comment.html 分享与评论页, 供post.html引用
-* highlight.html 代码高亮页, 供其它页面引用, index, cate, search, tag_posts, view
+* highlight.html 代码高亮页, 供其它页面引用, index, cate, search, tag_posts, post
 * paging.html 分页, 供其它模板引用
 * tags.html 标签列表页 [必须]
 * tag_posts.html 标签文章页 [必须]
@@ -171,6 +171,7 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 ```
 {
     "Name": "leanote-elegant-ing",
+    "Desc": "一些描述, 或说明安装后还需要的工作",
     "Version": "1.0",
     "Author": "leanote.com",
     "AuthorUrl": "http://leanote.com"
