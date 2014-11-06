@@ -171,7 +171,7 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 ```
 {
     "Name": "leanote-elegant-ing",
-    "Desc": "一些描述, 或说明安装后还需要的工作",
+    "Desc": "一些描述, 或说明安装后还需要做的工作",
     "Version": "1.0",
     "Author": "leanote.com",
     "AuthorUrl": "http://leanote.com"
@@ -229,7 +229,7 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 ```
 {
     "Tag": "标签名", 
-    Count: 32 // 文章数
+    "Count": 32 // 文章数
 }
 ```
 
@@ -237,7 +237,7 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 
 主题配置采用JSON格式
 
-其中Name, Version, Author, AuthorUrl是必填项(注意首字大写)
+其中Name, Desc, Version, Author, AuthorUrl是必填项(注意首字大写)
 
 你也可以定义其它的配置, 如FriendLinks, 在模板文件使用 $.themeInfo.FriendLinks来获取值
 
@@ -249,6 +249,7 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 ```
 {
     "Name": "leanote-elegant-ing",
+    "Desc": "一些描述, 或说明安装后还需要做的的工作",
     "Version": "1.0",
     "Author": "leanote.com",
     "AuthorUrl": "http://leanote.com",
