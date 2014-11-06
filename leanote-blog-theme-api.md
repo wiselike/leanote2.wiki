@@ -347,7 +347,8 @@ golang官方文档上很详细:
 {{printf "%q" "output"}}
 	A function call. 函数调用
 {{"output" | printf "%q"}}
-	A function call whose final argument comes from the previous command. printf有两个参数, 参数1为"%q", 参数2为"output". 相当于  {{printf "%q" "output"}}
+	A function call whose final argument comes from the previous command
+        printf有两个参数, 参数1为"%q", 参数2为"output". 相当于  {{printf "%q" "output"}}
 {{printf "%q" (print "out" "put")}}
 	A parenthesized argument. 使用()来嵌套函数调用
 
@@ -383,12 +384,6 @@ if 是一个值, 这个值可以是变量(bool, string, object都行, 字符串�
     分类-{{$.curCateTitle}}
 {{else if $.curIsView}}
     {{$.post.Title}}
-{{else if $.curIsSearch}}
-    搜索-{{$.keywords}}
-{{else if $.curIsTags}}
-    我的标签
-{{else if $.curIsTagPosts}}
-    标签-{{$.curTag}}
 {{else}}
     我的博客
 {{end}}
@@ -399,8 +394,14 @@ if 是一个值, 这个值可以是变量(bool, string, object都行, 字符串�
 {{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
 {{end}}
 ```
-golang模板可以使用`eq`, `lt`, `gt`之类的来作比较, 也有`and`, `or`, 需要注意的是 `eq`, `lt`, `gt`, `and`, `or`全是函数
+golang模板可以使用`eq`, `lt`, `gt`之类的来作比较, 也有`and`, `or`, 需要注意的是 `eq`, `lt`, `gt`, `and`, `or`全是函数. 上面这个例子相当于伪代码:
 
-### 使用函数
+`if ($.blogInfo.OpenComment && $.blogInfo.CommentType == "disqus")`
 
-### for, range
+### leanote自带的自定义函数
+* blogTags 输出标签, 如  `{{blogTags $ .Tags}}`
+* datetime, date 日期时间格式化, 如 `{{$.post.UpdatedTime | datetime}} `  `{{$.post.UpdatedTime | date}} `
+* dateFormat 自定义日期时间格式化, 如 ` {{dateFormat .PublicTime "2006-01-02"}}`
+* raw 显示原生 html, 如`{{$.post.Content | raw}}`
+
+### for, range 循环
