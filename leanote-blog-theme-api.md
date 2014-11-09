@@ -108,16 +108,18 @@ leanote还定义了一些公用的静态文件url:
     {{$.blogInfo.Title}}
 {{else if $.curIsCate}}
     分类-{{$.curCateTitle}}
-{{else if $.curIsView}}
-    {{$.post.Title}}
 {{else if $.curIsSearch}}
     搜索-{{$.keywords}}
 {{else if $.curIsTags}}
     我的标签
 {{else if $.curIsTagPosts}}
     标签-{{$.curTag}}
-{{else}}
-    我的博客
+{{else if $.curIsPost}}
+    {{$.post.Title}}
+{{else if $.curIsSingle}}
+    {{$.single.Title}}
+{{else if $.curIsArchive}}
+    归档
 {{end}}
 </title>
 ```
@@ -384,7 +386,7 @@ if 是一个值, 这个值可以是变量(bool, string, object都行, 字符串�
     {{$.blogInfo.Title}}
 {{else if $.curIsCate}}
     分类-{{$.curCateTitle}}
-{{else if $.curIsView}}
+{{else if $.curIsPost}}
     {{$.post.Title}}
 {{else}}
     我的博客
