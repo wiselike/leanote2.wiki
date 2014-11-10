@@ -47,7 +47,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 | $.postUrl | 文章详情页url, 如 `http://blog.leanote.com/post`, 或 `http://demo.leanote.com/post` 或 `http://demo.com/post` |
 | $.searchUrl| 搜索页url, 如 `http://blog.leanote.com/search/用户名` 或 `http://demo.leanote.com/search` 或 `http://demo.com/search` |
 |$.singleUrl | 单面面url, 如 `http://blog.leanote.com/single` 或 `http://demo.leanote.com/single` 或 `http://demo.com/single` |
-|$.archivesUrl ($.archiveUrl) | 归档页url, 如 `http://blog.leanote.com/archive/用户名` 或 `http://demo.leanote.com/archive` 或 `http://demo.com/archive` |
+|$.archivesUrl ($.archiveUrl) | 归档页url, 如 `http://blog.leanote.com/archives/用户名` 或 `http://demo.leanote.com/archives` 或 `http://demo.com/archives` |
 | $.tagsUrl | 标签列表页url,  如 `http://blog.leanote.com/tags/用户名` 或 `http://demo.leanote.com/tags` 或 `http://demo.com/tags` |
 | $.tagPostsUrl | 标签文章页url,  如 `http://blog.leanote.com/tag/用户名` 或 `http://demo.leanote.com/tag` 或 `http://demo.com/tag` |
 | $.themeBaseUrl | 主题路径, 用于加载图片, css, js, 如 `/public/upload/123232/themes/32323` |
