@@ -47,7 +47,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 | $.postUrl | 文章详情页url, 如 `http://blog.leanote.com/post`, 或 `http://demo.leanote.com/post` 或 `http://demo.com/post` |
 | $.searchUrl| 搜索页url, 如 `http://blog.leanote.com/search/用户名` 或 `http://demo.leanote.com/search` 或 `http://demo.com/search` |
 |$.singleUrl | 单面面url, 如 `http://blog.leanote.com/single` 或 `http://demo.leanote.com/single` 或 `http://demo.com/single` |
-|$.archiveUrl | 归档页url, 如 `http://blog.leanote.com/archive/用户名` 或 `http://demo.leanote.com/archive` 或 `http://demo.com/archive` |
+|$.archivesUrl ($.archiveUrl) | 归档页url, 如 `http://blog.leanote.com/archive/用户名` 或 `http://demo.leanote.com/archive` 或 `http://demo.com/archive` |
 | $.tagsUrl | 标签列表页url,  如 `http://blog.leanote.com/tags/用户名` 或 `http://demo.leanote.com/tags` 或 `http://demo.com/tags` |
 | $.tagPostsUrl | 标签文章页url,  如 `http://blog.leanote.com/tag/用户名` 或 `http://demo.leanote.com/tag` 或 `http://demo.com/tag` |
 | $.themeBaseUrl | 主题路径, 用于加载图片, css, js, 如 `/public/upload/123232/themes/32323` |
@@ -126,23 +126,23 @@ leanote还定义了一些公用的静态文件url:
 
 ### $.cates 分类列表
 
-类型是  []Cate 
-
-Cate数据结构请查看 下章内容
+类型为`[]Cate`, `Cate`数据结构请查看下章内容
 
 ### $.singles 单页列表
 
-类型是 []Single 
-
-Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Content
+类型为`[]Single`, `Single`数据结构请查看下章内容 , *注意* 这里的Single没有Content
 
 ### $.blogInfo 博客信息
 
-`$.blogInfo`结构请查看 "数组结构 BlogInfo". 即下章内容
+类型为`BlogInfo`, `BlogInfo`数据结构请查看下章内容
 
 ### $.themeInfo 主题信息
 
-`$.blogInfo`结构请查看 "数组结构 ThemeInfo". 即下章内容
+类型为`ThemeInfo`, `ThemeInfo`数据结构请查看下章内容
+
+### $.tags 标签集
+
+类型为 `[]TagCount`, `TagCount` 数据结构请查看下章内容
 
 ## 数据结构
 
@@ -211,8 +211,17 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 ### Archive 归档, 按年分类的所有文章
 ```
 {
-    "Posts": []Post, // 文章列表, 数组, 每个元素是Post类型
     "Year": 2012 // 年
+    "Posts": []Post, // 文章列表, 数组, 每个元素是Post类型
+    "MonthArchives": []MonthArchive // 按月的归档, MonthArchive类型见下
+}
+```
+
+### MonthArchive 按月归档, 用于在类型Archive内使用
+```
+{
+    "Month": 12 // 月
+    "Posts": []Post, // 文章列表, 数组, 每个元素是Post类型
 }
 ```
 
@@ -298,6 +307,52 @@ Single 数据结构请查看 下章内容 , *注意* 这里的Single没有Conten
 | $.archives | 类型是 []Archive |
 | $.curCateTitle | 当前分类标题, 如果有传cateId, 那么可按分类来显示归档 |
 | $.curCateId| 当前分类id, 如果有传cateId, 那么可按分类来显示归档|
+
+可以按年来显示文章, 也可以按月
+
+按年:
+```
+<ul>
+    {{range $.archives}}
+    <li><span class="archive-year">{{.Year}}</span>
+        <ul>
+            {{range .Posts}}
+            <li>
+                {{dateFormat .PublicTime "2006-01-02"}} <a href="{{$.postUrl}}/{{.NoteId}}">{{.Title}}</a>
+            </li>
+            {{end}}
+        </ul>
+    </li>
+    {{end}}
+</ul>
+```
+
+按月:
+```
+<ul>
+    {{range $.archives}}
+    <li><span class="archive-year">{{.Year}}</span>
+	    <ul>
+            {{range .MonthAchives}}
+	        <li>
+	            <span class="archive-month">{{.Month}}</span>
+	            <ul>
+	                {{range .Posts}}
+	                <li>
+	                    {{dateFormat .PublicTime "2006-01-02"}} <a href="{{$.postUrl}}/{{.NoteId}}">{{.Title}}</a>
+	                </li>
+	                {{end}}
+	            </ul>
+	            
+	        </li>
+	        {{end}}
+	    </ul>
+    </li>
+    {{end}}
+</ul>	        
+```
+
+归档页还可以按分类, 年, 月来查询, 比如url: ```{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx``` 表示查询分类为xxxxxx, 2014年11月的归档.
 
 ## single.html 单页面
 | 变量        | 描述           | 
