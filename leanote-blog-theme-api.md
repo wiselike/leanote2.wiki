@@ -43,10 +43,10 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 | ------------- |:-------------:|
 | $.siteUrl      | 当前站点地址, 比如 `http://leanote.com`, `http://localhost:9000` |
 | $.indexUrl     | 我的博客首页地址, 比如 `http://blog.leanote.com/用户名`, `http://demo.leanote.com`, `http://demo.com`, 优先级从低到高, 即如果你有自定义域名, 那么就是你的自定义域名 (下同) |
-| $.cateUrl| 分类页url, 如 `http://blog.leanote.com/cate`, 或 `http://demo.leanote.com/cate` 或 `http://demo.com/cate`|
-| $.postUrl | 文章详情页url, 如 `http://blog.leanote.com/post`, 或 `http://demo.leanote.com/post` 或 `http://demo.com/post` |
+| $.cateUrl| 分类页url, 如 `http://blog.leanote.com/cate/用户名`, 或 `http://demo.leanote.com/cate` 或 `http://demo.com/cate`|
+| $.postUrl | 文章详情页url, 如 `http://blog.leanote.com/post/用户名`, 或 `http://demo.leanote.com/post` 或 `http://demo.com/post` |
 | $.searchUrl| 搜索页url, 如 `http://blog.leanote.com/search/用户名` 或 `http://demo.leanote.com/search` 或 `http://demo.com/search` |
-|$.singleUrl | 单面面url, 如 `http://blog.leanote.com/single` 或 `http://demo.leanote.com/single` 或 `http://demo.com/single` |
+|$.singleUrl | 单面面url, 如 `http://blog.leanote.com/single/用户名` 或 `http://demo.leanote.com/single` 或 `http://demo.com/single` |
 |$.archivesUrl ($.archiveUrl) | 归档页url, 如 `http://blog.leanote.com/archives/用户名` 或 `http://demo.leanote.com/archives` 或 `http://demo.com/archives` |
 | $.tagsUrl | 标签列表页url,  如 `http://blog.leanote.com/tags/用户名` 或 `http://demo.leanote.com/tags` 或 `http://demo.com/tags` |
 | $.tagPostsUrl | 标签文章页url,  如 `http://blog.leanote.com/tag/用户名` 或 `http://demo.leanote.com/tag` 或 `http://demo.com/tag` |
