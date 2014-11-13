@@ -201,6 +201,7 @@ leanote还定义了一些公用的静态文件url:
     "NoteId":      "1232323" // 一篇文件也是笔记, 所以使用NoteId作为主键
     "Title":      "标题",
     "UrlTitle":   "友好的Url",
+    "ImgSrc":      "文章主图url地址, 包含http",
     "CreatedTime": time.Now(), // golang时间类型 创建时间
     "UpdatedTime": time.Now(), // golang时间类型 更新时间
     "PublicTime":  time.Now(), // golang时间类型 发布时间
