@@ -33,7 +33,7 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 
 ## 公用变量
 公用变量表示在每个页面都可以使用的变量.
-包括一些公用的url, 页面判断变量, `$.cates` 分类列表信息, `$.singles` 单页面列表 `$.themeInfo` 主题信息, `$.blogInfo` 博客信息, `$.latestPosts` 最近发表的5篇文章
+包括一些公用的url, 页面判断变量, `$.cates` 分类列表信息, `$.singles` 单页面列表 `$.themeInfo` 主题信息, `$.blogInfo` 博客信息, `$.tags` 标签, `$.recentPosts` 最近发表的5篇文章
 
 ### url 地址
 
@@ -144,6 +144,11 @@ leanote还定义了一些公用的静态文件url:
 
 类型为 `[]TagCount`, `TagCount` 数据结构请查看下章内容
 
+### $.recentPosts 最近发表的5篇文章
+
+类型为 `[]Post`, `Post` 数据结构请查看下章内容
+
+
 ## 数据结构
 
 以下结构请注意首字大写!! 如你要在页面显示博客标题, 你需要这样:
@@ -185,7 +190,8 @@ leanote还定义了一些公用的静态文件url:
 ```
 {
     "CateId": "1232232",
-    "Title": "分类标题"
+    "Title": "分类标题",
+    "UrlTitle": "友好的url"
 }
 ```
 
@@ -194,6 +200,7 @@ leanote还定义了一些公用的静态文件url:
 {
     "NoteId":      "1232323" // 一篇文件也是笔记, 所以使用NoteId作为主键
     "Title":      "标题",
+    "UrlTitle":   "友好的Url",
     "CreatedTime": time.Now(), // golang时间类型 创建时间
     "UpdatedTime": time.Now(), // golang时间类型 更新时间
     "PublicTime":  time.Now(), // golang时间类型 发布时间
@@ -230,6 +237,7 @@ leanote还定义了一些公用的静态文件url:
 {
     "SingleId":    "xxxxxxx", // id
     "Title":       "标签",
+    "UrlTitle":    "友好的url",
     "Content":     "内容",
     "CreatedTime": time.Now(), // golang时间类型 创建时间
     "UpdatedTime": time.Now(), // golang时间类型 更新时间
