@@ -1,0 +1,513 @@
+The grammar of leanote blog template is based on the grammar of golang template.
+As the grammar of golang template is brief, it is easy for you to master it. You can refer to leanote's theme template.
+
+
+some basic usage:
+
+* print: `{{$.blogInfo.UserId}}` means print blogInfo.UserId variable, e.g.:`{{$.blogInfo.UserId}}`
+
+* judge：`{{if $.blogInfo.OpendComment}}` execute statement `{{else}}` execute statement `{{end}}`
+
+* range loop: `{{range $.posts}} {{.Title}} {{end}}` means loop through the posts and print the title of each post.
+
+* call function: `{{$.post.CreatedTime|datetime}}` means formatting the time by calling datetime function. more infomation about golang template, please refer to golang template help page.
+
+
+
+## template organization structure:
+
+standard theme template of leanote is as follows:
+
+(note: header.html, footer.html, paging.html, share_comment.html, highlight.html are not must, for they are just refered by other template.)
+
+* theme.json --theme configuration [must]
+
+* header.html --header template, refered by other template
+
+* footer.html --footer template, refered by other template
+
+* index.html --index page [must]
+
+* cate.html --category page [must]
+
+* post.html --post detail page [must]
+
+* archive.html -- archive page [must]
+
+* single.html -- single page [must]
+
+* share_comment.html --share and comment page , refered by post.html
+
+* highlight.html --code hightlight page, refered by others
+
+* paging.html -- page html, refered by other template
+
+* tags.html --tag list page [must]
+
+* tag_posts.html --tag post pag [must]
+
+* 404.html --error page [must]
+
+* style.css -- style
+
+* images/ --image folder i
+
+* mages/screenshot.png --theme preview image
+
+
+
+## public variable
+
+public variable could be used by all pages, including some public urls, page judge variable, $.cates --category list, $.singles --single page list $.themeInfo theme info, $.blogInfo blog info, $.tags tag, $.recentPosts recent 5 posts. .
+
+
+### url address:
+As leanote support second-level domains and custom domain, your url will be different based on you settings.
+e.g. you could set a seconed-level domain like
+`http://demo.leanote.com` and a custom domain like `http://demo.com`.
+Default leanote's blog domain is `http://blog.leanote.com`
+
+|variable	| description        |
+| ------------- |:-------------:|
+|$.siteUrl	|current site address, e.g. `http://leanote.com` |
+|$.indexUrl	|my blog index address, e.g. `http://blog.leanote.com/username` |
+|$.cateUrl	|category page url, e.g. `http://demo.leanote.com/cate` |
+|$.postUrl	|post detail url, e.g. `http://demo.leanote.com/post` |
+|$.searchUrl	|search page url, e.g. `http://demo.leanote.com/search` |
+|$.singleUrl	|single page url, e.g. `http://demo.leanote.com/single` |
+|$.archivesUrl  |archives page url, e.g. `http://demo.leanote.com/archives`| 
+|$.tagsUrl	|e.g. `http://demo.leanote.com/tags` |
+|$.tagPostsUrl	|e.g. `http://demo.leanote.com/tag` | 
+|$.themeBaseUrl	|e.g. `/public/upload/123232/themes/32323`|
+
+
+**note: **
+the previous $.postUrl, $.searchUrl, $.singleUrl, $.cateUrl, $.tagPostsUrl, $.themeBaseUrl are all base address, you need to add other related infomation to use, e.g.:
+
+* the url of a post is {{$.posturl}}/post_Id
+* the url of a serach page is {{$.searchUrl}}?keywords=your_search_keywords
+* the url of posts list of a category is    {{$.cateurl}}/your_categoryid
+* the url of a single page is   {{$.singleUrl}}/single_page_id
+* the url of post list of a tag is   {{$.tagPostsUrl}}/your_tag
+* the url of refered static file is   {{$.themeBaseUrl}}/style.css
+
+
+leanote defined some public static file url:
+|variable		|description       |
+| ------------- |:-------------:|
+|$.blogCommonJsUrl   |	blog public js address |
+|$.jQueryUrl    | jquery url(version:1.9.0) |
+|$.fontAwesomeUrl   | font awsome address  |
+|$.shareCommentCssUrl	|  share and comment css address |
+|$.shareCommentJsUrl	|  share and comment js address  |
+|$.bootstrapCssUrl	|   bootstrap css address  |
+|$.bootstrapJsUrl	|  bootstrap js address  |
+|$.prettifyJsUrl	|  google code prettify js address |
+|$.prettifyCssUrl	|  google code prettify css address |
+
+
+
+there are some js files under public/blog/js directory as follows, you can load them by referring to address like /public/blog/js/xx.js :
+* bootstrap-dialog.min.js
+* bootstrap-hover-dropdown.js
+* jquery-cookie-min.js
+* jquery.qrcode.min.js
+* jsrender.js
+
+
+
+If you still need other js and css file, you could new a file and load them by `{{$.themeBaseUrl}}/your_static_file`
+
+
+### page judge:
+page judge is used for judging what is the current page,like index page or categor page.
+
+|variable	|  description |
+| ------------- |:-------------:|
+|$.curlsIndex	| whether current page is the index page |
+|$.curlsCate	| whether current page is the category page |
+|$.curlsPost	| whether current page is the post detail page |
+|$.curlsSearch	| whether current page is the search page |
+|$.curlsArchive	| whether current page is the archive page |
+|$.curlsSingle	| whether current page is the single page |
+|$.curlsTags	| whether current page is the tag list page |
+|$.curlsTagPosts| whether current page is the tag post page |
+
+e.g. you could show different title by judging current page:
+<title>
+{{if $.curIsIndex}}
+    {{$.blogInfo.Title}}
+{{else if $.curIsCate}}
+    category-{{$.curCateTitle}}
+{{else if $.curIsSearch}}
+   	search-{{$.keywords}}
+{{else if $.curIsTags}}
+   	my tag
+{{else if $.curIsTagPosts}}
+    tag-{{$.curTag}}
+{{else if $.curIsPost}}
+    {{$.post.Title}}
+{{else if $.curIsSingle}}
+    {{$.single.Title}}
+{{else if $.curIsArchive}}
+    archive
+{{end}}
+</title>
+
+### $.cates --category list
+
+type is `[]Cate`, `Cate` data structure is in the folowing.
+
+### $.singles  --single page list
+
+type is `[]Single`, `Single` data structure is in the folowing , *note* this single has no content
+
+### $.blogInfo --blog info
+
+type is `BlogInfo`, `BlogInfo` data structure is in the folowing 
+
+### $.themeInfo  --theme info
+
+type is `ThemeInfo`, `ThemeInfo` data structure is in the folowing
+
+### $.tags -- tag list
+
+type is  `[]TagCount`, `TagCount` data structure is in the folowing
+
+### $.recentPosts --recent 5 posts
+
+type is `[]Post`, `Post` data structure is in the folowing
+
+
+
+## data structure:
+please note that the following structue should begin with a capatial letter, like {{$.blogInfo.Title}}
+
+### BlogInfo :
+{
+    "UserId": "user id",
+    "Username":    "user name"
+    "UserLogo":    "user logo, including http://",
+    "Title":       "blog title"
+    "SubTitle":    "blog description",
+    "Logo":        "blog Logo, 包含http://",
+    "OpenComment": true, // whether enabling comment function
+    "CommentType": "leanote" // comment systme type, including leanote and disqus
+    "DisqusId": "leanote", // id of disqus comment system
+    "ThemeId":    "xxxxxxxx", // theme Id
+    "SubDomain":   "second levle domain, like demo",
+    "Domain":     "custom domain, like http://demo.com"
+}
+
+
+### ThemeInfo :
+the following just contains the basic infomation, it depends on the configuration of theme.json.
+{
+    "Name": "leanote-elegant-ing",
+    "Desc": "",
+    "Version": "1.0",
+    "Author": "leanote.com",
+    "AuthorUrl": "http://leanote.com"
+    // other configuration
+}
+
+
+### Cate,  cateogry:
+{
+    "CateId": "1232232",
+    "Title": "title",
+    "UrlTitle": "friendly url"
+}
+
+
+### Post:
+{
+    "NoteId":      "1232323" // a post is also a note, so using noteId as the primary key
+    "Title":      "title",
+    "UrlTitle":   "friendly Url",
+    "ImgSrc":      "post image url, including http",
+    "CreatedTime": time.Now(), // golang time type, creaing time
+    "UpdatedTime": time.Now(), // updated time
+    "PublicTime":  time.Now(), // publish time
+    "Desc":        "description, pure Text",
+    "Abstract":    "abstract, may contains HTML",
+    "Content":     "content",
+    "Tags":        []string{"tag1", "tag2"}, // array, element type is tag name
+    "CommentNum":  1232, // comemnt number
+    "ReadNum":     32, // read number
+    "LikeNum":     33, // liked number
+    "IsMarkdown":  false, // boolean type, whether a markdown post,if true, the content is markdown, else htmel content.
+}
+
+
+
+### Archive:
+{
+    "Year": 2012 // year
+    "Posts": []Post, // post list, array type, element type is Post
+    "MonthArchives": []MonthArchive // archived by month, MonthArchive type is in the following.
+}
+
+
+
+### MonthArchive:
+archived by mongth, which is used in Archive type.
+{
+    "Month": 12 // month
+    "Posts": []Post, // post list, array type, element type is Post
+}
+
+
+
+### Single:
+{
+    "SingleId":    "xxxxxxx", // id
+    "Title":       "title",
+    "UrlTitle":    "friendly url",
+    "Content":     "content",
+    "CreatedTime": time.Now(), // golang time type, creating time
+    "UpdatedTime": time.Now(), // update time
+}
+
+
+### TagCount:
+{
+    "Tag": "tag name", 
+    "Count": 32 // post counts
+}
+
+
+
+
+## theme.json:  theme configuration file
+the configuration use json data type, note that Name, Desc, Version, Author, AuthorUrl are must and these fields begin with capatial character.
+Of course you could define other configuration as you like, such as
+FriendLinks and you could get value by using  $.themeInfo.FriendLinks.
+
+Note:
+1. As the json grammar is strict, the key must be within double quotations and must not end with ',' 
+2. The following configurations could not contain any comment, otherwise error would occur.
+{
+    "Name": "leanote-elegant-ing",
+    "Desc": "some descriptions or some work should be done after installation",
+    "Version": "1.0",
+    "Author": "leanote.com",
+    "AuthorUrl": "http://leanote.com",
+    "FriendLinks": [ 
+        {"Title": "leanote", "Url": "http://leanote.com"} 
+    ]
+}
+
+
+
+Next we will analyze other variables in each page in detail.
+
+
+### index.html
+|variables    |           desc|
+| ------------- |:-------------:|
+|$.posts       |          type is []Post, post list|
+|$.pagingBaseUrl     |    paging base url, like http://demo.leanote.com , $.pagingBAseUrl exists in cate.html, search.html, tag_posts.html, but the values are different.|
+
+
+### cate.html
+|variables      |         desc |
+| ------------- |:-------------:|
+|$.curCateTitle  |       current category title |
+|$.curCateId     |        current category id |
+|$.pagingBAseUrl  |       paging base url |
+|$.posts          |       type is []Post, post list of the current category |
+
+
+
+
+### post.html 
+|variables         |      desc |
+| ------------- |:-------------:|
+|$.post         | type is Post, current post infomation |
+|$.prePost      | type is Post, the last post, no content |
+|$.nextPost     |        type is Post, the next post, no content |
+
+
+
+### search.html
+|variables     |          desc |
+| ------------- |:-------------:|
+|$.keywords     |         search keyword |
+|$.pagingBaseUrl |        paging base url |
+|$.posts         |        type is []Post, post list |
+
+
+
+### archive.html
+|variables         |      desc  |
+| ------------- |:-------------:|
+|$.archives     |         type is []Archive |
+|$.curCateTitle      |    current category title, if passing cateId, the archives could be shown by category |
+|$.curCateId     |        current category id, if passing cateId, the archives could be shown by category|
+
+
+the posts could be shown by year or by month:
+by year:
+<ul>
+    {{range $.archives}}
+    <li><span class="archive-year">{{.Year}}</span>
+        <ul>
+            {{range .Posts}}
+            <li>
+                {{dateFormat .PublicTime "2006-01-02"}} <a href="{{$.postUrl}}/{{.NoteId}}">{{.Title}}</a>
+            </li>
+            {{end}}
+        </ul>
+    </li>
+    {{end}}
+</ul>
+
+
+by month:
+<ul>
+    {{range $.archives}}
+    <li><span class="archive-year">{{.Year}}</span>
+        <ul>
+            {{range .MonthAchives}}
+            <li>
+                <span class="archive-month">{{.Month}}</span>
+                <ul>
+                    {{range .Posts}}
+                    <li>
+                        {{dateFormat .PublicTime "2006-01-02"}} <a href="{{$.postUrl}}/{{.NoteId}}">{{.Title}}</a>
+                    </li>
+                    {{end}}
+                </ul>
+
+            </li>
+            {{end}}
+        </ul>
+    </li>
+    {{end}}
+</ul> 
+
+
+
+the archive page could also be queried by category, year or month.
+such as url: {{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx 
+means query the archives which the category is xxxxxx and the date is November， 2014.
+
+
+
+### single.html
+| variables     |          desc |
+| ------------- |:-------------:|
+|$.curSingleId   |        current single page id |
+|$.single        |        type is Single, single page infomation |
+
+
+### tags.html
+|variables      |         desc |
+| ------------- |:-------------:|
+|$.tags         |         type is []TagCount |
+
+
+
+
+### tag_posts.html
+| variables       |        desc |
+| ------------- |:-------------:|
+|$.curTag       |        current tag |
+|$.pagingBaseUrl  |       currnet paging base url |
+|$.posts          |       type is []Post, post list of the current category |
+
+
+
+### 404.html   error page
+no special variable
+
+
+
+
+## golang template grammar help:
+about $ and .
+$ means the root context, a variable begins with $ is recommended.
+By doing so, you could still fetch the value when the context changes, like {{$.post.Title}}
+
+. means current context, context would change when using {{range}} or {{for}} , for example, in index.html:
+{{range $.posts}}
+    {{.Title}} <!-- print each post's title, the . here means the current post -->
+{{end}}
+
+
+### template reference
+A template could contain other templates, for example,
+{{template "header.html" $}} in index.html
+
+note:
+the context $ is necessary here, otherwise you could not refer to variables in header.html
+
+
+
+
+## function:
+there are two methods to call function:
+1) pipeline  2) call function
+call function is recommented which is easy to understand.
+
+the golang official doc descibe it in detail:
+{{printf "%q" "output"}}
+    A function call. 
+{{"output" | printf "%q"}}
+    A function call whose final argument comes from the previous command
+{{printf "%q" (print "out" "put")}}
+    A parenthesized argument.
+
+a more complicated example:
+{{"put" | printf "%s%s" "out" | printf "%q"}}
+    A more elaborate call. 
+{{"output" | printf "%s" | printf "%q"}}
+    A longer chain.
+
+
+
+
+1) pipeline:
+{{parms1| function name}}
+{{$.post.CreatedTime | datetime}}, the datetime here is a function
+and $.post.CreatedTime act as the function's parameter.
+
+2) calling function
+{{function_name params1, params2, params3}}
+the previous example could also be implemented by {{datetime $.post.CreatedTime}}
+
+
+
+## if else condition judgement
+the value after if could be a variable like bool, string(not nil), object(not nil) or expression
+
+if the value is a variable ,there is a classic if else condition judgement in header.html
+<title>
+{{if $.curIsIndex}}
+    {{$.blogInfo.Title}}
+{{else if $.curIsCate}}
+    category-{{$.curCateTitle}}
+{{else if $.curIsPost}}
+    {{$.post.Title}}
+{{else}}
+    my blog
+{{end}}
+
+
+if the value is expression, there is a complex example in share_comment.html
+{{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
+{{end}}
+
+
+golang template could use eq, lt, gt... to compare, and ,or are also available, please note that eq, lt, gt, and, or , are all functions.
+
+the previous example is equals to pseudocode as follows:
+if ($.blogInfo.OpenComment && $.blogInfo.CommentType == "disqus")
+
+
+## leanote build-in custom function
+blogTags print tags,  e.g. {{blogTags $ .Tags}}
+datetime, date time format, e.g. {{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}
+dateFormat custom datetime format, e.g. {{dateFormat .PublicTime "2006-01-02"}}
+raw : shows raw html, e.g.{{$.post.Content | raw}}
