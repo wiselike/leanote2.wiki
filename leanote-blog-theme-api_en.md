@@ -81,15 +81,15 @@ Default leanote's blog domain is `http://blog.leanote.com`
 |$.themeBaseUrl	|e.g. `/public/upload/123232/themes/32323`|
 
 
-** note **
-the previous $.postUrl, $.searchUrl, $.singleUrl, $.cateUrl, $.tagPostsUrl, $.themeBaseUrl are all base address, you need to add other related infomation to use, e.g.:
+** note** 
+the previous `$.postUrl`, `$.searchUrl`, `$.singleUrl`, `$.cateUrl`, `$.tagPostsUrl`, `$.themeBaseUrl` are all base address, you need to add other related infomation to use, e.g.:
 
-* the url of a post is {{$.posturl}}/post_Id
-* the url of a serach page is {{$.searchUrl}}?keywords=your_search_keywords
-* the url of posts list of a category is    {{$.cateurl}}/your_categoryid
-* the url of a single page is   {{$.singleUrl}}/single_page_id
-* the url of post list of a tag is   {{$.tagPostsUrl}}/your_tag
-* the url of refered static file is   {{$.themeBaseUrl}}/style.css
+* the url of a post is `{{$.posturl}}/post_Id`
+* the url of a serach page is `{{$.searchUrl}}?keywords=your_search_keywords`
+* the url of posts list of a category is `{{$.cateurl}}/your_categoryid`
+* the url of a single page is  `{{$.singleUrl}}/single_page_id`
+* the url of post list of a tag is   `{{$.tagPostsUrl}}/your_tag`
+* the url of refered static file is   `{{$.themeBaseUrl}}/style.css`
 
 
 leanote defined some public static file url:
