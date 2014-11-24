@@ -67,7 +67,7 @@ e.g. you could set a seconed-level domain like
 `http://demo.leanote.com` and a custom domain like `http://demo.com`.
 Default leanote's blog domain is `http://blog.leanote.com`
 
-|variable	| description        |
+| variable	|  description       |
 | ------------- |:-------------:|
 |$.siteUrl	|current site address, e.g. `http://leanote.com` |
 |$.indexUrl	|my blog index address, e.g. `http://blog.leanote.com/username` |
@@ -81,7 +81,7 @@ Default leanote's blog domain is `http://blog.leanote.com`
 |$.themeBaseUrl	|e.g. `/public/upload/123232/themes/32323`|
 
 
-**note: **
+** note **
 the previous $.postUrl, $.searchUrl, $.singleUrl, $.cateUrl, $.tagPostsUrl, $.themeBaseUrl are all base address, you need to add other related infomation to use, e.g.:
 
 * the url of a post is {{$.posturl}}/post_Id
@@ -93,7 +93,8 @@ the previous $.postUrl, $.searchUrl, $.singleUrl, $.cateUrl, $.tagPostsUrl, $.th
 
 
 leanote defined some public static file url:
-|variable		|description       |
+
+|variable      |description       |
 | ------------- |:-------------:|
 |$.blogCommonJsUrl   |	blog public js address |
 |$.jQueryUrl    | jquery url(version:1.9.0) |
@@ -134,6 +135,7 @@ page judge is used for judging what is the current page,like index page or categ
 |$.curlsTagPosts| whether current page is the tag post page |
 
 e.g. you could show different title by judging current page:
+```
 <title>
 {{if $.curIsIndex}}
     {{$.blogInfo.Title}}
@@ -153,6 +155,7 @@ e.g. you could show different title by judging current page:
     archive
 {{end}}
 </title>
+```
 
 ### $.cates --category list
 
@@ -184,6 +187,7 @@ type is `[]Post`, `Post` data structure is in the folowing
 please note that the following structue should begin with a capatial letter, like {{$.blogInfo.Title}}
 
 ### BlogInfo :
+```
 {
     "UserId": "user id",
     "Username":    "user name"
@@ -198,10 +202,11 @@ please note that the following structue should begin with a capatial letter, lik
     "SubDomain":   "second levle domain, like demo",
     "Domain":     "custom domain, like http://demo.com"
 }
-
+```
 
 ### ThemeInfo :
 the following just contains the basic infomation, it depends on the configuration of theme.json.
+```
 {
     "Name": "leanote-elegant-ing",
     "Desc": "",
@@ -210,17 +215,19 @@ the following just contains the basic infomation, it depends on the configuratio
     "AuthorUrl": "http://leanote.com"
     // other configuration
 }
-
+```
 
 ### Cate,  cateogry:
+```
 {
     "CateId": "1232232",
     "Title": "title",
     "UrlTitle": "friendly url"
 }
-
+```
 
 ### Post:
+```
 {
     "NoteId":      "1232323" // a post is also a note, so using noteId as the primary key
     "Title":      "title",
@@ -238,28 +245,31 @@ the following just contains the basic infomation, it depends on the configuratio
     "LikeNum":     33, // liked number
     "IsMarkdown":  false, // boolean type, whether a markdown post,if true, the content is markdown, else htmel content.
 }
-
+```
 
 
 ### Archive:
+```
 {
     "Year": 2012 // year
     "Posts": []Post, // post list, array type, element type is Post
     "MonthArchives": []MonthArchive // archived by month, MonthArchive type is in the following.
 }
-
+```
 
 
 ### MonthArchive:
 archived by mongth, which is used in Archive type.
+```
 {
     "Month": 12 // month
     "Posts": []Post, // post list, array type, element type is Post
 }
-
+```
 
 
 ### Single:
+```
 {
     "SingleId":    "xxxxxxx", // id
     "Title":       "title",
@@ -268,14 +278,15 @@ archived by mongth, which is used in Archive type.
     "CreatedTime": time.Now(), // golang time type, creating time
     "UpdatedTime": time.Now(), // update time
 }
-
+```
 
 ### TagCount:
+```
 {
     "Tag": "tag name", 
     "Count": 32 // post counts
 }
-
+```
 
 
 
@@ -287,6 +298,7 @@ FriendLinks and you could get value by using  $.themeInfo.FriendLinks.
 Note:
 1. As the json grammar is strict, the key must be within double quotations and must not end with ',' 
 2. The following configurations could not contain any comment, otherwise error would occur.
+```
 {
     "Name": "leanote-elegant-ing",
     "Desc": "some descriptions or some work should be done after installation",
@@ -297,7 +309,7 @@ Note:
         {"Title": "leanote", "Url": "http://leanote.com"} 
     ]
 }
-
+```
 
 
 Next we will analyze other variables in each page in detail.
@@ -349,6 +361,7 @@ Next we will analyze other variables in each page in detail.
 
 the posts could be shown by year or by month:
 by year:
+```
 <ul>
     {{range $.archives}}
     <li><span class="archive-year">{{.Year}}</span>
@@ -362,9 +375,10 @@ by year:
     </li>
     {{end}}
 </ul>
-
+```
 
 by month:
+```
 <ul>
     {{range $.archives}}
     <li><span class="archive-year">{{.Year}}</span>
@@ -386,11 +400,11 @@ by month:
     </li>
     {{end}}
 </ul> 
-
+```
 
 
 the archive page could also be queried by category, year or month.
-such as url: {{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx 
+such as url: `{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx`
 means query the archives which the category is xxxxxx and the date is November， 2014.
 
 
@@ -431,10 +445,11 @@ $ means the root context, a variable begins with $ is recommended.
 By doing so, you could still fetch the value when the context changes, like {{$.post.Title}}
 
 . means current context, context would change when using {{range}} or {{for}} , for example, in index.html:
+```
 {{range $.posts}}
     {{.Title}} <!-- print each post's title, the . here means the current post -->
 {{end}}
-
+```
 
 ### template reference
 A template could contain other templates, for example,
@@ -452,19 +467,22 @@ there are two methods to call function:
 call function is recommented which is easy to understand.
 
 the golang official doc descibe it in detail:
+```
 {{printf "%q" "output"}}
     A function call. 
 {{"output" | printf "%q"}}
     A function call whose final argument comes from the previous command
 {{printf "%q" (print "out" "put")}}
     A parenthesized argument.
+```
 
 a more complicated example:
+```
 {{"put" | printf "%s%s" "out" | printf "%q"}}
     A more elaborate call. 
 {{"output" | printf "%s" | printf "%q"}}
     A longer chain.
-
+```
 
 
 
@@ -483,6 +501,7 @@ the previous example could also be implemented by {{datetime $.post.CreatedTime}
 the value after if could be a variable like bool, string(not nil), object(not nil) or expression
 
 if the value is a variable ,there is a classic if else condition judgement in header.html
+```
 <title>
 {{if $.curIsIndex}}
     {{$.blogInfo.Title}}
@@ -493,21 +512,23 @@ if the value is a variable ,there is a classic if else condition judgement in he
 {{else}}
     my blog
 {{end}}
-
+```
 
 if the value is expression, there is a complex example in share_comment.html
+```
 {{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
 {{end}}
-
+```
 
 golang template could use eq, lt, gt... to compare, and ,or are also available, please note that eq, lt, gt, and, or , are all functions.
 
 the previous example is equals to pseudocode as follows:
+```
 if ($.blogInfo.OpenComment && $.blogInfo.CommentType == "disqus")
-
+```
 
 ## leanote build-in custom function
-blogTags print tags,  e.g. {{blogTags $ .Tags}}
-datetime, date time format, e.g. {{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}
-dateFormat custom datetime format, e.g. {{dateFormat .PublicTime "2006-01-02"}}
-raw : shows raw html, e.g.{{$.post.Content | raw}}
+blogTags print tags,  e.g. `{{blogTags $ .Tags}}`
+datetime, date time format, e.g. `{{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}`
+dateFormat custom datetime format, e.g. `{{dateFormat .PublicTime "2006-01-02"}}`
+raw : shows raw html, e.g. `{{$.post.Content | raw}}`
