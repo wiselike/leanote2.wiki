@@ -23,37 +23,21 @@ Standard theme template of leanote is as follows:
 (note: header.html, footer.html, paging.html, share_comment.html, highlight.html are not be required, for they are just referred by other template.)
 
 * theme.json --theme configuration [must]
-
 * header.html --header template, referred by other template
-
 * footer.html --footer template, referred by other template
-
 * index.html --index page [must]
-
 * cate.html --category page [must]
-
 * post.html --post detail page [must]
-
 * archive.html -- archive page [must]
-
 * single.html -- single page [must]
-
 * share_comment.html --share and comment page , referred by post.html
-
 * highlight.html --code highlight page, referred by others
-
 * paging.html -- page html, referred by other template
-
 * tags.html --tag list page [must]
-
 * tag_posts.html --tag post page [must]
-
 * 404.html --error page [must]
-
 * style.css -- style
-
 * images/ --image folder
-
 * mages/screenshot.png --theme preview image
 
 ## Public variable
@@ -153,30 +137,31 @@ e.g. you could show different title by judging current page:
 
 ### $.cates --category list
 
-type is `[]Cate`, `Cate` data structure is in the following.
+data type is `[]Cate`, `Cate` data structure is in the following.
 
 ### $.singles  --single page list
 
-type is `[]Single`, `Single` data structure is in the following , *note* this single has no content
+Data type is `[]Single`, `Single` data structure is in the following , *note* this single has no content
 
 ### $.blogInfo --blog info
 
-type is `BlogInfo`, `BlogInfo` data structure is in the following 
+Data type is `BlogInfo`, `BlogInfo` data structure is in the following 
 
 ### $.themeInfo  --theme info
 
-type is `ThemeInfo`, `ThemeInfo` data structure is in the following
+Data type is `ThemeInfo`, `ThemeInfo` data structure is in the following
 
 ### $.tags -- tag list
 
-type is  `[]TagCount`, `TagCount` data structure is in the following
+Data type is  `[]TagCount`, `TagCount` data structure is in the following
 
 ### $.recentPosts --recent 5 posts
 
-type is `[]Post`, `Post` data structure is in the following
+data type is `[]Post`, `Post` data structure is in the following
 
-## data structure:
-please note that the following structure should begin with a capital letter, like {{$.blogInfo.Title}}
+## Data structure:
+
+Please note that the following structure should begin with a capital letter, like {{$.blogInfo.Title}}
 
 ### BlogInfo :
 ```
@@ -186,7 +171,7 @@ please note that the following structure should begin with a capital letter, lik
     "UserLogo":    "user logo, including http://",
     "Title":       "blog title"
     "SubTitle":    "blog description",
-    "Logo":        "blog Logo, 包含http://",
+    "Logo":        "blog Logo, include http://",
     "OpenComment": true, // whether enabling comment function
     "CommentType": "leanote" // comment systme type, including leanote and disqus
     "DisqusId": "leanote", // id of disqus comment system
@@ -197,7 +182,7 @@ please note that the following structure should begin with a capital letter, lik
 ```
 
 ### ThemeInfo :
-the following just contains the basic information, it depends on the configuration of theme.json.
+The following just contains the basic information, it depends on the configuration of theme.json.
 ```
 {
     "Name": "leanote-elegant-theme",
@@ -279,9 +264,8 @@ archived by month, which is used in Archive type.
 ```
 
 ## theme.json:  theme configuration file
-the configuration use json data type, note that Name, Desc, Version, Author, AuthorUrl are must and these fields begin with capital character.
-Of course you could define other configuration as you like, such as
-FriendLinks and you could get value by using  $.themeInfo.FriendLinks.
+
+The configuration use json data type, note that Name, Desc, Version, Author, AuthorUrl are required and these fields begin with capital character. Of course you could define other configuration as you like, such as FriendLinks and you could get value by using `$.themeInfo.FriendLinks`.
 
 Note:
 1. As the json grammar is strict, the key must be within double quotations and must not end with ',' 
@@ -299,15 +283,13 @@ Note:
 }
 ```
 
-
 Next we will analyze other variables in each page in detail.
-
 
 ### index.html
 |variables    |           desc|
 | ------------- |:-------------:|
-|$.posts       |          type is []Post, post list|
-|$.pagingBaseUrl     |    paging base url, like http://demo.leanote.com , $.pagingBaseUrl exists in cate.html, search.html, tag_posts.html, but the values are different.|
+|$.posts       |          data type is []Post, post list|
+|$.pagingBaseUrl     |    paging base url, like `http://demo.leanote.com` , `$.pagingBaseUrl` exists in cate.html, search.html, tag_posts.html, but the values are different.|
 
 
 ### cate.html
@@ -316,15 +298,15 @@ Next we will analyze other variables in each page in detail.
 |$.curCateTitle  |       current category title |
 |$.curCateId     |        current category id |
 |$.pagingBaseUrl  |       paging base url |
-|$.posts          |       type is []Post, post list of the current category |
+|$.posts          |       data type is []Post, post list of the current category |
 
 
 ### post.html 
 |variables         |      desc |
 | ------------- |:-------------:|
-|$.post         | type is Post, current post information |
-|$.prePost      | type is Post, the last post, no content |
-|$.nextPost     |        type is Post, the next post, no content |
+|$.post         | data type is Post, current post information |
+|$.prePost      | data type is Post, the last post, no content |
+|$.nextPost     | data type is Post, the next post, no content |
 
 
 ### search.html
@@ -332,14 +314,14 @@ Next we will analyze other variables in each page in detail.
 | ------------- |:-------------:|
 |$.keywords     |         search keyword |
 |$.pagingBaseUrl |        paging base url |
-|$.posts         |        type is []Post, post list |
+|$.posts         |       data type is []Post, post list |
 
 
 
 ### archive.html
 |variables         |      desc  |
 | ------------- |:-------------:|
-|$.archives     |         type is []Archive |
+|$.archives     |        data type is []Archive |
 |$.curCateTitle      |    current category title, if passing cateId, the archives could be shown by category |
 |$.curCateId     |        current category id, if passing cateId, the archives could be shown by category|
 
@@ -387,26 +369,19 @@ by month:
 </ul> 
 ```
 
-
-the archive page could also be queried by category, year or month.
-such as url: `{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx`
-means query the archives which the category is xxxxxx and the date is November， 2014.
-
-
+The archive page could also be queried by category, year or month. Such as url: `{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx`, it query the archives which the category is xxxxxx and the date is November 2014.
 
 ### single.html
 | variables     |          desc |
 | ------------- |:-------------:|
 |$.curSingleId   |        current single page id |
-|$.single        |        type is Single, single page information |
+|$.single        |       data type is Single, single page information |
 
 
 ### tags.html
 |variables      |         desc |
 | ------------- |:-------------:|
-|$.tags         |         type is []TagCount |
-
-
+|$.tags         |        data type is []TagCount |
 
 
 ### tag_posts.html
@@ -414,40 +389,37 @@ means query the archives which the category is xxxxxx and the date is November�
 | ------------- |:-------------:|
 |$.curTag       |        current tag |
 |$.pagingBaseUrl  |       current paging base url |
-|$.posts          |       type is []Post, post list of the current category |
-
+|$.posts          |       data type is []Post, post list of the current category |
 
 
 ### 404.html   error page
 no special variable
 
+## Golang template grammar help:
 
+### about $ and .
 
-## golang template grammar help:
-about $ and .
-$ means the root context, a variable begins with $ is recommended.
-By doing so, you could still fetch the value when the context changes, like {{$.post.Title}}
+`$` means the root context, a variable begins with `$` is recommended. By using `$`, you could still fetch the value when the context changes, like {{$.post.Title}}
 
-. means current context, context would change when using {{range}} or {{for}} , for example, in index.html:
+`.` means current context, context would change when using {{range}} or {{for}} , for example, in index.html:
 ```
 {{range $.posts}}
     {{.Title}} <!-- print each post's title, the . here means the current post -->
 {{end}}
 ```
 
-### template reference
-A template could contain other templates, for example,
-{{template "header.html" $}} in index.html
+### Template reference
+A template could contain other templates, for example, {{template "header.html" $}} in index.html
 
-note:
+**note**:
 the context $ is necessary here, otherwise you could not refer to variables in header.html
 
+## Function:
+There are two methods to call function:
 
+1) pipeline  
+2) call function
 
-
-## function:
-there are two methods to call function:
-1) pipeline  2) call function
 call function is recommended which is easy to understand.
 
 the golang official doc has described it in detail:
@@ -469,22 +441,24 @@ a more complicated example:
 ```
 
 
-
 1) pipeline:
-{{param1| function name}}
-{{$.post.CreatedTime | datetime}}, the datetime here is a function
-and $.post.CreatedTime act as the function's parameter.
+
+`{{param1| function name}}`
+
+`{{$.post.CreatedTime | datetime}}`, the datetime is a function and $.post.CreatedTime act as the function's parameter.
 
 2) calling function
-{{function_name params1, params2, params3}}
-the previous example could also be implemented by {{datetime $.post.CreatedTime}}
 
+`{{function_name params1 params2 params3}}`
+
+The previous example could also be implemented by `{{datetime $.post.CreatedTime}}`
 
 
 ## if else condition judgement
-the value after if could be a variable like bool, string(not nil), object(not nil) or expression
 
-if the value is a variable ,there is a classic if else condition judgement in header.html
+The value after if could be a variable like bool, string(not nil), object(not nil) or expression
+
+If the value is a variable , there is a classic if else condition judgement in header.html
 ```
 <title>
 {{if $.curIsIndex}}
@@ -498,21 +472,20 @@ if the value is a variable ,there is a classic if else condition judgement in he
 {{end}}
 ```
 
-if the value is expression, there is a complex example in share_comment.html
+If the value is expression, there is a complex example in share_comment.html
 ```
 {{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
 {{end}}
 ```
+golang template could use eq, lt, gt... to compare, and ,or are also available, please note that eq, lt, gt, and, or  are all functions.
 
-golang template could use eq, lt, gt... to compare, and ,or are also available, please note that eq, lt, gt, and, or , are all functions.
-
-the previous example is equals to pseudocode as follows:
+The previous example is equals to pseudocode as follows:
 ```
 if ($.blogInfo.OpenComment && $.blogInfo.CommentType == "disqus")
 ```
 
 ## leanote build-in custom function
-blogTags print tags,  e.g. `{{blogTags $ .Tags}}`
-datetime, date time format, e.g. `{{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}`
-dateFormat custom datetime format, e.g. `{{dateFormat .PublicTime "2006-01-02"}}`
-raw : shows raw html, e.g. `{{$.post.Content | raw}}`
+* blogTags, print tags,  e.g. `{{blogTags $ .Tags}}`
+* datetime, date time format, e.g. `{{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}`
+* dateFormat, custom datetime format, e.g. `{{dateFormat .PublicTime "2006-01-02"}}`
+* raw, shows raw html, e.g. `{{$.post.Content | raw}}`
