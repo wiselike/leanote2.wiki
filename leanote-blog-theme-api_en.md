@@ -163,7 +163,7 @@ data type is `[]Post`, `Post` data structure is in the following
 
 Please note that the following structure should begin with a capital letter, like {{$.blogInfo.Title}}
 
-### BlogInfo :
+### BlogInfo
 ```
 {
     "UserId": "user id",
@@ -181,7 +181,8 @@ Please note that the following structure should begin with a capital letter, lik
 }
 ```
 
-### ThemeInfo :
+### ThemeInfo
+
 The following just contains the basic information, it depends on the configuration of theme.json.
 ```
 {
@@ -194,7 +195,7 @@ The following just contains the basic information, it depends on the configurati
 }
 ```
 
-### Cate,  category:
+### Cate (category)
 ```
 {
     "CateId": "1232232",
@@ -203,7 +204,7 @@ The following just contains the basic information, it depends on the configurati
 }
 ```
 
-### Post:
+### Post
 ```
 {
     "NoteId":      "1232323" // a post is also a note, so using noteId as the primary key
@@ -220,12 +221,11 @@ The following just contains the basic information, it depends on the configurati
     "CommentNum":  1232, // comment number
     "ReadNum":     32, // read number
     "LikeNum":     33, // liked number
-    "IsMarkdown":  false, // boolean type, whether a markdown post,if true, the content is markdown, else htmel content.
+    "IsMarkdown":  false, // boolean type, whether a markdown post, if true, the content is markdown,or is html.
 }
 ```
 
-
-### Archive:
+### Archive
 ```
 {
     "Year": 2012 // year
@@ -234,8 +234,9 @@ The following just contains the basic information, it depends on the configurati
 }
 ```
 
-### MonthArchive:
-archived by month, which is used in Archive type.
+### MonthArchive
+
+Archived by month, which is used in Archive type.
 ```
 {
     "Month": 12 // month
@@ -243,7 +244,7 @@ archived by month, which is used in Archive type.
 }
 ```
 
-### Single:
+### Single
 ```
 {
     "SingleId":    "xxxxxxx", // id
@@ -255,7 +256,7 @@ archived by month, which is used in Archive type.
 }
 ```
 
-### TagCount:
+### TagCount
 ```
 {
     "Tag": "tag name", 
@@ -263,11 +264,11 @@ archived by month, which is used in Archive type.
 }
 ```
 
-## theme.json:  theme configuration file
+## theme.json, theme configuration file
 
-The configuration use json data type, note that Name, Desc, Version, Author, AuthorUrl are required and these fields begin with capital character. Of course you could define other configuration as you like, such as FriendLinks and you could get value by using `$.themeInfo.FriendLinks`.
+The configuration use json data type, note that the Name, Desc, Version, Author, AuthorUrl are required and these fields begin with capital character. Of course you could define other configuration as you like, such as FriendLinks and you could get value by using `$.themeInfo.FriendLinks`.
 
-Note:
+**Note**:
 1. As the json grammar is strict, the key must be within double quotations and must not end with ',' 
 2. The following configurations could not contain any comment, otherwise error would occur.
 ```
@@ -283,7 +284,7 @@ Note:
 }
 ```
 
-Next we will analyze other variables in each page in detail.
+Next we will analyze other special variables in each page in detail.
 
 ### index.html
 |variables    |           desc|
@@ -316,8 +317,6 @@ Next we will analyze other variables in each page in detail.
 |$.pagingBaseUrl |        paging base url |
 |$.posts         |       data type is []Post, post list |
 
-
-
 ### archive.html
 |variables         |      desc  |
 | ------------- |:-------------:|
@@ -325,9 +324,9 @@ Next we will analyze other variables in each page in detail.
 |$.curCateTitle      |    current category title, if passing cateId, the archives could be shown by category |
 |$.curCateId     |        current category id, if passing cateId, the archives could be shown by category|
 
+The posts could be shown by year or by month.
 
-the posts could be shown by year or by month:
-by year:
+By year:
 ```
 <ul>
     {{range $.archives}}
@@ -344,7 +343,7 @@ by year:
 </ul>
 ```
 
-by month:
+By month:
 ```
 <ul>
     {{range $.archives}}
@@ -369,7 +368,7 @@ by month:
 </ul> 
 ```
 
-The archive page could also be queried by category, year or month. Such as url: `{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx`, it query the archives which the category is xxxxxx and the date is November 2014.
+The archive page could also be queried by category, year or month. Such as url: `{{$.archiveUrl}}?year=2014&month=11&cateId=xxxxxx`, it query the archives that the category is xxxxxx and the date is November 2014.
 
 ### single.html
 | variables     |          desc |
@@ -411,7 +410,7 @@ no special variable
 ### Template reference
 A template could contain other templates, for example, {{template "header.html" $}} in index.html
 
-**note**:
+**Note**:
 the context $ is necessary here, otherwise you could not refer to variables in header.html
 
 ## Function:
@@ -432,14 +431,13 @@ the golang official doc has described it in detail:
     A parenthesized argument.
 ```
 
-a more complicated example:
+More complicated example:
 ```
 {{"put" | printf "%s%s" "out" | printf "%q"}}
     A more elaborate call. 
 {{"output" | printf "%s" | printf "%q"}}
     A longer chain.
 ```
-
 
 1) pipeline:
 
@@ -458,7 +456,7 @@ The previous example could also be implemented by `{{datetime $.post.CreatedTime
 
 The value after if could be a variable like bool, string(not nil), object(not nil) or expression
 
-If the value is a variable , there is a classic if else condition judgement in header.html
+If the value is a variable , there is a classic if else condition judgement in header.html:
 ```
 <title>
 {{if $.curIsIndex}}
@@ -472,12 +470,13 @@ If the value is a variable , there is a classic if else condition judgement in h
 {{end}}
 ```
 
-If the value is expression, there is a complex example in share_comment.html
+If the value is expression, there is a complex example in share_comment.html:
 ```
 {{if and $.blogInfo.OpenComment (eq $.blogInfo.CommentType "disqus")}}
 {{end}}
 ```
-golang template could use eq, lt, gt... to compare, and ,or are also available, please note that eq, lt, gt, and, or  are all functions.
+
+Golang template could use `eq`, `lt`, `gt`, `and` , `or`, please note that `eq`, `lt`, `gt`, `and`, `or` are all function.
 
 The previous example is equals to pseudocode as follows:
 ```
@@ -486,6 +485,6 @@ if ($.blogInfo.OpenComment && $.blogInfo.CommentType == "disqus")
 
 ## leanote build-in custom function
 * blogTags, print tags,  e.g. `{{blogTags $ .Tags}}`
-* datetime, date time format, e.g. `{{$.post.UpdatedTime | datetime}} {{$.post.UpdatedTime | date}}`
+* datetime, date, time format, e.g. `{{$.post.UpdatedTime | datetime}}`, `{{$.post.UpdatedTime | date}}`
 * dateFormat, custom datetime format, e.g. `{{dateFormat .PublicTime "2006-01-02"}}`
 * raw, shows raw html, e.g. `{{$.post.Content | raw}}`
