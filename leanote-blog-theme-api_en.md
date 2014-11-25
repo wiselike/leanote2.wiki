@@ -3,7 +3,7 @@
 The grammar of leanote blog template is based on the grammar of golang template.
 As the grammar of golang template is brief, it is easy for you to master it. You can refer to leanote's theme template.
 
-Hear is some basic usage:
+Here is some basic usage:
 
 * print: `{{$.blogInfo.UserId}}` means print blogInfo.UserId variable, e.g.:`{{$.blogInfo.UserId}}`
 
