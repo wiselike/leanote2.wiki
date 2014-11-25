@@ -1,3 +1,5 @@
+[中文版](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api)
+
 The grammar of leanote blog template is based on the grammar of golang template.
 As the grammar of golang template is brief, it is easy for you to master it. You can refer to leanote's theme template.
 
@@ -5,7 +7,7 @@ Hear is some basic usage:
 
 * print: `{{$.blogInfo.UserId}}` means print blogInfo.UserId variable, e.g.:`{{$.blogInfo.UserId}}`
 
-* judge：`{{if $.blogInfo.OpendComment}}` some statement `{{else}}` other statement `{{end}}`
+* judge：`{{if $.blogInfo.OpenComment}}` some statement `{{else}}` other statement `{{end}}`
 
 * range loop: `{{range $.posts}} {{.Title}} {{end}}` means loop through the posts and print the title of each post.
 
@@ -56,39 +58,38 @@ Standard theme template of leanote is as follows:
 
 ## Public variable
 
-Public variable could be used by all pages, including some public urls, page judge variable, `$.cates` --category list, `$.singles` --single page list, `$.themeInfo` theme info; `$.blogInfo` blog info, `$.tags` tag, `$.recentPosts` recent 5 posts. .
+Public variable could be used by all pages, including some public urls, page judge variable, `$.cates` --category list, `$.singles` --single page list, `$.themeInfo` theme info; `$.blogInfo` blog info, `$.tags` tag, `$.recentPosts` recent 5 posts.
 
 ### Url address:
 As leanote support second-level domains and custom domain, your url will be different based on you settings.
-e.g. you could set a seconed-level domain like
-`http://demo.leanote.com` and a custom domain like `http://demo.com`.
+e.g. you could set a second-level domain like `http://demo.leanote.com` and a custom domain like `http://demo.com`.
 Default leanote's blog domain is `http://blog.leanote.com`
 
 | variable	|  description       |
 | ------------- |:-------------:|
-|$.siteUrl	|current site address, e.g. `http://leanote.com` |
-|$.indexUrl	|my blog index address, e.g. `http://blog.leanote.com/username` |
-|$.cateUrl	|category page url, e.g. `http://demo.leanote.com/cate` |
-|$.postUrl	|post detail url, e.g. `http://demo.leanote.com/post` |
-|$.searchUrl	|search page url, e.g. `http://demo.leanote.com/search` |
-|$.singleUrl	|single page url, e.g. `http://demo.leanote.com/single` |
-|$.archivesUrl  |archives page url, e.g. `http://demo.leanote.com/archives`| 
-|$.tagsUrl	|e.g. `http://demo.leanote.com/tags` |
-|$.tagPostsUrl	|e.g. `http://demo.leanote.com/tag` | 
-|$.themeBaseUrl	|e.g. `/public/upload/123232/themes/32323`|
+|$.siteUrl	|current site address, e.g. `http://leanote.com`, `http://localhost:9000` |
+|$.indexUrl	|my blog index address, e.g. `http://blog.leanote.com/username` or `http://demo.leanote.com`, `http://demo.com`, The priority is From low to high, so if you have custom domain like `http://domain.com`, `$.indexUrl` is `http://demo.com`|
+|$.cateUrl	|category page url, e.g. `http://blog.leanote.com/cate/username`, or `http://demo.leanote.com/cate`, or `http://demo.com/cate` |
+|$.postUrl	|post detail url, e.g. 如 `http://blog.leanote.com/post/username`, or `http://demo.leanote.com/post`, or `http://demo.com/post`  |
+|$.searchUrl	|search page url, e.g. `http://blog.leanote.com/search/username`, or `http://demo.leanote.com/search`, or `http://demo.com/search` |
+|$.singleUrl	|single page url, e.g. `http://blog.leanote.com/single/username`, or `http://demo.leanote.com/single` or `http://demo.com/single` |
+|$.archiveUrl  |archives page url, e.g. `http://blog.leanote.com/archives/username`, or `http://demo.leanote.com/archives`, or `http://demo.com/archives`| 
+|$.tagsUrl	|tag list url, e.g. `http://blog.leanote.com/tags/username`, `http://demo.leanote.com/tags`, `http://demo.com/tags` |
+|$.tagPostsUrl	|tag's posts url, e.g. `http://blog.leanote.com/tag/usename`, or `http://demo.leanote.com/tag`, or `http://demo.com/tag` | 
+|$.themeBaseUrl	|the current theme's path, e.g. `/public/upload/123232/themes/32323`|
 
 
 ** note** 
-the previous `$.postUrl`, `$.searchUrl`, `$.singleUrl`, `$.cateUrl`, `$.tagPostsUrl`, `$.themeBaseUrl` are all base address, you need to add other related information to use, e.g.:
+The `$.postUrl`, `$.searchUrl`, `$.singleUrl`, `$.cateUrl`, `$.tagPostsUrl`, `$.themeBaseUrl` are all base address, you need to add other related information to use, e.g.:
 
-* the url of a post is `{{$.postUrl}}/post_Id`
+* the url of a post is `{{$.postUrl}}/UrlTitle or NoteId`
 * the url of a search page is `{{$.searchUrl}}?keywords=your_search_keywords`
-* the url of posts list of a category is `{{$.cateUrl}}/your_categoryId`
-* the url of a single page is  `{{$.singleUrl}}/single_page_id`
+* the url of posts list of a category is `{{$.cateUrl}}/UrlTitle or your_categoryId`
+* the url of a single page is  `{{$.singleUrl}}/UrlTitle or single_page_id`
 * the url of post list of a tag is   `{{$.tagPostsUrl}}/your_tag`
 * the url of referred static file is   `{{$.themeBaseUrl}}/style.css`
 
-Leanote defined some public static file url:
+Leanote has defined some public static file url:
 
 |variable      |description       |
 | ------------- |:-------------:|
@@ -103,7 +104,7 @@ Leanote defined some public static file url:
 |$.prettifyCssUrl	|  google code prettify css address |
 
 
-There are some js files under public/blog/js directory as follows, you can load them by referring to address like `/public/blog/js/xx.js` :
+There are some js files under `public/blog/js` directory as follows, you can load them by referring to address like `/public/blog/js/xx.js` :
 * bootstrap-dialog.min.js
 * bootstrap-hover-dropdown.js
 * jquery-cookie-min.js
@@ -114,7 +115,7 @@ There are some js files under public/blog/js directory as follows, you can load 
 If you still need other js and css file, you could new a file and load them by `{{$.themeBaseUrl}}/your_static_file`
 
 ### Page judge:
-Page judge is used for judging what is the current page,like index page or category page.
+Page judge is used for judging what is the current page, like index page or category page.
 
 |variable	|  description |
 | ------------- |:-------------:|
