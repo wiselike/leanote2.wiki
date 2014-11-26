@@ -103,3 +103,76 @@ user_blogs
 users
 ```
 
+The initial users table has two accounts
+```
+user1 username: admin, password: abc123 (administrator who have permission to operate on background system)
+user2 username: demo@leanote.com, password: demo@leanote.com (just for experiencing)
+```
+OK, the data has been imported. Now you need to insert a new user to leanote database, like root account in mysql. Mongodb initially doesn't have any account, which is not secure, so you need to insert a new user to connect to leanoate database(note: the account here is not the user in user table but the account which is used to connect to leanote database).
+
+```
+> use leanote;
+# add a new user, root, pasword is abc123
+> db.addUser("root", "abc123");
+{
+	"_id" : ObjectId("53688d1950cc1813efb9564c"),
+	"user" : "root",
+	"readOnly" : false,
+	"pwd" : "e014bfea4a9c3c27ab34e50bd1ef0955"
+}
+# test if correct
+> db.auth("root", "abc123");
+1 #return 1 means success 
+```
+After you have inserted the root user, you can re-run mongod, and open access authentication.
+You can enter ctrl+c to exit mongodb. 
+
+
+start mongod:
+```
+$> mongod --dbpath /home/user1/data --auth
+```
+
+
+## configure leanote
+
+edit /home/user1/leanote/conf/app.conf, you usually only need to modify db.username and db.password on the configuration of mongodb.
+
+```
+# mongdb
+db.host=localhost
+db.port=27017
+db.dbname=leanote # required
+db.username=root # if not exists, please leave blank
+db.password=abc123 # if not exists, please leave blank
+```
+NOTE!! You need to modify app.secret, please change it to a different value, if not, there will be secure problem.
+
+
+## run leanote
+
+```
+$> cd /home/user1/leanote/bin
+$> sudo sh run.sh
+# if the terminal print the following message, it means success.
+...
+TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/user1/leanote/bin/src/github.com/leanote/leanote/conf/routes
+Go to /@tests to run the tests.
+Listening on :80...
+```
+Congratulations, open you browser and enter localhost as the address, you just need to experience leanote.
+恭喜你, 打开浏览器输入: localhost体验leanote吧
+
+## trouble shooting
+### issue1: 
+```
+Go to /@tests to run the tests.
+panic: auth fails
+
+goroutine 1 [running]:
+github.com/leanote/leanote/app/db.Init()
+	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
+gi
+```
+answer: the database configuration is not correct, please check if the username and password in leanote/conf/app.conf is correct.
+
