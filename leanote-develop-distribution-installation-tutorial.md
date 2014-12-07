@@ -1,19 +1,19 @@
-leanote develop distribution is suitable for developer or those who need to use the new feature quickly.
+Leanote develop distribution is suitable for developer or those who need to use the new feature quickly.
 
-installation steps:
+Installation steps:
 
-1. install golang
-2. fetch revel and leanote source code
-3. install mongodb
-4. import initial data
-5. use revel to run leanote
+1. Install golang
+2. Fetch revel and leanote source code
+3. Install mongodb
+4. Import initial data
+5. Use revel to run leanote
 
 
-## install golang
+## Install golang
 
 Go to golang.org to download the newest golang corresponding to your os.
 
-fast download:
+Fast download:
 
 * linux 64-bit: http://www.golangtc.com/static/go/go1.3.1.linux-amd64.tar.gz
 * linux 32-bit: http://www.golangtc.com/static/go/go1.3.1.linux-386.tar.gz
@@ -47,41 +47,22 @@ $> go version
 go version go1.3.1 linux/amd64
 ```
 
-## fetch revel and leanote
+## Fetch revel and leanote
 
 You can use 「go get」 to download package. As 「go get」 will call git and mercurial, so you need to install them first.
 
-### install git
+### Install git
 
-under ubuntu
+Under ubuntu
 ```
 $> sudo apt-get install git-core openssh-server openssh-client
 ```
 
-under centos please reference http://www.ccvita.com/370.html
+Under centos please reference http://www.ccvita.com/370.html
 
-### fetch revel and leanote
+### Fetch revel and leanote
 
-#### method 1
-1) download leanote dependent packages
-
-http://pan.baidu.com/s/1mguVPhu contains all the dependent packages,download and extract,move the three folders(github.com, code.google.com, gopkg.in) to `/home/user1/gopackage/src`.
-
-then you need to generate revel binary command:
-```
-$> go get github.com/revel/cmd/revel
-```
-
-2) download leanote
-
-You can either downlaod zip package from github.com or use `git clone git@github.com:leanote/leanote.git` to download. Then extract zip package and move leanote to `/home/user1/gopackage/src/github.com/leanote/`
-
-You had better execute the following command to avoid some dependent packages doesn't not exist.
-```
-$> go get github.com/leanote/leanote/app
-```
-
-#### method2
+#### Method 1
 
 Open the terminal, type the following command to download revel , leanote and related dependent packages.
 It may take long time to download these files, please wait patiently.
@@ -91,25 +72,33 @@ $> go get github.com/leanote/leanote/app
 ```
 Source code of leanote is under /home/user1/gopackage/src/github.com/leanote/leanote directory.
 
-### the problems you may encounter about method 2
+#### Method 2
+1) download leanote dependent packages
+
+http://pan.baidu.com/s/1mguVPhu contains all the dependent packages,download and extract,move the three folders(github.com, code.google.com, gopkg.in) to `/home/user1/gopackage/src`.
+
+Then you need to generate revel binary command:
 ```
 $> go get github.com/revel/cmd/revel
-package code.google.com/p/go.net/websocket: Get https://code.google.com/p/go/source/checkout?repo=net: dial tcp 74.125.235.102:443: i/o timeout
 ```
 
-reason: for google is blocked in China, so if you are in China, please [click here to download google package: code.google.com.tar.gz](http://leanote.com/attach/download?attachId=54202c824fadc0115d000001) to download.
+2) Download leanote
 
-extract it and move the folder(code.google.com) to /home/user1/gopackage/src/.
+You can either downlaod zip package from github.com or use `git clone git@github.com:leanote/leanote.git` to download. Then extract zip package and move leanote to `/home/user1/gopackage/src/github.com/leanote/`
 
+You had better execute the following command to avoid some dependent packages doesn't not exist.
+```
+$> go get github.com/leanote/leanote/app
+```
 
-## install mongodb
+## Install mongodb
 
-download address:  http://www.mongodb.org/downloads 
+Download address:  http://www.mongodb.org/downloads 
 
-fast download:
+Fast download:
 64-bit linux mongodb: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 
-download the file to /home/user1, extract the file.
+Download the file to /home/user1, extract the file.
 ```
 $> cd /home/user1
 $> tar -xzvf mongodb-linux-x86_64-2.6.4.tgz/
@@ -130,7 +119,7 @@ To make your modification take effect
 $> source /etc/profile
 ```
 
-### Test using mongodb
+### Test mongodb
 
 Make a new folder data under /home/user1 to store data.
 ```
@@ -151,9 +140,9 @@ $> mongo
 Now your mongodb installation is complete, let's import initial data for mongodb.
 
 
-## import initial data
+## Import initial leanote data
 
-leanote's initial data is in /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
+Leanote's initial data is in /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
 
 Open terminal and type the following the following command to import initial data:
 ```
@@ -185,7 +174,7 @@ user_blogs
 users
 ```
 
-the initial users table has two accounts:
+The initial users table has two accounts:
 ```
 user1 username: admin, password: abc123 (administrator who can manage background system)
 user2 username: demo@leanote.com, password: demo@leanote.com (just for experiencing)
@@ -210,13 +199,13 @@ OK, the data has been imported. Now you need to add a new user to leanote databa
 
 After you have inserted the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
 
-start mongod:
+Start mongod:
 
 ```
 $> mongod --dbpath /home/user1/data --auth
 ```
 
-## configure leanote
+## Configure leanote
 * copy leanote/conf/app.conf-default to leanote/conf/app.conf
 * copy leanote/conf/routes-default to leanote/conf/routes
 * edit /home/user1/leanote/conf/app.conf, you usually only need to modify db.username and db.password on the configuration of mongodb.
@@ -231,14 +220,14 @@ db.password=abc123 # if not exists, please leave blank
 ```
 NOTE!! You need to modify app.secret, please change it to a different value, if not, there will be secure problem.
 
-## run leanote
+## Run leanote
 
 ```
 $> revel run github.com/leanote/leanote
 ```
 Congratulations, open you browser and enter localhost as the address, you just need to experience leanote.
 
-## how to update leanote?
+## How to update leanote?
 
 You can use git pull to fetch the newest version of leanote. If you have modified leanote, you can fetch(
 fetch is recommended) the newest leanote to local and merge with your local version.
@@ -249,8 +238,8 @@ git diff tmp # compare and diff
 git merge tmp # merge the newest leanote with your local version
 ```
 
-## trouble shooting
-### issue1: 
+## Trouble shooting
+### Issue1: 
 ```
 Go to /@tests to run the tests.
 panic: auth fails
