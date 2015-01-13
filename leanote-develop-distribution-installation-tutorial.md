@@ -206,9 +206,8 @@ $> mongod --dbpath /home/user1/data --auth
 ```
 
 ## Configure leanote
-* copy leanote/conf/app.conf-default to leanote/conf/app.conf
-* copy leanote/conf/routes-default to leanote/conf/routes
-* edit /home/user1/leanote/conf/app.conf, you usually only need to modify db.username and db.password on the configuration of mongodb.
+
+Edit /home/user1/leanote/conf/app.conf, you usually only need to modify db.username and db.password on the configuration of mongodb.
 
 ```
 # mongdb
