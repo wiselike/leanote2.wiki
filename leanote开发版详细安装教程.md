@@ -218,9 +218,8 @@ $> mongod --dbpath /home/user1/data --auth
 
 ## 配置leanote
 
-* 复制 leanote/conf/app.conf-default 到  leanote/conf/app.conf
-* 复制 leanote/conf/routes-default 到  leanote/conf/routes
-* 修改leanote/conf/app.conf, mongodb的配置一般只需要修改db.username和db.password就行了
+修改leanote/conf/app.conf, mongodb的配置一般只需要修改db.username和db.password就行了
+
 ```
 # mongdb
 db.host=localhost
