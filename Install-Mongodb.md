@@ -2,7 +2,7 @@
 
 see http://www.mongodb.org to install mongodb first.
 
-## Inport initial data to mongodb
+## Import initial data to mongodb
 
 ```
 $> mongod
