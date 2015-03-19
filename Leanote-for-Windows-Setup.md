@@ -159,7 +159,7 @@ revel run github.com/leanote/leanote
 
 ####**★注意：此时这个命令行窗口不关闭，最小化（与之前的MongoDB命令行窗口一样）**
 
-到此，Windows下安装Leanote正式结束，记得之前的俩个命令行窗口不能关闭。
+到此，Windows下安装Leanote正式结束，记得之前的**俩个命令行窗口**不能关闭。
 现在你就可以打开浏览器，输入`http://localhost`
 用之前导入原始数据包含的用户:
 
