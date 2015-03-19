@@ -145,12 +145,12 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 ```
 go install github.com/revel/cmd/revel  
 
-#生成revel命令
-#继续输入
+# 生成revel命令
+# 继续输入
 
 revel run github.com/leanote/leanote  
 
-#启动leanote  
+# 启动leanote  
 ```
 
 正常启动界面 如下图：
