@@ -78,9 +78,9 @@ C:\>mongod --dbpath C:\dbanote
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image012.png)
 
-####**★注意:此时这个命令行窗口最小化，不要关闭！切记！！！ ** 
+####**★注意:此时这个命令行窗口最小化，不要关闭！切记！！！** 
 重新打开一个终端, 使用下mongodb（直接按WinKey+R 输入cmd 打开命令行）
-输入
+输入:
 ```
 C:\> mongo
 C:\> show dbs
@@ -161,7 +161,7 @@ revel run github.com/leanote/leanote
 
 到此，Windows下安装Leanote正式结束，记得之前的俩个命令行窗口不能关闭。
 现在你就可以打开浏览器，输入`http://localhost`
-用之前导入原始数据包含的用户
+用之前导入原始数据包含的用户:
 
 ```
 user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
