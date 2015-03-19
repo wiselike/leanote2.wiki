@@ -236,7 +236,7 @@ C:\ >mongo
 用户添加好后重新运行下mongodb, 并开启权限验证. 在mongod的终端按`ctrl+c`即可退出mongodb.
 
 ```
-#重新启动mongodb:
+# 重新启动mongodb:
 
 $> mongod --dbpath C:\Dbanote  –auth  
 ```
