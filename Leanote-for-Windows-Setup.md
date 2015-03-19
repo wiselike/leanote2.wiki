@@ -224,11 +224,7 @@ C:\ >mongo
 
 如下图：
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image025.png)
-####**★注意：导入成功的数据已经包含2个用户**
-```
-user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
-user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
-```
+
 
 用户添加好后重新运行下mongodb, 并开启权限验证. 在mongod的终端按`ctrl+c`即可退出mongodb.
 
