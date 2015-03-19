@@ -1,4 +1,6 @@
-leanote开发版适合开发人员 或 需要快速更新功能的用户
+leanote开发版适合开发人员 或 需要快速更新功能的朋友.
+
+Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
 国内用户可能在下载leanote时会很慢, https://github.com/leanote/leanote-all 仓库准备了leanote源码及依赖, 可前去下载.
 
