@@ -1,5 +1,7 @@
 推荐安装开发版, 这样方便更新.
 
+Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
+
 安装步骤:
 
 1. 下载leanote二进制版
