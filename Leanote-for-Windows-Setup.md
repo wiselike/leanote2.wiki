@@ -160,7 +160,14 @@ revel run github.com/leanote/leanote
 ####**★注意：此时这个命令行窗口不关闭，最小化（与之前的MongoDB命令行窗口一样）**
 
 到此，Windows下安装Leanote正式结束，记得之前的俩个命令行窗口不能关闭。
-现在你就可以打开浏览器，输入`http://localhost`来访问你的自建笔记环境了。
+现在你就可以打开浏览器，输入`http://localhost`
+用之前导入原始数据包含的用户
+
+```
+user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
+user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
+```
+来访问你的自建笔记环境了。
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image023.png)
 
