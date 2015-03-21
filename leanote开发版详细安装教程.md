@@ -2,8 +2,6 @@ leanote开发版适合开发人员 或 需要快速更新功能的朋友.
 
 Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
-国内用户可能在下载leanote时会很慢, https://github.com/leanote/leanote-all 仓库准备了leanote源码及依赖, 可前去下载.
-
 安装步骤:
 
 1. 安装golang
@@ -88,7 +86,9 @@ leanote的源码在/home/user1/gopackage/src/github.com/leanote/leanote下
 
 到 http://www.mongodb.org/downloads 去下载
 
-传送门: 64位linux mongodb下载链接 http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
+传送门: 
+* 64位linux mongodb 2.6.4下载链接 http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
+* 64位linux mongodb 3.0.1下载链接 https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 下载到/home/user1下, 直接解压即可
 ```
@@ -137,9 +137,15 @@ mongodb安装到此为止, 下面为mongodb导入数据leanote初始数据
 
 leanote初始数据在/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data中
 
-打开终端, 输入以下命令导入数据
+mongodb v2 与 v3 版本导入数据会有所不同
+
+mongodb v2 导入数据命令:
 ```
-$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/leanote/mongodb_backup/leanote_install_data/
+```
+mongodb v3 导入数据命令:
+```
+mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
 
 现在在mongodb中已经新建了leanote数据库, 可用命令查看下leanote有多少张表
@@ -155,16 +161,7 @@ files
 has_share_notes
 note_content_histories
 note_contents
-notebooks
-notes
-share_notebooks
-share_notes
-system.indexes
-system.users
-tags
-tokens
-user_blogs
-users
+....
 ```
 
 初始数据users表中已有2个用户:
@@ -173,7 +170,50 @@ user1 username: admin, password: abc123 (管理员, 只有该用户可以管理�
 user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
 
-OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
+## 配置leanote
+文件: leanote/conf/app.conf
+
+请修改要修改app.secret, 请随意修改一个值, 若不修改, 会有安全问题!
+
+其它的配置请保持不变, 若需要配置数据库信息, 请查看下文 "问题3"
+
+## 运行leanote
+```
+$> revel run github.com/leanote/leanote
+```
+恭喜你, 打开浏览器输入: localhost体验leanote吧
+
+
+## 问题汇总
+
+### 问题1: 运行出错
+```
+Go to /@tests to run the tests.
+panic: auth fails
+
+goroutine 1 [running]:
+github.com/leanote/leanote/app/db.Init()
+	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
+```
+解答:
+
+数据库配置有问题, 请修改leanote/conf/app.conf文件, 是否用户名和密码配置有误?
+
+### 问题2: 修改默认80端口?
+修改leanote/conf/app.conf, 比如改成9000
+```
+http.port=9000
+
+site.url=http://localhost:9000
+```
+
+### 问题3: 为数据库添加用户
+
+像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
+
+mognodb v2与v3创建用户命令有所不同
+
+mongodb v2 创建用户如下:
 ```
 # 首先切换到leanote数据库下
 > use leanote;
@@ -189,6 +229,20 @@ OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一
 > db.auth("root", "abc123");
 1 # 返回1表示正确
 ```
+mongodb v3 创建用户如下:
+```
+# 首先切换到leanote数据库下
+> use leanote;
+# 添加一个用户root, 密码是abc123
+> db.createUser({
+    user: 'root',
+    pwd: 'abc123',
+    roles: [{role: 'userAdmin', db: 'leanote'}]
+});
+# 测试下是否正确
+> db.auth("root", "abc123");
+1 # 返回1表示正确
+```
 
 用户添加好后重新运行下mongodb, 并开启权限验证. 在mongod的终端按ctrl+c即可退出mongodb.
 
@@ -197,27 +251,17 @@ OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一
 $> mongod --dbpath /home/user1/data --auth
 ```
 
-## 配置leanote
+**还要修改配置文件** : 修改 leanote/conf/app.conf:
 
-修改leanote/conf/app.conf, mongodb的配置一般只需要修改db.username和db.password就行了
-
-```
-# mongdb
+````
 db.host=localhost
 db.port=27017
 db.dbname=leanote # required
 db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
-注意!! 还需要修改app.secret, 请随意修改一个值, 若不修改, 会有安全问题!
 
-## 运行leanote
-```
-$> revel run github.com/leanote/leanote
-```
-恭喜你, 打开浏览器输入: localhost体验leanote吧
-
-## 如何更新leanote?
+### 问题4: 如何更新leanote?
 
 可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
 ```
@@ -225,18 +269,3 @@ git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
 git diff tmp # 查看tmp与本地的不同
 git merge tmp # 合并到本地
 ```
-
-## 问题汇总
-
-### 问题1: 
-```
-Go to /@tests to run the tests.
-panic: auth fails
-
-goroutine 1 [running]:
-github.com/leanote/leanote/app/db.Init()
-	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
-```
-解答:
-
-数据库配置有问题, 请修改leanote/conf/app.conf文件, 是否用户名和密码配置有误?
