@@ -14,7 +14,7 @@ Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leano
 
 ##安装golang
 
-去golang.org上下载最新版golang (1.3.1) 如果被墙, 可以在 http://golangtc.com/download 下载.
+去golang.org上下载最新版golang (1.3.1+) 如果被墙, 可以在 http://golangtc.com/download 下载.
 
 快速下载:
 
@@ -66,25 +66,13 @@ centos下安装git 请参考: http://www.ccvita.com/370.html
 
 ### 获取revel和leanote
 
-#### 方法1
-考虑到国内(你懂的)原因, 下载google, leanote会很慢, 此时可使用该方法.
+#### **推荐** 方法1: 直接从[leante-all](https://github.com/leanote/leanote-all)仓库下载leanote源码及依赖包
 
-1) 下载leanote依赖包
+请下载 [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). 解压后将src内的文件夹放至 `/home/user1/gopackage/src/下`
 
-leanote已准备好的所有依赖包: http://pan.baidu.com/s/1mguVPhu 下载好后解压, 将里面的3个文件夹 github.com, code.google.com, gopkg.in 放到`/home/user1/gopackage/src`下.
-
-之后还需要运行来生成revel二进制命令
+使用如下命令生成revel二进制命令, 稍后运行leanote需要用到
 ```
-$> go get github.com/revel/cmd/revel
-```
-
-2) 下载leanote
-
-直接从github.com下下载zip包, 或使用`git clone git@github.com:leanote/leanote.git`下载, 将leanote放至 `/home/user1/gopackage/src/github.com/leanote/下`
-
-之后最好还执行下, 为避免有些依赖包没有
-```
-$> go get github.com/leanote/leanote/app
+$> go install github.com/revel/cmd/revel
 ```
 
 #### 方法2
@@ -95,17 +83,6 @@ $> go get github.com/revel/cmd/revel
 $> go get github.com/leanote/leanote/app
 ```
 leanote的源码在/home/user1/gopackage/src/github.com/leanote/leanote下
-
-### 方法2很可能遇到的问题:
-```
-$> go get github.com/revel/cmd/revel
-package code.google.com/p/go.net/websocket: Get https://code.google.com/p/go/source/checkout?repo=net: dial tcp 74.125.235.102:443: i/o timeout
-```
-原因: 因为google被墙的原因, 真是悲剧. 我特意将所需要google包打包好, 请下载:
-
-[点击此下载所需要google包code.google.com.tar.gz](http://leanote.com/attach/download?attachId=54202c824fadc0115d000001)
-
-解压后将文件夹(code.google.com)放到/home/user1/gopackage/src/下
 
 ## 安装mongodb
 
