@@ -51,20 +51,7 @@ go version go1.3.1 linux/amd64
 
 ## 获取revel和leanote
 
-可以使用golang的go get 来下载包, 这个命令会调用git, 所以必须先安装git
-
-### 安装git
-
-ubuntu下安装git
-```
-$> sudo apt-get install git-core openssh-server openssh-client
-```
-
-centos下安装git 请参考: http://www.ccvita.com/370.html
-
-### 获取revel和leanote
-
-#### **推荐** 方法1: 直接从[leante-all](https://github.com/leanote/leanote-all)仓库下载leanote源码及依赖包
+### **推荐** 方法1: 直接从[leante-all](https://github.com/leanote/leanote-all)仓库下载leanote源码及依赖包
 
 请下载 [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). 解压后将src内的文件夹放至 `/home/user1/gopackage/src/下`
 
@@ -73,7 +60,20 @@ centos下安装git 请参考: http://www.ccvita.com/370.html
 $> go install github.com/revel/cmd/revel
 ```
 
-#### 方法2
+### 方法2
+
+该方法使用golang的 `go get` 来下载包, 这个命令会调用git, 所以必须先安装git
+
+#### 安装git
+
+ubuntu下安装git
+```
+$> sudo apt-get install git-core openssh-server openssh-client
+```
+
+centos下安装git 请参考: http://www.ccvita.com/370.html
+
+#### 获取revel和leanote
 
 打开终端, 以下命令会下载revel和leanote及依赖包, 时间可能会有点久, 请耐心等待.
 ```
@@ -181,7 +181,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 ```
 $> revel run github.com/leanote/leanote
 ```
-恭喜你, 打开浏览器输入: localhost体验leanote吧
+恭喜你, 打开浏览器输入: `http://localhost` 体验leanote吧
 
 
 ## 问题汇总
