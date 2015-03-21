@@ -251,6 +251,8 @@ Start mongodb with authorization:
 $> mongod --dbpath /home/user1/data --auth
 ```
 
+Restart leanote via `revel run github.com/leanote/leanote`
+
 ### Issue: How to update leanote?
 
 You can use git pull to fetch the newest version of leanote. If you have modified leanote, you can fetch(
