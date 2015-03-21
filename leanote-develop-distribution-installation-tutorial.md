@@ -163,7 +163,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for experienc
 
 ## Configure leanote
 
-Edit /home/user1/leanote/conf/app.conf, You need to modify `app.secret`, please change it to a different value, if not, there will be secure problem.
+Edit conf/app.conf, You need to modify `app.secret`, please change it to a different value, if not, there will be secure problem.
 
 ## Run leanote
 ```
