@@ -49,9 +49,20 @@ go version go1.3.1 linux/amd64
 
 ## Fetch revel and leanote
 
-You can use 「go get」 to download package. As 「go get」 will call git and mercurial, so you need to install them first.
 
-### Install git
+#### **Recommend** Method 1: Download all leanote source and dependencies from [leanote-all](https://github.com/leanote/leanote-all)
+
+ Download [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). Extract it and move the src directory to `/home/user1/gopackage/`
+
+Use the following cmd to generate `revel` which will be used to run leanote.
+```
+$> go install github.com/revel/cmd/revel
+```
+### Method 2
+
+This method use 「go get」 to download package. As 「go get」 will call git and mercurial, so you need to install them first.
+
+#### Install git
 
 Under ubuntu
 ```
@@ -60,9 +71,7 @@ $> sudo apt-get install git-core openssh-server openssh-client
 
 Under centos please reference http://www.ccvita.com/370.html
 
-### Fetch revel and leanote
-
-#### Method 1
+#### Fetch revel and leanote
 
 Open the terminal, type the following command to download revel , leanote and related dependent packages.
 It may take long time to download these files, please wait patiently.
@@ -72,31 +81,13 @@ $> go get github.com/leanote/leanote/app
 ```
 Source code of leanote is under /home/user1/gopackage/src/github.com/leanote/leanote directory.
 
-#### Method 2
-1) download leanote dependent packages
-
-http://pan.baidu.com/s/1mguVPhu contains all the dependent packages,download and extract,move the three folders(github.com, code.google.com, gopkg.in) to `/home/user1/gopackage/src`.
-
-Then you need to generate revel binary command:
-```
-$> go get github.com/revel/cmd/revel
-```
-
-2) Download leanote
-
-You can either downlaod zip package from github.com or use `git clone git@github.com:leanote/leanote.git` to download. Then extract zip package and move leanote to `/home/user1/gopackage/src/github.com/leanote/`
-
-You had better execute the following command to avoid some dependent packages doesn't not exist.
-```
-$> go get github.com/leanote/leanote/app
-```
-
 ## Install mongodb
 
 Download address:  http://www.mongodb.org/downloads 
 
 Fast download:
-64-bit linux mongodb: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
+* 64-bit linux mongodb 2.6.4: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
+* 64-bit linux mongodb 3.0.1: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 Download the file to /home/user1, extract the file.
 ```
@@ -144,9 +135,17 @@ Now your mongodb installation is complete, let's import initial data for mongodb
 
 Leanote's initial data is in /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
 
-Open terminal and type the following the following command to import initial data:
+Open terminal and type the following the following command to import initial data
+
+The import data cmd in mognodb v2 and mongodb v3 is different
+
+For mongodb v2:
 ```
 $> mongorestore -h localhost -d leanote --directoryperdb /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+```
+For mongodb v3:
+```
+mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
 
 Now mongodb has created leanote database, you can query how many tables leanote database has.
@@ -163,15 +162,7 @@ has_share_notes
 note_content_histories
 note_contents
 notebooks
-notes
-share_notebooks
-share_notes
-system.indexes
-system.users
-tags
-tokens
-user_blogs
-users
+...
 ```
 
 The initial users table has two accounts:
@@ -180,7 +171,44 @@ user1 username: admin, password: abc123 (administrator who can manage background
 user2 username: demo@leanote.com, password: demo@leanote.com (just for experiencing)
 ```
 
+## Configure leanote
+
+Edit /home/user1/leanote/conf/app.conf, You need to modify `app.secret`, please change it to a different value, if not, there will be secure problem.
+
+## Run leanote
+```
+$> revel run github.com/leanote/leanote
+```
+Congratulations, open you browser and enter localhost as the address, you just need to experience leanote.
+
+## Trouble shooting
+### Issue: Cannot running
+```
+Go to /@tests to run the tests.
+panic: auth fails
+
+goroutine 1 [running]:
+github.com/leanote/leanote/app/db.Init()
+	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
+gi
+```
+answer: the database configuration is not correct, please check if the username and password in leanote/conf/app.conf is correct.
+
+### Issue: How to modify the port?
+Modify the file: conf/app.conf. Update port to 9000:
+```
+http.port=9000
+
+site.url=http://localhost:9000
+```
+
+### Issue: How to add database admin user
+
 OK, the data has been imported. Now you need to add a new user to leanote database, like root account in mysql. Mongodb initially doesn't have any account, which is not secure, so you need to add a new user to connect to leanoate database(note: the account here is not the user in user table but the account which is used to connect to leanote database).
+
+The add user cmd in mongodb v2 and mongodb v3 is different:
+
+For mongodb v2:
 
 ```
 > use leanote;
@@ -197,17 +225,23 @@ OK, the data has been imported. Now you need to add a new user to leanote databa
 1 #return 1 means success 
 ```
 
-After you have inserted the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
-
-Start mongod:
-
+For mongodb v3:
 ```
-$> mongod --dbpath /home/user1/data --auth
+> use leanote;
+# # add a new user, root, pasword is abc123
+> db.createUser({
+    user: 'root',
+    pwd: 'abc123',
+    roles: [{role: 'userAdmin', db: 'leanote'}]
+});
+# test if correct
+> db.auth("root", "abc123");
+1 #return 1 means success 
 ```
 
-## Configure leanote
+You must modify db.username and db.password on the configuration of mongodb. 
 
-Edit /home/user1/leanote/conf/app.conf, you usually only need to modify db.username and db.password on the configuration of mongodb.
+Modify file: `conf/app.conf`
 
 ```
 # mongdb
@@ -217,16 +251,16 @@ db.dbname=leanote # required
 db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
-NOTE!! You need to modify app.secret, please change it to a different value, if not, there will be secure problem.
 
-## Run leanote
+After you have inserted the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
+
+Start mongodb with auth:
 
 ```
-$> revel run github.com/leanote/leanote
+$> mongod --dbpath /home/user1/data --auth
 ```
-Congratulations, open you browser and enter localhost as the address, you just need to experience leanote.
 
-## How to update leanote?
+### Issue: How to update leanote?
 
 You can use git pull to fetch the newest version of leanote. If you have modified leanote, you can fetch(
 fetch is recommended) the newest leanote to local and merge with your local version.
@@ -237,15 +271,3 @@ git diff tmp # compare and diff
 git merge tmp # merge the newest leanote with your local version
 ```
 
-## Trouble shooting
-### Issue1: 
-```
-Go to /@tests to run the tests.
-panic: auth fails
-
-goroutine 1 [running]:
-github.com/leanote/leanote/app/db.Init()
-	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
-gi
-```
-answer: the database configuration is not correct, please check if the username and password in leanote/conf/app.conf is correct.
