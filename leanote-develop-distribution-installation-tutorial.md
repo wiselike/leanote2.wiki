@@ -11,12 +11,7 @@ Installation steps:
 
 ## Install golang
 
-Go to golang.org to download the newest golang corresponding to your os.
-
-Fast download:
-
-* linux 64-bit: http://www.golangtc.com/static/go/go1.3.1.linux-amd64.tar.gz
-* linux 32-bit: http://www.golangtc.com/static/go/go1.3.1.linux-386.tar.gz
+Go to http://golang.org to download the newest golang(1.3.1+) corresponding to your os.
 
 If you download the file to /home/user1, extract the file
 ```
@@ -50,9 +45,9 @@ go version go1.3.1 linux/amd64
 ## Fetch revel and leanote
 
 
-#### **Recommend** Method 1: Download all leanote source and dependencies from [leanote-all](https://github.com/leanote/leanote-all)
+#### **Recommend** Method 1: Download all the leanote's source and dependencies from [leanote-all](https://github.com/leanote/leanote-all)
 
- Download [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). Extract it and move the src directory to `/home/user1/gopackage/`
+Download [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). Extract it and move the src directory to `/home/user1/gopackage/`
 
 Use the following cmd to generate `revel` which will be used to run leanote.
 ```
@@ -64,15 +59,11 @@ This method use 「go get」 to download package. As 「go get」 will call git 
 
 #### Install git
 
-Under ubuntu
 ```
 $> sudo apt-get install git-core openssh-server openssh-client
 ```
 
-Under centos please reference http://www.ccvita.com/370.html
-
 #### Fetch revel and leanote
-
 Open the terminal, type the following command to download revel , leanote and related dependent packages.
 It may take long time to download these files, please wait patiently.
 ```
@@ -130,14 +121,13 @@ $> mongo
 
 Now your mongodb installation is complete, let's import initial data for mongodb.
 
-
 ## Import initial leanote data
 
 Leanote's initial data is in /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
 
-Open terminal and type the following the following command to import initial data
+Open terminal and type the following the following command to import initial data.
 
-The import data cmd in mognodb v2 and mongodb v3 is different
+The import data cmd in mognodb v2 and mongodb v3 is different.
 
 For mongodb v2:
 ```
@@ -179,9 +169,10 @@ Edit /home/user1/leanote/conf/app.conf, You need to modify `app.secret`, please 
 ```
 $> revel run github.com/leanote/leanote
 ```
-Congratulations, open you browser and enter localhost as the address, you just need to experience leanote.
+Congratulations, open you browser and enter `http://localhost` as the address, you just need to experience leanote.
 
 ## Trouble shooting
+
 ### Issue: Cannot running
 ```
 Go to /@tests to run the tests.
@@ -192,9 +183,10 @@ github.com/leanote/leanote/app/db.Init()
 	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
 gi
 ```
-answer: the database configuration is not correct, please check if the username and password in leanote/conf/app.conf is correct.
+answer: the database configuration is not correct, please check if the username and password in conf/app.conf is correct.
 
-### Issue: How to modify the port?
+### Issue: How to modify the default port 80 ?
+
 Modify the file: conf/app.conf. Update port to 9000:
 ```
 http.port=9000
@@ -202,7 +194,7 @@ http.port=9000
 site.url=http://localhost:9000
 ```
 
-### Issue: How to add database admin user
+### Issue: How to add database administrator ?
 
 OK, the data has been imported. Now you need to add a new user to leanote database, like root account in mysql. Mongodb initially doesn't have any account, which is not secure, so you need to add a new user to connect to leanoate database(note: the account here is not the user in user table but the account which is used to connect to leanote database).
 
@@ -242,7 +234,6 @@ For mongodb v3:
 You must modify db.username and db.password on the configuration of mongodb. 
 
 Modify file: `conf/app.conf`
-
 ```
 # mongdb
 db.host=localhost
@@ -252,9 +243,9 @@ db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
 
-After you have inserted the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
+After you have added the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
 
-Start mongodb with auth:
+Start mongodb with authorization:
 
 ```
 $> mongod --dbpath /home/user1/data --auth
