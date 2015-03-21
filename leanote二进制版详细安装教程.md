@@ -74,8 +74,10 @@ mongodb安装到此为止, 下面为mongodb导入数据leanote初始数据
 ## 导入初始数据
 leanote初始数据在 /home/user1/leanote/mongodb_backup/leanote_install_data中
 
-打开终端, 输入以下命令导入数据
-mongodb v2 与 v3 版本导入数据会有些区别, 
+打开终端, 输入以下命令导入数据.
+
+mongodb v2 与 v3 版本导入数据会有些区别
+
 mongodb v2 导入数据命令:
 ```
 $> mongorestore -h localhost -d leanote --directoryperdb /home/user1/leanote/mongodb_backup/leanote_install_data/
@@ -116,6 +118,8 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 ```
 
 OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
+
+mongodb v2 创建用户如下:
 ```
 # 首先切换到leanote数据库下
 > use leanote;
@@ -131,6 +135,21 @@ OK, 数据已导入, 下面要为leanote数据库新建一个用户, 像mysql一
 > db.auth("root", "abc123");
 1 # 返回1表示正确
 ```
+mongodb v3 创建用户如下:
+```
+# 首先切换到leanote数据库下
+> use leanote;
+# 添加一个用户root, 密码是abc123
+> db.createUser({
+    user: 'root',
+    pwd: 'abc123',
+    roles: [{role: 'userAdmin', db: 'leanote'}]
+});
+# 测试下是否正确
+> db.auth("root", "abc123");
+1 # 返回1表示正确
+```
+
 用户添加好后重新运行下mongodb, 并开启权限验证. 在mongod的终端按ctrl+c即可退出mongodb.
 
 启动mongodb:
