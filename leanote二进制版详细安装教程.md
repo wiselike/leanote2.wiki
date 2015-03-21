@@ -29,10 +29,10 @@ app  bin  conf  messages  mongodb_backup  public
 leanote暂时到这里, 下面安装数据库mongodb
 
 ## 安装mongodb
-到http://www.mongodb.org/downloads去下载
+到 http://www.mongodb.org/downloads 去下载
 
 * 64位linux mongodb下载链接: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
-* 64位linux mongodb 3.0.1下载链接 https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
+* 64位linux mongodb 3.0.1下载链接: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 下载到/home/user1下, 直接解压即可
 ```
