@@ -75,8 +75,14 @@ mongodb安装到此为止, 下面为mongodb导入数据leanote初始数据
 leanote初始数据在 /home/user1/leanote/mongodb_backup/leanote_install_data中
 
 打开终端, 输入以下命令导入数据
+mongodb v2 与 v3 版本导入数据会有些区别, 
+mongodb v2 导入数据命令:
 ```
 $> mongorestore -h localhost -d leanote --directoryperdb /home/user1/leanote/mongodb_backup/leanote_install_data/
+```
+mongodb v3 导入数据命令:
+```
+mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
 现在在mongodb中已经新建了leanote数据库, 可用命令查看下leanote有多少张表
 ```
