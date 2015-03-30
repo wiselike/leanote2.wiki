@@ -60,7 +60,7 @@ This method use 「go get」 to download package. As 「go get」 will call git 
 #### Install git
 
 ```
-$> sudo apt-get install git-core openssh-server openssh-client
+$> sudo apt-get install git-core mercurial openssh-server openssh-client
 ```
 
 #### Fetch revel and leanote
@@ -123,7 +123,7 @@ Now your mongodb installation is complete, let's import initial data for mongodb
 
 ## Import initial leanote data
 
-Leanote's initial data is in /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
+Leanote's initial data is in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
 
 Open terminal and type the following the following command to import initial data.
 
@@ -163,7 +163,8 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for experienc
 
 ## Configure leanote
 
-Edit conf/app.conf, You need to modify `app.secret`, please change it to a different value, if not, there will be secure problem.
+Edit `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`, You need to modify `app.secret`, please change it to a different value, if not, there will be secure problem.
+Change `db.username` `db.password` and other db options if needed.
 
 ## Run leanote
 ```
