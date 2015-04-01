@@ -170,7 +170,8 @@ Change `db.username` `db.password` and other db options if needed.
 ```
 $> revel run github.com/leanote/leanote
 ```
-If you are using revel 0.12 or above, please refer to this https://github.com/leanote/leanote/pull/98
+If you are using revel 0.12 or above, please refer to this [post](https://github.com/leanote/leanote/pull/98)
+
 Congratulations, open you browser and enter `http://localhost` as the address, you just need to experience leanote.
 
 ## Trouble shooting
