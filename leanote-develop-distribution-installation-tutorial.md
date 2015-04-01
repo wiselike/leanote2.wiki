@@ -170,6 +170,7 @@ Change `db.username` `db.password` and other db options if needed.
 ```
 $> revel run github.com/leanote/leanote
 ```
+If you are using revel 0.12 or above, please refer to this https://github.com/leanote/leanote/pull/98
 Congratulations, open you browser and enter `http://localhost` as the address, you just need to experience leanote.
 
 ## Trouble shooting
@@ -264,4 +265,3 @@ git fetch origin master:tmp # fetch the newest version leanote ,alias tmp
 git diff tmp # compare and diff
 git merge tmp # merge the newest leanote with your local version
 ```
-
