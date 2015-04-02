@@ -1,7 +1,68 @@
 ## 修改Leanote运行端口
 
+修改leanote/conf/app.conf, 比如改成9000
+```
+http.port=9000
+
+site.url=http://localhost:9000
+```
+
 ## 为mongodb数据库添加用户
 
-## 为Leanote指定超级管理员帐户(admin用户)
+像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
 
-## 
+mognodb v2与v3创建用户命令有所不同
+
+mongodb v2 创建用户如下:
+```
+# 首先切换到leanote数据库下
+> use leanote;
+# 添加一个用户root, 密码是abc123
+> db.addUser("root", "abc123");
+{
+	"_id" : ObjectId("53688d1950cc1813efb9564c"),
+	"user" : "root",
+	"readOnly" : false,
+	"pwd" : "e014bfea4a9c3c27ab34e50bd1ef0955"
+}
+# 测试下是否正确
+> db.auth("root", "abc123");
+1 # 返回1表示正确
+```
+mongodb v3 创建用户如下:
+```
+# 首先切换到leanote数据库下
+> use leanote;
+# 添加一个用户root, 密码是abc123
+> db.createUser({
+    user: 'root',
+    pwd: 'abc123',
+    roles: [{role: 'userAdmin', db: 'leanote'}]
+});
+# 测试下是否正确
+> db.auth("root", "abc123");
+1 # 返回1表示正确
+```
+
+用户添加好后重新运行下mongodb, 并开启权限验证. 在mongod的终端按ctrl+c即可退出mongodb.
+
+启动mongodb:
+```
+$> mongod --dbpath /home/user1/data --auth
+```
+
+**还要修改配置文件** : 修改 leanote/conf/app.conf:
+
+````
+db.host=localhost
+db.port=27017
+db.dbname=leanote # required
+db.username=root # if not exists, please leave blank
+db.password=abc123 # if not exists, please leave blank
+```
+
+## 为Leanote指定超级管理员帐户(admin用户)
+修改配置文件app.conf, 比如指定超级管理员用户为otherUsername, 添加一行:
+```
+adminUsername=otherUsername
+```
