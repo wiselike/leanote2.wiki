@@ -62,7 +62,7 @@ db.password=abc123 # if not exists, please leave blank
 ```
 
 ## 为Leanote指定超级管理员帐户(admin用户)
-修改配置文件app.conf, 比如指定超级管理员用户为otherUsername, 添加一行:
+Leanote默认超级管理员为admin, 且一旦不小心修改了username则不能改回. 此时可修改配置文件app.conf, 比如指定超级管理员用户为otherUsername, 添加一行:
 ```
 adminUsername=otherUsername
 ```
