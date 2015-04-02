@@ -66,3 +66,12 @@ Leanote默认超级管理员为admin, 且一旦不小心修改了username则不�
 ```
 adminUsername=otherUsername
 ```
+
+## Import of github.com/revel/revel/modules/testrunner failed
+```
+Failed to load module.  Import of github.com/revel/revel/modules/testrunner failed: cannot find package "github.com/revel/revel/modules/testrunner" in any of:
+	/Users/life/app/go1.4/src/github.com/revel/revel/modules/testrunner (from $GOROOT)
+	/Users/life/Documents/Go/package_base/src/github.com/revel/revel/modules/testrunner (from $GOPATH)
+	/Users/life/Documents/Go/package1/src/github.com/revel/revel/modules/testrunner
+	/Users/life/Documents/Go/package2/src/github.com/revel/revel/modules/testrunner
+```
