@@ -9,7 +9,7 @@ Installation steps:
 5. Run leanote
 
 ## Download leanote binary distribution
-Please download [Leanote Latest Binary Distribution](https://github.com/leanote/leanote-bin/archive/master.zip) 
+Please download [Leanote Latest Binary Distribution](https://github.com/leanote/leanote-bin/archive/master.zip) (in [leanote-bin] (https://github.com/leanote/leanote-bin) repository)
 
 If you download the file to /home/user1 folder, you need to extract the file, the command is as follows:
 ```
