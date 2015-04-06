@@ -9,12 +9,12 @@ Installation steps:
 5. Run leanote
 
 ## Download leanote binary distribution
-Please download [leanote 1.0-beta.3](https://github.com/leanote/leanote/releases/tag/1.0-beta.3) binary distribution, only 64-bit is available, 32-bit and windows distribution are not available now.
+Please download [leanote Latest Binary distribution](https://github.com/leanote/leanote-bin/archive/master.zip) 
 
 If you download the file to /home/user1 folder, you need to extract the file, the command is as follows:
 ```
 $> cd /home/user1
-$> tar -xvzf leanote-linux-x86_64.v1.0-beta.3.bin.tar.gz
+$> unzip master.zip
 ```
 
 After extracting the file, you will see leanote directory under /home/user1 directory， 
