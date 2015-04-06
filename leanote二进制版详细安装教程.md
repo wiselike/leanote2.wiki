@@ -11,14 +11,13 @@ Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leano
 5. 运行leanote
 
 ## 下载leanote二进制版
-请下载二进制版(64位, 暂无32位, 暂无window版)
 
-请至 [leanote 1.0-beta.3](https://github.com/leanote/leanote/releases/tag/1.0-beta.3) 下载
+下载 [leanote 最新二进掉版] (https://github.com/leanote/leanote-bin/archive/master.zip) (在 [leanote-bin](https://github.com/leanote/leanote-bin)仓库)
 
 假设将文件下载到 /home/user1下, 解压文件 
 ```
 $> cd /home/user1
-$> tar -xvzf leanote-linux-x86_64.v1.0-beta.bin.tar.gz
+$> unzip master.zip
 ```
 此时在/home/user1目录下有leanote目录, 可以看看里面有什么:
 ```
