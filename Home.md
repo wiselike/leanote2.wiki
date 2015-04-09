@@ -8,7 +8,6 @@
 ## How to develop leanote
 
 * [Leanote source leanote源码导读](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
-* [How to develop leanote 如何开发leanote](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-如何开发leanote)
 
 ## Leanote api
 * [leanote api](https://github.com/leanote/leanote/wiki/leanote-api)
