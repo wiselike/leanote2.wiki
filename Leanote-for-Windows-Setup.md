@@ -1,11 +1,10 @@
-#**Leanote 在Windows 下安装方法**
+# Leanote开发版在Windows下详细安装方法
 
-注意: Leanote已支持windows二进制版安装, 其安装方式和linux, mac下安装leanote二进制版类似. 请参考 [leanote二进制安装方法](https://github.com/leanote/leanote/wiki/leanote%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
+注意: Leanote已支持windows二进制版安装, 安装方法请参考 [leanote二进制安装方法-Windows](https://github.com/leanote/leanote/wiki/Leanote%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B---Windows)
 
 注意：为增加本程序兼容性，请尽量按照本程序操作（ **`32位系统`**，源码安装位置：**`C盘`** ），如需要自定义环境，请随机应变！！！
 
 ----------
-
 
 ##目录
 1.  下载环境
