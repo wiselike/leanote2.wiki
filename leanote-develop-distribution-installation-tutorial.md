@@ -172,7 +172,7 @@ $> revel run github.com/leanote/leanote
 ```
 If you are using revel 0.12 or above, please refer to this [post](https://github.com/leanote/leanote/pull/98)
 
-Congratulations, open you browser and enter `http://localhost` as the address, you just need to experience leanote.
+Congratulations, open you browser and enter `http://localhost:9000` as the address, you just need to experience leanote.
 
 ## Trouble shooting
 
@@ -188,13 +188,13 @@ gi
 ```
 answer: the database configuration is not correct, please check if the username and password in conf/app.conf is correct.
 
-### Issue: How to modify the default port 80 ?
+### Issue: How to modify the default port to 80 ?
 
-Modify the file: conf/app.conf. Update port to 9000:
+Modify the file: conf/app.conf. Update port to 80:
 ```
-http.port=9000
+http.port=80
 
-site.url=http://localhost:9000
+site.url=http://localhost
 ```
 
 ### Issue: How to add database administrator ?
