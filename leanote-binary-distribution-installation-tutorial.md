@@ -130,9 +130,9 @@ $> sudo sh run.sh
 ...
 TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/user1/leanote/bin/src/github.com/leanote/leanote/conf/routes
 Go to /@tests to run the tests.
-Listening on :80...
+Listening on :9000...
 ```
-Congratulations, open you browser and enter localhost as the address, just enjoy it.
+Congratulations, open you browser and enter http://localhost:9000, just enjoy it.
 
 ## Trouble shooting
 
@@ -148,13 +148,13 @@ gi
 ```
 answer: the database configuration is not correct, please check if the username and password in conf/app.conf is correct.
 
-### Issue: How to modify the default port 80 ?
+### Issue: How to modify the default port to 80 ?
 
-Modify the file: conf/app.conf. Update port to 9000:
+Modify the file: conf/app.conf. Update port to 80:
 ```
-http.port=9000
+http.port=80
 
-site.url=http://localhost:9000
+site.url=http://localhost
 ```
 
 ### Issue: How to add database administrator ?
