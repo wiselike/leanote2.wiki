@@ -125,7 +125,7 @@ Edit /home/user1/leanote/conf/app.conf, You need to modify `app.secret`, please 
 
 ```
 $> cd /home/user1/leanote/bin
-$> sudo sh run.sh
+$> bash run.sh (or sh run.sh)
 # if the terminal print the following message, it means success.
 ...
 TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/user1/leanote/bin/src/github.com/leanote/leanote/conf/routes
