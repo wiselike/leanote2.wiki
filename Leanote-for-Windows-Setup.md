@@ -106,7 +106,7 @@ MongoDB 到此安装完成！
 在新打开的命令行
 输入（注意空格）
 ```
-Mongorestore  –h localhost  –d leanote  --directoryperdb C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
+mongorestore  -h localhost -d leanote  --directoryperdb C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
 ```
 完成数据导入，如下图：
 
