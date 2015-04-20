@@ -15,7 +15,68 @@
 
 ## 安装mongodb
 
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image006.png)
+
+与Golang一样一直点击下一步默认安装。如需自定义设置，在第二部如下图选择：
+
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image008.png)
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image009.png)
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image010.png)
+
+点击 **Finish** 安装完毕!
+
+在C盘根目录下建立`dbanote`目录用于放置笔记的数据文件
+
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image011.png)
+
+直接按WinKey+R 输入cmd 打开命令行，输入
+```
+C:\>mongod --dbpath C:\dbanote 
+```
+启动数据库，界面如下：
+
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image012.png)
+
+####**★注意:此时这个命令行窗口最小化，不要关闭！切记！！！** 
+重新打开一个终端, 使用下mongodb（直接按WinKey+R 输入cmd 打开命令行）
+输入:
+```
+C:\> mongo
+C:\> show dbs
+...数据库列表
+```
+如下图：
+
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image014.png)
+
+MongoDB 到此安装完成！
+
 ## 导入初始数据
+
+在新打开的命令行
+输入（注意空格）
+```
+mongorestore  -h localhost -d leanote --directoryperdb C:\user1\leanote\mongodb_backup\leanote_install_data
+```
+完成数据导入，如下图：
+
+![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image017.png)
+
+测试导入数据：
+继续在导入数据的命令行输入：
+```
+C:\> mongo
+> show dbs          # 查看数据库
+admin    (empty)
+leanote  0.078GB        # Leanote 导入成功的数据库
+local    0.078GB 
+```
+
+**注意：导入成功的数据已经包含2个用户**
+```
+user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)  
+user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用)
+```
 
 ## 配置leanote
 文件: conf/app.conf
