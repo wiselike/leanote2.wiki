@@ -118,7 +118,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 
 ```
 $> cd /home/user1/leanote/bin
-$> sudo sh run.sh
+$> bash run.sh (或 sh run.sh)
 # 最后出现以下信息证明运行成功
 ...
 TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/life/leanote/bin/src/github.com/leanote/leanote/conf/routes
