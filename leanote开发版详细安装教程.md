@@ -181,7 +181,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 ```
 $> revel run github.com/leanote/leanote
 ```
-恭喜你, 打开浏览器输入: `http://localhost` 体验leanote吧
+恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧
 
 
 ## 问题汇总
@@ -199,12 +199,12 @@ github.com/leanote/leanote/app/db.Init()
 
 数据库配置有问题, 请修改leanote/conf/app.conf文件, 是否用户名和密码配置有误?
 
-### 问题2: 修改默认80端口?
-修改leanote/conf/app.conf, 比如改成9000
+### 问题2: 修改默认端口为80?
+修改leanote/conf/app.conf, 比如改成80
 ```
-http.port=9000
+http.port=80
 
-site.url=http://localhost:9000
+site.url=http://localhost:80
 ```
 
 ### 问题3: 为数据库添加用户
