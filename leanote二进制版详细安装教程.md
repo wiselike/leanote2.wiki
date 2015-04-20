@@ -12,7 +12,7 @@ Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leano
 
 ## 下载leanote二进制版
 
-下载 [leanote 最新二进掉版](http://leanote.org/#download)
+下载 [leanote 最新二进制版](http://leanote.org/#download)
 
 假设将文件下载到 /home/user1下, 解压文件 
 ```
