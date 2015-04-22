@@ -31,8 +31,22 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 同步Notebook, Note, Tag的步骤基本一致, 现拿同步Notebook作为示例, 伪代码为:
 
 ```
-function syncNotebook() {
+var lastSyncUsn = getLastSyncUsn(); // 本地保存的上次同步的Usn
+function syncNotebook(lastSyncUsn) {
+	var afterUsn = lastSyncUsn; // 表示取lastSyncUsn之后的notebook
+	while(true) {
+		// 调用api, 取afterUsn的10个笔记本
+		var notebooks = api.call('/api/notebook/getSyncNotebooks?afterUsn=afterUsn&maxEntry=10');
+		// 将获取到的notebooks存到本地
+		updateNotebookToLocal(notebooks);
 
+		// 如果取过的notebook == 10, 表示可能还有要同步的notebook
+		if(notebooks.length == 10) {
+			afterUsn = notebooks[notebooks.length-1].Usn; // 取最大的Usn作为下一个标准
+		} else {
+			break;
+		}
+	}
 }
 ```
 
