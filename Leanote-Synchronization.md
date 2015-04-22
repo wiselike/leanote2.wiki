@@ -17,7 +17,7 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 
 1. 判断服务端是否有新数据, 即 通过 本地LastSyncUsn 和 服务器端Usn对比, 如果本地LoastSyncUsn < 服务器端Usn, 表示服务端有修改, 此时需要同步服务器上的数据到本地. 详情请见 "同步数据".
 2. 将本地修改的数据发送到服务器端. 详情请见 "发送改变".
-3. 保存服务器端最新的Usn为本地LastSyncUsn.
+3. 获取最新同步状态, 保存服务器端最新的Usn为本地LastSyncUsn.
 
 ## 同步数据
 从服务器端同步数据到本地.
@@ -67,6 +67,7 @@ function syncNotebook(lastSyncUsn) {
 发送必变, 即得到本地修改过的Notebook, Note, Tag, 然后将修改后的信息发送到服务器端. 所以本地需要有一个标识来识别哪些数据改变了. 比如可以设置一个IsDirty的字段来标识. 如果本地的Note修改了, 更新该Note的IsDirty为true, 待发送改变成功后, 设其IsDirty=false.
 
 下面通过发送Notebook改变作为例子:
+```
 function sendNotebookChanges() {
 	var dirtyNotebooks = getDirtyNotebooks();
 	for(var i = 0; i < dirtNotebooks.length; ++i) {
@@ -86,7 +87,9 @@ function sendNotebookChanges() {
 	}
 }
 
+```
 
+## 获取最新同步状态
 
 
  
