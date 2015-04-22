@@ -53,7 +53,12 @@ function syncNotebook(lastSyncUsn) {
 	}
 }
 ```
-获取Note, Tag要同步的API请参考: [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
+获取Note, Tag要同步的数据的API为
+
+* /api/note/getSyncNotes
+* /api/tag/getSyncTags
+
+具体用法请参考: [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
 
 ### 如何处理冲突 ?
 冲突发生的原因: 本地修改了, 且服务器上也修改了. 此时同步服务器上的数据到本地, 发送本地数据的IsDirty=true. 此时需要处理冲突.
@@ -96,6 +101,13 @@ function sendNotebookChanges() {
 
 ```
 
+修改Note, Tag的api为:
+
+* /api/note/updateNote
+* /api/tag/updateTag
+
+具体用法请参考: [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
+
 ## 获取最新同步状态
-调用API "/user/getSyncState" 获取最新同步状态, 将Usn保存到本地为LastSyncUsn;
+调用API "/api/user/getSyncState" 获取最新同步状态, 将Usn保存到本地为LastSyncUsn;
  
