@@ -33,6 +33,7 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 同步Notebook, Note, Tag的步骤基本一致, 现拿同步Notebook作为示例, 伪代码为:
 
 ```
+// 获取远程要同步的数据
 var lastSyncUsn = getLastSyncUsn(); // 本地保存的上次同步的Usn
 function syncNotebook(lastSyncUsn) {
 	var afterUsn = lastSyncUsn; // 表示取lastSyncUsn之后的notebook
@@ -49,6 +50,30 @@ function syncNotebook(lastSyncUsn) {
 		// 如果 < 则表示不够了, 没有要同步的Notebook了.
 		else {
 			break;
+		}
+	}
+}
+
+// 将远程数据保存到本地
+function updateNotebookToLocal(notebooks) {
+	for(var i = 0; i < notebooks.length; ++i) {
+		var notebook = notebooks[i];
+		// 获取本地的Notebook
+		var localNotebook = getLocalNotebook(notebook.NotebookId);
+
+		// 服务器端已删除了, 此时删除本地的
+		if(notebook.IsDeleted) {
+			deleteLocalNotebook(notebook.NotebookId);
+		}
+		else {
+			// 如果本地没有修改, 那么将notebook保存到本地
+			if(!localNotebook.IsDirty) {
+				db.updateToLocal(notebook.NotebookId, notebook);
+			}
+			// 本地有更新, 此时需要处理冲突
+			else {
+
+			}
 		}
 	}
 }
