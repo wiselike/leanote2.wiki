@@ -46,8 +46,8 @@ function syncNotebook(lastSyncUsn) {
 		if(notebooks.length == 10) {
 			afterUsn = notebooks[notebooks.length-1].Usn; // 取最大的Usn作为下一个标准
 		}
-                // 如果 < 则表示不够了, 没有要同步的Notebook了.
-                else {
+		// 如果 < 则表示不够了, 没有要同步的Notebook了.
+		else {
 			break;
 		}
 	}
@@ -90,6 +90,5 @@ function sendNotebookChanges() {
 ```
 
 ## 获取最新同步状态
-
-
+调用API "/user/getSyncState" 获取最新同步状态, 将Usn保存到本地为LastSyncUsn;
  
