@@ -20,8 +20,34 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 ## 同步数据
 从服务器端同步数据到本地.
 
+先判断服务端是否有新数据, 即 通过 本地LastSyncUsn 和 服务器端Usn对比, 如果本地LoastSyncUsn < 服务器端Usn, 表示服务端有修改, 此时需要同步服务器上的数据到本地.
+
+同步数据步骤:
+
+1. 同步Notebook
+2. 同步Note
+3. 同步Tag
+
+同步Notebook, Note, Tag的步骤基本一致, 现拿同步Notebook作为示例, 伪代码为:
+
+```
+function syncNotebook() {
+
+}
+```
+
+
+
 ## 发送改变
 将本地修改的数据发送到服务器端.
+
+发送改变步骤:
+
+1. 发送修改的Notebook
+2. 发送修改的Note
+3. 发送修改的Tag
+
+
 
 
 
