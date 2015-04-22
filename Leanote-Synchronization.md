@@ -103,8 +103,8 @@ function sendNotebookChanges() {
 
 修改Note, Tag的api为:
 
-* /api/note/updateNote
-* /api/tag/updateTag
+* /api/note/updateNote, deleteNote
+* /api/tag/addTag, deleteTag
 
 具体用法请参考: [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
 
