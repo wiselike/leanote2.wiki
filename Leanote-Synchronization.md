@@ -2,6 +2,8 @@
 
 Leanote同步机制参考Evernote的机制, 关于Evernote的同步机制参考: http://dev.evernote.com/media/pdf/edam-sync.pdf
 
+需要用到[Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
+
 ## 前言
 Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Note存在. 当Note删除时, 其包含的File也会删除.
 
@@ -40,17 +42,18 @@ function syncNotebook(lastSyncUsn) {
 		// 将获取到的notebooks存到本地
 		updateNotebookToLocal(notebooks);
 
-		// 如果取过的notebook == 10, 表示可能还有要同步的notebook
+		// 如果取到的notebook == 10, 表示很可能还有要同步的notebook
 		if(notebooks.length == 10) {
 			afterUsn = notebooks[notebooks.length-1].Usn; // 取最大的Usn作为下一个标准
-		} else {
+		}
+                // 如果 < 则表示不够了, 没有要同步的Notebook了.
+                else {
 			break;
 		}
 	}
 }
 ```
-
-
+获取Note, Tag要同步的API请参考: [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
 
 ## 发送改变
 将本地修改的数据发送到服务器端.
@@ -61,6 +64,27 @@ function syncNotebook(lastSyncUsn) {
 2. 发送修改的Note
 3. 发送修改的Tag
 
+发送必变, 即得到本地修改过的Notebook, Note, Tag, 然后将修改后的信息发送到服务器端. 所以本地需要有一个标识来识别哪些数据改变了. 比如可以设置一个IsDirty的字段来标识. 如果本地的Note修改了, 更新该Note的IsDirty为true, 待发送改变成功后, 设其IsDirty=false.
+
+下面通过发送Notebook改变作为例子:
+function sendNotebookChanges() {
+	var dirtyNotebooks = getDirtyNotebooks();
+	for(var i = 0; i < dirtNotebooks.length; ++i) {
+		var dirtyNotebook = dirtyNotebooks[i];
+		// 调用api, 发送改变, 必须要传usn, 服务器端根据传过去的usn来判断是否冲突
+		var ret = api.call('/api/notebook/updateNotebook?usn=dirtyNotebook.Usn&title=dirtyNotebook.Title');
+		// 修改成功, 将服务器端返回的Usn更新到本地, IsDirty设为false
+		if(ret.Ok) {
+			updateLocalNotebook(Notebook.Id, {Usn: ret.Usn, IsDirty: false});
+		}
+		// 更新失败, 有冲突, 表示服务器上的数据新于本地, 此时需要解决冲突, 
+		// 解决冲突的方法可以将服务器的数据覆盖到本地
+		else if(ret.Msg == "conflict") {
+			var serverNote = apil.call('/api/notebook/getNotebook?notebookId=dirtyNotebook.id');
+			updateNotebookToLocal(serverNote);
+		}
+	}
+}
 
 
 
