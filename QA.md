@@ -84,5 +84,5 @@ Failed to load module.  Import of github.com/revel/revel/modules/testrunner fail
 revel 0.12 版配置不一样, 请修改app.conf
 ```
 module.static=github.com/revel/modules/static		 	
-module.testrunner = github.com/revel/modules/testrunner	 
+module.testrunner=github.com/revel/modules/testrunner	 
 ```
