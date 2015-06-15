@@ -73,6 +73,9 @@ adminUsername=otherUsername
 ```
 
 ## Import of github.com/revel/revel/modules/testrunner failed
+
+1.0版之前(beta版)会遇到这个问题, 1.0采用revel-0.12, 所以不会遇到这个问题.
+
 ```
 Failed to load module.  Import of github.com/revel/revel/modules/testrunner failed: cannot find package "github.com/revel/revel/modules/testrunner" in any of:
 	/Users/life/app/go1.4/src/github.com/revel/revel/modules/testrunner (from $GOROOT)
