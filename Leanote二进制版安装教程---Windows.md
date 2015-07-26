@@ -53,7 +53,7 @@ MongoDB 到此安装完成！
 
 ## 导入初始数据
 
-在新打开的命令行
+按win+R，输入`cmd`，回车，打开新的命令行
 输入（注意空格）
 ```
 mongorestore  -h localhost -d leanote --directoryperdb C:\user1\leanote\mongodb_backup\leanote_install_data
