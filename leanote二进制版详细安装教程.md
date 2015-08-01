@@ -75,7 +75,7 @@ leanote初始数据在 /home/user1/leanote/mongodb_backup/leanote_install_data�
 
 打开终端, 输入以下命令导入数据.
 
-mongodb v2 与 v3 版本导入数据会有些区别
+mongodb v2 与 v3 版本导入数据会有些区别.
 
 mongodb v2 导入数据命令:
 ```
@@ -103,8 +103,8 @@ note_contents
 
 初始数据users表中已有2个用户:
 ```
-user1 username: admin, password: abc123 (管理员, 只有该用户才有权管理后台)
-user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
+user1 username: admin, password: abc123 (管理员, 只有该用户才有权管理后台, 请及时修改密码)
+user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用)
 ```
 
 ## 配置leanote
