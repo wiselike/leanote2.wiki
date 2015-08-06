@@ -1,4 +1,4 @@
-[En](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api_en)
+[English](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api_en)
 
 leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁, 很快就会上手, 大家可以参考leanote自带的主题模板.
 
