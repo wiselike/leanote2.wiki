@@ -187,7 +187,7 @@ For mongodb v3:
 > db.createUser({
     user: 'root',
     pwd: 'abc123',
-    roles: [{role: 'userAdmin', db: 'leanote'}]
+    roles: [{role: 'dbOwner', db: 'leanote'}]
 });
 # test if correct
 > db.auth("root", "abc123");
