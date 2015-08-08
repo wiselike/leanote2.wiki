@@ -237,7 +237,7 @@ mongodb v3 创建用户如下:
 > db.createUser({
     user: 'root',
     pwd: 'abc123',
-    roles: [{role: 'userAdmin', db: 'leanote'}]
+    roles: [{role: 'dbOwner', db: 'leanote'}]
 });
 # 测试下是否正确
 > db.auth("root", "abc123");
