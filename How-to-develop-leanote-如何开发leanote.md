@@ -13,7 +13,7 @@ Run Leanote with product mode:
 
 ```
 $> revel run github.com/leanote/leanote prod [port]
-eg.
+eg:
 $> revel run github.com/leanote/leanote prod 8080
 ```
 
