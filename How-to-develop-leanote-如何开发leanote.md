@@ -1,6 +1,24 @@
 ## Install Leanote
 See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
+## Run Leanote
+Run Leanote with dev mode:
+```
+$> revel run github.com/leanote/leanote dev [port]
+eg:
+$> revel run github.com/leanote/leanote dev 9000
+```
+
+Run Leanote with product mode:
+
+```
+$> revel run github.com/leanote/leanote prod [port]
+eg.
+$> revel run github.com/leanote/leanote prod 8080
+```
+
+Please note that, for dev mode, Leanote use "note-dev.html" as the note view, and for product mode, Leanote use "note.html" as the note view.
+
 ## Develop leanote with eclipse
 
 Firstly, you should install `goclipse plugin`.
@@ -8,6 +26,15 @@ Firstly, you should install `goclipse plugin`.
 Leanote is already a eclipse project, just import it to eclipse to modify it.
 
 Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse's default source code directory.
+
+## Build Leanote static file
+Leanote use "Gulp" to build Leanote static file (js and note-dev.html -> note.html). You should install nodejs, gulp firstly.
+
+On Leanote home, please run:
+```
+$> npm install
+$> gulp
+```
 
 ------------------------------------------
 ## 安装Leanote
@@ -17,17 +44,21 @@ Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse
 ## 运行Leanote
 以开发模式运行Leanote:
 ```
-revel run github.com/leanote/leanote dev [port]
+$> revel run github.com/leanote/leanote dev [port]
 如:
-revel run github.com/leanote/leanote dev 9000
+$> revel run github.com/leanote/leanote dev 9000
 ```
+
 以生产模式运行Leanote:
 
 ```
-revel run github.com/leanote/leanote prod [port]
-如
-revel run github.com/leanote/leanote prod 8080
+$> revel run github.com/leanote/leanote prod [port]
+如:
+$> revel run github.com/leanote/leanote prod 8080
 ```
+
+注意, 以开发模式运行Leanote笔记主页使用的view是note-dev.html, 以生产模式运行Leanote笔记主页使用的view是note.html.
+
 ## 使用eclipse开发leanote
 
 首先确保你的eclipse已安装`goclipse`插件, 然后直接将leanote导入到eclipse中(leanote已是一个eclipse项目, 直接导入即可)
@@ -39,7 +70,7 @@ revel run github.com/leanote/leanote prod 8080
 
 Leanote前端通过gulp编译, 请在leanote根目录下执行:
 ```
-npm install
-gulp
+$> npm install
+$> gulp
 ```
 在此之前你可能需要安装nodejs, gulp.
