@@ -19,13 +19,15 @@ $> revel run github.com/leanote/leanote prod 8080
 
 Please note that, for dev mode, Leanote use "note-dev.html" as the note view, and for product mode, Leanote use "note.html" as the note view.
 
-## Develop leanote with eclipse
+## Develop Leanote with eclipse
 
 Firstly, you should install `goclipse plugin`.
 
 Leanote is already a eclipse project, just import it to eclipse to modify it.
 
 Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse's default source code directory.
+
+Of course, you can use Sublime to develop Leanote.
 
 ## Build Leanote static file
 Leanote use "Gulp" to build Leanote static file (js and note-dev.html -> note.html). You should install nodejs, gulp firstly.
@@ -59,13 +61,15 @@ $> revel run github.com/leanote/leanote prod 8080
 
 注意, 以开发模式运行Leanote笔记主页使用的view是note-dev.html, 以生产模式运行Leanote笔记主页使用的view是note.html.
 
-## 使用eclipse开发leanote
+## 使用eclipse开发Leanote
 
 首先确保你的eclipse已安装`goclipse`插件, 然后直接将leanote导入到eclipse中(leanote已是一个eclipse项目, 直接导入即可)
 
 为了确保eclipse能自动编译leanote, 你可以建一个symlink src 指向app(src是goclipse默认的源码路径)
 
-## Build Leanote 静态文件
+当然, 你还可以用Sublime开发Leanote.
+
+## 构建 Leanote 静态文件
 以开发模式启动Leanote时, 使用的是note-dev.html, 发布Leanote时需要合并js, note-dev.html转成note.html.
 
 Leanote前端通过gulp编译, 请在leanote根目录下执行:
