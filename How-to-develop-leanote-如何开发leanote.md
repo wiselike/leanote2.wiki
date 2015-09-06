@@ -28,3 +28,4 @@ Leanote前端通过gulp编译, 请在leanote根目录下执行:
 npm install
 gulp
 ```
+在此之前你可能需要安装nodejs, gulp.
