@@ -1,36 +1,5 @@
-## Install golang
-
-Install golang 1.3.1( or later ) and set the `GOPATH` environment variable
-
-## Install revel
-```bash
-go get github.com/revel/revel
-go get github.com/revel/cmd/revel
-```
-
-## Get leanote
-```bash
-go get github.com/leanote/leanote/app
-```
-
-## Install MongoDB & Import Data
-
-Please see: https://github.com/leanote/leanote/wiki/Install-Mongodb
-
-## Build/Run leanote via revel
-
-Firstly, you should rename app.conf-default and routes-default.
-```bash
-# cd PATH_TO_LEANOTE
-cp conf/app.conf-default conf/app.conf
-cp conf/routes-default conf/routes
-```
-
-Now you can modify the leanote source and build/run using `revel`
-
-```bash
-revel run github.com/leanote/leanote
-```
+## Install Leanote
+See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
 ## Develop leanote with eclipse
 
@@ -41,40 +10,9 @@ Leanote is already a eclipse project, just import it to eclipse to modify it.
 Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse's default source code directory.
 
 ------------------------------------------
-
 ## 安装golang
 
-安装golang并配置好`GOPATH`环境变量
-
-## 安装revel
-```
-$> go get github.com/revel/revel
-$> go get github.com/revel/cmd/revel
-```
-
-## 获取leanote
-```
-$> go get github.com/leanote/leanote/app
-```
-
-## 安装MongoDB和导入数据
-
-请查看: https://github.com/leanote/leanote/wiki/Install-Mongodb
-
-## 通过revel来编译并运行leanote
-
-首先, 你需要重命名app.conf-default 和 routes-default.
-```
-$> cd PATH_TO_LEANOTE
-$> cp conf/app.conf-default conf/app.conf
-$> cp conf/routes-default conf/routes
-```
-
-现在, 你就可以修改leanote源码了, 修改完后通过revel run来运行leanote
-
-```
-$> revel run github.com/leanote/leanote
-```
+参考 [Leanote开发版安装教程](https://github.com/leanote/leanote/wiki/leanote%E5%BC%80%E5%8F%91%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
 
 ## 使用eclipse开发leanote
 
