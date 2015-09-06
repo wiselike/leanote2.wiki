@@ -14,6 +14,20 @@ Tips: you may make a link leanote/src to leanote/app. The folder src is goclipse
 
 参考 [Leanote开发版安装教程](https://github.com/leanote/leanote/wiki/leanote%E5%BC%80%E5%8F%91%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
 
+## 运行Leanote
+以开发模式运行Leanote:
+```
+revel run github.com/leanote/leanote dev [port]
+如:
+revel run github.com/leanote/leanote dev 9000
+```
+以生产模式运行Leanote:
+
+```
+revel run github.com/leanote/leanote prod [port]
+如
+revel run github.com/leanote/leanote prod 8080
+```
 ## 使用eclipse开发leanote
 
 首先确保你的eclipse已安装`goclipse`插件, 然后直接将leanote导入到eclipse中(leanote已是一个eclipse项目, 直接导入即可)
