@@ -7,7 +7,7 @@
 * [leanote开发版详细安装教程-Windows](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
 ## How to develop leanote
-
+* [如何对Leanote进行二次开发] https://github.com/leanote/leanote/wiki/How-to-develop-leanote-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91leanote
 * [Leanote source leanote源码导读](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
 
 ## API & Synchronization
