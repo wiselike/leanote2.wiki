@@ -129,7 +129,9 @@ TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/life/leanote/bin/src/gi
 Go to /@tests to run the tests.
 Listening on :9000...
 ```
-恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧
+恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧!
+
+如果运行有问题, 请参照以下的问题汇总, 如果还不能解决, 请加Leanote QQ群 **256076853** 或 联系 leanote@leanote.com.
 
 ## 问题汇总
 
