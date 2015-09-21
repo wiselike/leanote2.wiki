@@ -131,4 +131,4 @@ Listening on :9000...
 ```
 恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧!
 
-如果运行有问题, 请参照 [Leanote问题汇总](https://github.com/leanote/leanote/wiki/QA).
+如果运行有问题或想要进一步配置Leanote, 请参照 [Leanote问题汇总](https://github.com/leanote/leanote/wiki/QA).
