@@ -178,6 +178,11 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 其它的配置请保持不变, 若需要配置数据库信息, 请查看下文 "问题3"
 
 ## 运行leanote
+
+**注意** 请确保mongodb已在运行!
+
+新开一个窗口, 运行如下命令:
+
 ```
 $> revel run github.com/leanote/leanote
 ```
@@ -269,3 +274,12 @@ git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
 git diff tmp # 查看tmp与本地的不同
 git merge tmp # 合并到本地
 ```
+
+### 问题5: 如何绑定域名?
+比如想绑定域名a.com到你运行Leanote服务器, 你需要将leanote以80端口运行, 请修改conf/app.conf的如下配置:
+```
+http.port=80
+site.url=http://a.com
+```
+然后启动leanote.
+当然你还需要将a.com绑定ip到leanote服务器.
