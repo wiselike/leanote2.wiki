@@ -174,12 +174,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 
 **为兴趣而生，Leanote笔记因为有你才精彩！**
 
-
-
-
-
-
-
+如果运行有问题或想要进一步配置Leanote, 请参照 [Leanote问题汇总](https://github.com/leanote/leanote/wiki/QA).
 
 
 ##**问题汇总**
