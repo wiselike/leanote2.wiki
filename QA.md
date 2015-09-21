@@ -249,9 +249,11 @@ git merge tmp # 合并到本地
 
 ## 二进制版如何更新leanote?
 请下载最新的leanote二进制版, 将之前版本下的
+
 * /public/upload/ 目录
 * /files/ 目录
 * /conf/app.conf
+
 移到新版下相应位置.
 
 在新版下运行leanote.
