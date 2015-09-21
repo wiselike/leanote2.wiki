@@ -7,6 +7,15 @@ http.port=9000
 site.url=http://localhost:9000
 ```
 
+## 如何绑定域名?
+比如想绑定域名a.com到你运行Leanote服务器, 你需要将leanote以80端口运行, 请修改conf/app.conf的如下配置:
+```
+http.port=80
+site.url=http://a.com
+```
+然后启动leanote.
+当然你还需要将a.com绑定ip到leanote服务器.
+
 ## 为什么需要 site.url
 site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
 
