@@ -1,4 +1,12 @@
-目录
+关于Leanote的使用教程请参照 [Leanote使用教程集](http://leanote.leanote.com/post/Leanote-manual-project)
+
+这里给出的是Leanote安装/配置的一些问题.
+
+在使用或安装Leanote的任何疑问, 请加Leanote官方QQ群 256076853 进行讨论 或 联系leanote@leanote.com.
+
+欢迎为Leanote作贡献, 一个issue或在文档上一些改进都是对Leanote最好的支持!
+
+目录:
 
 * [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#%E5%AE%89%E8%A3%85leanote%E5%90%8E%E8%BF%90%E8%A1%8C%E5%87%BA%E9%94%99)
 * [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#%E4%BF%AE%E6%94%B9leanote%E8%BF%90%E8%A1%8C%E7%AB%AF%E5%8F%A3)
