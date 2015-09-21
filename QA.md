@@ -77,6 +77,8 @@ site.url=http://a.com
 然后启动leanote.
 当然你还需要将a.com绑定ip到leanote服务器.
 
+如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
+
 ## 为mongodb数据库添加用户
 
 像mysql一样有root用户, mongodb初始是没有用户的, 这样很不安全, 所以要为leanote数据库新建一个用户来连接leanote数据库(注意, 并不是为leanote的表users里新建用户, 而是新建一个连接leanote数据库的用户, 类似mysql的root用户).
@@ -256,5 +258,3 @@ git merge tmp # 合并到本地
 site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
 
 site.url用于生成笔记内的图片/附件路径.
-
-如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
