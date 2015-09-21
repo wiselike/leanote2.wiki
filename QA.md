@@ -7,7 +7,7 @@
 目录:
 
 * [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#%E5%AE%89%E8%A3%85leanote%E5%90%8E%E8%BF%90%E8%A1%8C%E5%87%BA%E9%94%99)
-* [Leanote运行成功, 但不能登录](https://github.com/leanote/leanote/wiki/QA#%E5%8F%AF%E4%BB%A5%E8%BF%90%E8%A1%8C-%E4%BD%86%E4%B8%8D%E8%83%BD%E7%99%BB%E5%BD%95)
+* [Leanote运行成功, 但不能登录](https://github.com/leanote/leanote/wiki/QA#leanote%E8%BF%90%E8%A1%8C%E6%88%90%E5%8A%9F-%E4%BD%86%E4%B8%8D%E8%83%BD%E7%99%BB%E5%BD%95)
 * [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#%E4%BF%AE%E6%94%B9leanote%E8%BF%90%E8%A1%8C%E7%AB%AF%E5%8F%A3)
 * [如何绑定域名?](https://github.com/leanote/leanote/wiki/QA#%E5%A6%82%E4%BD%95%E7%BB%91%E5%AE%9A%E5%9F%9F%E5%90%8D)
 * [为mongodb数据库添加用户](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAmongodb%E6%95%B0%E6%8D%AE%E5%BA%93%E6%B7%BB%E5%8A%A0%E7%94%A8%E6%88%B7)
