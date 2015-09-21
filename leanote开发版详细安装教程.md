@@ -188,7 +188,7 @@ $> revel run github.com/leanote/leanote
 ```
 恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧!
 
-如果运行有问题, 请参照以下的问题汇总, 如果还不能解决, 请加QQ群 256076853 或 联系 leanote@leanote.com.
+如果运行有问题, 请参照以下的问题汇总, 如果还不能解决, 请加Leanote QQ群 **256076853** 或联系 leanote@leanote.com.
 
 ## 问题汇总
 
