@@ -1,3 +1,45 @@
+## 运行出错
+Leanote运行出错90%的原因是数据库的问题, 请检查
+1. 数据库是否启动了?
+2. 如果数据库是以auth方式启动的, 请检查conf/app.conf是否配置了正确的数据库用户名和密码
+
+注意, 默认的conf/app.conf 数据库配置如下:
+```
+# mongdb
+db.host=localhost
+db.port=27017
+db.dbname=leanote # required
+db.username= # if not exists, please leave it blank
+db.password= # if not exists, please leave it blank
+# or you can set the mongdb url for more complex needs the format is:
+# mongodb://myuser:mypass@localhost:40001,otherhost:40001/mydb
+# db.url=mongodb://root:root123@localhost:27017/leanote
+db.urlEnv=${MONGODB_URL} # set url from env
+
+```
+即数据库名为leanote, 用户名和密码为空, 请检查是否正确.
+
+如果出现以下问题:
+
+```
+Go to /@tests to run the tests.
+panic: auth fails
+
+goroutine 1 [running]:
+github.com/leanote/leanote/app/db.Init()
+	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
+```
+解答:
+
+数据库配置有问题, 请修改leanote/conf/app.conf文件, 是否用户名和密码配置有误?
+
+如果出现
+"no reachable server"
+
+请尝试将db.host=localhost, 改为db.host=127.0.0.1
+
+修改后请重新启动leanote.
+
 ## 修改Leanote运行端口
 
 修改leanote/conf/app.conf, 比如改成9000
