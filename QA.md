@@ -11,8 +11,8 @@
 * [如何绑定域名?](https://github.com/leanote/leanote/wiki/QA#%E5%A6%82%E4%BD%95%E7%BB%91%E5%AE%9A%E5%9F%9F%E5%90%8D)
 * [为mongodb数据库添加用户](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAmongodb%E6%95%B0%E6%8D%AE%E5%BA%93%E6%B7%BB%E5%8A%A0%E7%94%A8%E6%88%B7)
 * [为Leanote指定超级管理员帐户(admin用户)](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAleanote%E6%8C%87%E5%AE%9A%E8%B6%85%E7%BA%A7%E7%AE%A1%E7%90%86%E5%91%98%E5%B8%90%E6%88%B7admin%E7%94%A8%E6%88%B7)
-* [Import of github.com/revel/revel/modules/testrunner failed](https://github.com/leanote/leanote/wiki/QA#import-of-githubcomrevelrevelmodulestestrunner-failed)
 * [为Leanote配置https](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAleanote%E9%85%8D%E7%BD%AEhttps)
+* [Import of github.com/revel/revel/modules/testrunner failed](https://github.com/leanote/leanote/wiki/QA#import-of-githubcomrevelrevelmodulestestrunner-failed)
 * [开发版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E5%BC%80%E5%8F%91%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [二进制版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
@@ -139,20 +139,6 @@ Leanote默认超级管理员为admin, 且一旦不小心修改了username则不�
 adminUsername=life
 ```
 
-## Import of github.com/revel/revel/modules/testrunner failed
-
-1.0版之前(beta版)会遇到这个问题, 1.0采用revel-0.12, 所以不会遇到这个问题.
-
-```
-Failed to load module.  Import of github.com/revel/revel/modules/testrunner failed: cannot find package "github.com/revel/revel/modules/testrunner" in any of:
-	/Users/life/app/go1.4/src/github.com/revel/revel/modules/testrunner (from $GOROOT)
-	/Users/life/Documents/Go/package_base/src/github.com/revel/revel/modules/testrunner (from $GOPATH)
-```
-revel 0.12 版配置不一样, 请修改app.conf
-```
-module.static=github.com/revel/modules/static		 	
-module.testrunner=github.com/revel/modules/testrunner	 
-```
 
 ## 为Leanote配置https
 
@@ -235,6 +221,21 @@ http {
 }
 ```
 
+
+## Import of github.com/revel/revel/modules/testrunner failed
+
+1.0版之前(beta版)会遇到这个问题, 1.0采用revel-0.12, 所以不会遇到这个问题.
+
+```
+Failed to load module.  Import of github.com/revel/revel/modules/testrunner failed: cannot find package "github.com/revel/revel/modules/testrunner" in any of:
+	/Users/life/app/go1.4/src/github.com/revel/revel/modules/testrunner (from $GOROOT)
+	/Users/life/Documents/Go/package_base/src/github.com/revel/revel/modules/testrunner (from $GOPATH)
+```
+revel 0.12 版配置不一样, 请修改app.conf
+```
+module.static=github.com/revel/modules/static		 	
+module.testrunner=github.com/revel/modules/testrunner	 
+```
 
 ## 开发版如何更新leanote?
 
