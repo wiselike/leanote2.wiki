@@ -95,3 +95,21 @@ revel 0.12 版配置不一样, 请修改app.conf
 module.static=github.com/revel/modules/static		 	
 module.testrunner=github.com/revel/modules/testrunner	 
 ```
+
+### 开发版如何更新leanote?
+
+可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
+```
+git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
+git diff tmp # 查看tmp与本地的不同
+git merge tmp # 合并到本地
+```
+
+### 二进制版如何更新leanote?
+请下载最新的leanote二进制版, 将之前版本下的
+* /public/upload/ 目录
+* /files/ 目录
+* /conf/app.conf
+移到新版下相应位置.
+
+在新版下运行leanote.
