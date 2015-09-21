@@ -1,6 +1,4 @@
-关于Leanote的使用教程请参照 [Leanote使用教程集](http://leanote.leanote.com/post/Leanote-manual-project)
-
-这里给出的是Leanote安装/配置的一些问题(暂无英文版, 欢迎翻译)
+本文是关于Leanote安装/配置的一些问题(暂无英文版, 欢迎翻译), 关于Leanote的使用教程请参照 [Leanote使用教程集](http://leanote.leanote.com/post/Leanote-manual-project).
 
 在使用或安装Leanote的任何疑问, 请加Leanote官方QQ群 256076853 进行讨论 或 联系leanote@leanote.com.
 
