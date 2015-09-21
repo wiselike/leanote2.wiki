@@ -54,9 +54,9 @@ db.urlEnv=${MONGODB_URL} # set url from env
 如果出现
 "no reachable server"
 
-请尝试将db.host=localhost, 改为db.host=127.0.0.1
+请尝试将 `db.host=localhost` 改为 `db.host=127.0.0.1`
 
-修改后请重新启动leanote.
+修改后请重新启动Leanote.
 
 ## Leanote运行成功, 但不能登录
 
@@ -66,10 +66,11 @@ db.urlEnv=${MONGODB_URL} # set url from env
 
 ## 修改Leanote运行端口
 
-修改leanote/conf/app.conf, 比如改成8080
+比如想以8080端口启动.
+
+修改conf/app.conf:
 ```
 http.port=8080
-
 site.url=http://localhost:8080
 ```
 
@@ -81,8 +82,8 @@ site.url=http://localhost:8080
 http.port=80
 site.url=http://a.com
 ```
-然后启动leanote.
-当然你还需要将a.com绑定ip到leanote服务器.
+然后启动Leanote.
+当然你还需要将a.com绑定ip到Leanote服务器.
 
 如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
 
