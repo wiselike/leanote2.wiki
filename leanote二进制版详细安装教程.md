@@ -210,7 +210,7 @@ db.password=abc123 # if not exists, please leave blank
 ```
 
 ### 问题4: 如何绑定域名?
-比如想绑定域名a.com到你运行的服务器, 你需要将leanote以80端口运行, 请修改app.conf的如下配置.
+比如想绑定域名a.com到你运行Leanote服务器, 你需要将leanote以80端口运行, 请修改conf/app.conf的如下配置:
 ```
 http.port=80
 site.url=http://a.com
