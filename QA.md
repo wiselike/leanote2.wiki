@@ -1,7 +1,15 @@
 目录
 
-* [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#安装Leanote后运行出错)
-* [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#修改Leanote运行端口)
+* [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#%E5%AE%89%E8%A3%85leanote%E5%90%8E%E8%BF%90%E8%A1%8C%E5%87%BA%E9%94%99)
+* [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#%E4%BF%AE%E6%94%B9leanote%E8%BF%90%E8%A1%8C%E7%AB%AF%E5%8F%A3)
+* [如何绑定域名?](https://github.com/leanote/leanote/wiki/QA#%E5%A6%82%E4%BD%95%E7%BB%91%E5%AE%9A%E5%9F%9F%E5%90%8D)
+* [为mongodb数据库添加用户](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAmongodb%E6%95%B0%E6%8D%AE%E5%BA%93%E6%B7%BB%E5%8A%A0%E7%94%A8%E6%88%B7)
+* [为Leanote指定超级管理员帐户(admin用户)](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAleanote%E6%8C%87%E5%AE%9A%E8%B6%85%E7%BA%A7%E7%AE%A1%E7%90%86%E5%91%98%E5%B8%90%E6%88%B7admin%E7%94%A8%E6%88%B7)
+* [Import of github.com/revel/revel/modules/testrunner failed](https://github.com/leanote/leanote/wiki/QA#import-of-githubcomrevelrevelmodulestestrunner-failed)
+* [为Leanote配置https](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BAleanote%E9%85%8D%E7%BD%AEhttps)
+* [开发版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E5%BC%80%E5%8F%91%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
+* [二进制版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
+* [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
 
 ## 安装Leanote后运行出错
 
@@ -59,13 +67,6 @@ site.url=http://a.com
 ```
 然后启动leanote.
 当然你还需要将a.com绑定ip到leanote服务器.
-
-## 为什么需要 site.url
-site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
-
-site.url用于生成笔记内的图片/附件路径.
-
-如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
 
 ## 为mongodb数据库添加用户
 
@@ -141,24 +142,6 @@ revel 0.12 版配置不一样, 请修改app.conf
 module.static=github.com/revel/modules/static		 	
 module.testrunner=github.com/revel/modules/testrunner	 
 ```
-
-### 开发版如何更新leanote?
-
-可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
-```
-git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
-git diff tmp # 查看tmp与本地的不同
-git merge tmp # 合并到本地
-```
-
-### 二进制版如何更新leanote?
-请下载最新的leanote二进制版, 将之前版本下的
-* /public/upload/ 目录
-* /files/ 目录
-* /conf/app.conf
-移到新版下相应位置.
-
-在新版下运行leanote.
 
 ## 为Leanote配置https
 
@@ -240,4 +223,30 @@ http {
     }
 }
 ```
+
+
+## 开发版如何更新leanote?
+
+可以使用git pull得到leanote上最新版本, 如果你已修改了leanote, 可以先fetch(推荐使用fetch的方式)最新到本地, 再与本地的合并. 如:
+```
+git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
+git diff tmp # 查看tmp与本地的不同
+git merge tmp # 合并到本地
+```
+
+## 二进制版如何更新leanote?
+请下载最新的leanote二进制版, 将之前版本下的
+* /public/upload/ 目录
+* /files/ 目录
+* /conf/app.conf
+移到新版下相应位置.
+
+在新版下运行leanote.
+
+## 为什么需要 site.url
+site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
+
+site.url用于生成笔记内的图片/附件路径.
+
+如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
  
