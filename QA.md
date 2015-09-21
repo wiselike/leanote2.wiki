@@ -33,6 +33,7 @@ github.com/leanote/leanote/app/db.Init()
 ```
 
 Leanote运行出错90%的原因是数据库的问题, 请检查:
+
 1. 数据库是否启动了?
 2. 如果数据库是以auth方式启动的, 请检查conf/app.conf是否配置了正确的数据库用户名和密码
 
@@ -257,4 +258,3 @@ site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但�
 site.url用于生成笔记内的图片/附件路径.
 
 如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
- 
