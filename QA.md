@@ -1,7 +1,7 @@
 目录
 
 * [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#安装Leanote后运行出错)
-*
+* [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#修改Leanote运行端口)
 
 ## 安装Leanote后运行出错
 
