@@ -1,5 +1,6 @@
 目录
-*
+
+* [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#安装Leanote后运行出错)
 *
 
 ## 安装Leanote后运行出错
