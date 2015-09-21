@@ -61,12 +61,14 @@ db.urlEnv=${MONGODB_URL} # set url from env
 
 ## 修改Leanote运行端口
 
-修改leanote/conf/app.conf, 比如改成9000
+修改leanote/conf/app.conf, 比如改成8080
 ```
-http.port=9000
+http.port=8080
 
-site.url=http://localhost:9000
+site.url=http://localhost:8080
 ```
+
+请重启Leanote, 使用http://localhost:8080访问.
 
 ## 如何绑定域名?
 比如想绑定域名a.com到你运行Leanote服务器, 你需要将leanote以80端口运行, 请修改conf/app.conf的如下配置:
