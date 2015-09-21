@@ -1,5 +1,17 @@
-## 运行出错
-Leanote运行出错90%的原因是数据库的问题, 请检查
+## 安装Leanote后运行出错
+
+如果出现以下问题:
+
+```
+Go to /@tests to run the tests.
+panic: auth fails
+
+goroutine 1 [running]:
+github.com/leanote/leanote/app/db.Init()
+	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
+```
+
+Leanote运行出错90%的原因是数据库的问题, 请检查:
 1. 数据库是否启动了?
 2. 如果数据库是以auth方式启动的, 请检查conf/app.conf是否配置了正确的数据库用户名和密码
 
@@ -15,23 +27,8 @@ db.password= # if not exists, please leave it blank
 # mongodb://myuser:mypass@localhost:40001,otherhost:40001/mydb
 # db.url=mongodb://root:root123@localhost:27017/leanote
 db.urlEnv=${MONGODB_URL} # set url from env
-
 ```
 即数据库名为leanote, 用户名和密码为空, 请检查是否正确.
-
-如果出现以下问题:
-
-```
-Go to /@tests to run the tests.
-panic: auth fails
-
-goroutine 1 [running]:
-github.com/leanote/leanote/app/db.Init()
-	/home/life/gopackage1/src/github.com/leanote/leanote/app/db/Mgo.go:64 +0x356
-```
-解答:
-
-数据库配置有问题, 请修改leanote/conf/app.conf文件, 是否用户名和密码配置有误?
 
 如果出现
 "no reachable server"
@@ -62,6 +59,8 @@ site.url=http://a.com
 site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
 
 site.url用于生成笔记内的图片/附件路径.
+
+如果服务器上已有其它程序运行了80端口, 怎么办呢? 请google或百度下 "使用nginx分发请求到不同端口".
 
 ## 为mongodb数据库添加用户
 
@@ -155,3 +154,85 @@ git merge tmp # 合并到本地
 移到新版下相应位置.
 
 在新版下运行leanote.
+
+## 为Leanote配置https
+
+### 1. 生成SSL证书
+可以在网上买一个, 或者自己做一个.
+这里有一个shell脚本可以自动生成证书: (cert.sh)
+```
+#!/bin/sh
+
+# create self-signed server certificate:
+
+read -p "Enter your domain [www.example.com]: " DOMAIN
+
+echo "Create server key..."
+
+openssl genrsa -des3 -out $DOMAIN.key 1024
+
+echo "Create server certificate signing request..."
+
+SUBJECT="/C=US/ST=Mars/L=iTranswarp/O=iTranswarp/OU=iTranswarp/CN=$DOMAIN"
+
+openssl req -new -subj $SUBJECT -key $DOMAIN.key -out $DOMAIN.csr
+
+echo "Remove password..."
+
+mv $DOMAIN.key $DOMAIN.origin.key
+openssl rsa -in $DOMAIN.origin.key -out $DOMAIN.key
+
+echo "Sign SSL certificate..."
+
+openssl x509 -req -days 3650 -in $DOMAIN.csr -signkey $DOMAIN.key -out $DOMAIN.crt
+```
+
+假设得到了两个文件: `a.com.crt`, `a.com.key`
+
+### 2. 配置Nginx
+假设Leanote运行的端口是9000, 域名为a.com, 那么nginx.conf可以配置如下:
+```
+# 本配置只有http部分, 不全
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+    
+    upstream  a.com  {
+        server   localhost:9000;
+    }
+
+    # http
+    server
+    {
+        listen  80;
+        server_name  a.com;
+        
+        # 强制https
+        # 如果不需要, 请注释这一行rewrite
+        rewrite ^/(.*) https://jp_linode2.com/$1 permanent;
+        
+        location / {
+            proxy_pass        http://a.com;
+            proxy_set_header   Host             $host;
+            proxy_set_header   X-Real-IP        $remote_addr;
+            proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+        }
+    }
+    
+    # https
+    server
+    {
+        listen  443 ssl;
+        server_name  a.com;
+        ssl_certificate     /root/a.com.crt; # 修改路径, 到a.com.crt, 下同
+        ssl_certificate_key /root/a.com.key;
+        location / {
+            proxy_pass        http://a.com;
+            proxy_set_header   Host             $host;
+            proxy_set_header   X-Real-IP        $remote_addr;
+            proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+        }
+    }
+}
+```
+ 
