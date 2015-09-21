@@ -116,6 +116,10 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用
 
 ## 运行leanote
 
+**注意** 在此之前请确保mongodb已在运行!
+
+新开一个窗口, 运行:
+
 ```
 $> cd /home/user1/leanote/bin
 $> bash run.sh (或 sh run.sh)
