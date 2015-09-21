@@ -6,6 +6,10 @@
 * [leanote开发版详细安装教程](https://github.com/leanote/leanote/wiki/leanote%E5%BC%80%E5%8F%91%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
 * [leanote开发版详细安装教程-Windows](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
+-------
+
+* [使用/安装Leanote常见问题汇总] (https://github.com/leanote/leanote/wiki/QA)
+
 ## How to develop leanote
 * [如何对Leanote进行二次开发](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91leanote)
 * [Leanote source leanote源码导读](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
@@ -18,7 +22,3 @@
 
 * [leanote blog theme api(中文版)](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api)
 * [leanote blog theme api](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api_en)
-
--------
-
-* [常见问题汇总] (https://github.com/leanote/leanote/wiki/QA)
