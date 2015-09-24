@@ -252,6 +252,19 @@ git fetch origin master:tmp # 得到远程最新版本, 别名为tmp
 git diff tmp # 查看tmp与本地的不同
 git merge tmp # 合并到本地
 ```
+如果不能用git方式同步源码, 请下载 https://github.com/leanote/leanote 
+
+1. 请先备份leanote之前的目录, 以防万一
+2. 将下载好的替换之前的leanote
+3. 将之前版本下的
+    * /public/upload/ 目录
+    * /files/ 目录
+    * /conf/app.conf
+移到新版下相应位置.
+
+重启Leanote.
+
+如果运行有问题, 很可能leanote的依赖更新了, 此时需要下载 https://github.com/leanote/leanote-all 
 
 ## 二进制版如何更新leanote?
 请下载最新的leanote二进制版, 将之前版本下的
