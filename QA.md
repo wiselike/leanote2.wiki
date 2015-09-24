@@ -53,8 +53,7 @@ db.urlEnv=${MONGODB_URL} # set url from env
 
 如果出现
 "no reachable server"
-
-请尝试将 `db.host=localhost` 改为 `db.host=127.0.0.1`
+请确保数据库是否启动, 如果确定已启动 可以 尝试将 `db.host=localhost` 改为 `db.host=127.0.0.1`
 
 修改后请重新启动Leanote.
 
