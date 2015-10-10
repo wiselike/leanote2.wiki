@@ -264,7 +264,13 @@ git merge tmp # 合并到本地
 
 重启Leanote.
 
-如果运行有问题, 很可能leanote的依赖更新了, 此时需要下载 https://github.com/leanote/leanote-all 
+如果运行有问题, 很可能leanote的依赖更新了, 此时可以:
+
+```
+go get github.com/leanote/leanote/app
+```
+
+或下载 https://github.com/leanote/leanote-all 
 
 ## 二进制版如何更新leanote?
 请下载最新的leanote二进制版, 将之前版本下的
