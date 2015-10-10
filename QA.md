@@ -264,13 +264,12 @@ git merge tmp # 合并到本地
 
 重启Leanote.
 
-如果运行有问题, 很可能leanote的依赖更新了, 此时可以:
-
+如果运行有问题, 如 "cannot find package "github.com/PuerkitoBio/goquery" in any of:..." 类似的信息, 原因是Leanote增加了新的依赖, 此时可以使用go get命令下载新包, 如下载"github.com/PuerkitoBio/goquery"
 ```
-go get github.com/leanote/leanote/app
+go get github.com/PuerkitoBio/goquery
 ```
 
-或下载 https://github.com/leanote/leanote-all 
+或下载依赖包与源码全集: https://github.com/leanote/leanote-all 
 
 ## 二进制版如何更新leanote?
 请下载最新的leanote二进制版, 将之前版本下的
