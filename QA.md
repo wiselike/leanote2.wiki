@@ -307,7 +307,7 @@ yum install -y fontconfig libX11 libXext libXrender xorg-x11-fonts-Type1 xorg-x1
 ### 测试wkhtmltopdf
 使用命令**wkhtmltopdf http://google.com google.pdf**，若没有问题则安装ok。若提示缺少库无法运行，则可以通过**ldd wkhtmltopdf**，查看缺少什么依赖库，然后再安装缺少的依赖库。
 
-可能部分机器会遇到libpng提示缺少的问题，原因是直接安装的版本过高，某些版本wkhtmltopdf预编译版本依赖的libpng版本要低一点，通过yum provides *libpng12.so.0*，找到对应的版本，然后在进行安装**yum install libpng12-1.2.50-6.el7.x86_64**。
+可能部分机器会遇到libpng提示缺少的问题，原因是直接安装的版本过高，某些版本wkhtmltopdf预编译版本依赖的libpng版本要低一点，通过yum provides \*libpng12.so.0\*，找到对应的版本，然后在进行安装**yum install libpng12-1.2.50-6.el7.x86_64**。
 
 ### 中文问题
 在测试了将google页面导出成pdf，并检查pdf内容正常后，可以试一下使用命令**wkhtmltopdf http://baidu.com baidu.pdf**看一下中文页面是否能正常导出。若导出后中文内容为空白则是linux系统缺少中文字体。可以从windwows机器的windwows/fonts目录拷贝几个中文字体文件(微软雅黑之类的)到linux系统的/usr/share/fonts目录，然后再去测试下导出百度页面。
