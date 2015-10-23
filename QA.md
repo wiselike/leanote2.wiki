@@ -17,7 +17,7 @@
 * [开发版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E5%BC%80%E5%8F%91%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [二进制版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
-* [wkhtmltopdf](https://github.com/leanote/leanote/wiki/QA#wkhtmltopdf)
+* [导出PDF配置 wkhtmltopdf](https://github.com/leanote/leanote/wiki/QA#wkhtmltopdf)
 
 ## 安装Leanote后运行出错
 
@@ -290,7 +290,9 @@ site.url用于生成笔记内的图片/附件路径.
 
 若使用nginx转发到https方式部署leanote，site.url需要配置成https://a.com ；否则在博客页面输出的css和js是以http链接形式展现在html中，高版本浏览器比如firefox会直接block掉这部分内容，从而页面显示不正常。更多信息请查看https://github.com/leanote/leanote/issues/228
 
-## wkhtmltopdf
+## 导出PDF配置 wkhtmltopdf
+Leanote的PDF导出使用了wkhtmltopdf, 所以需要先安装wkhtmltopdf, 然后以管理员身份登录Leanote管理后台配置wkhtmltopdf路径.
+
 ### 源码编译安装
 源码编译安装不会出现依赖的问题，wkhtmltopdf提供的编译脚本已经包含了相关依赖库的下载和安装过程，具体编译请查看[wkhtmltopdf](https://github.com/wkhtmltopdf/wkhtmltopdf)的源码包中的install.md文件。
 
