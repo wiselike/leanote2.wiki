@@ -293,10 +293,12 @@ site.url用于生成笔记内的图片/附件路径.
 ## 导出PDF配置 wkhtmltopdf
 Leanote的PDF导出使用了wkhtmltopdf, 所以需要先安装wkhtmltopdf, 然后以管理员身份登录Leanote管理后台配置wkhtmltopdf路径.
 
+下文讲解如何安装wkhtmltopdf.
+
 ### 源码编译安装
 源码编译安装不会出现依赖的问题，wkhtmltopdf提供的编译脚本已经包含了相关依赖库的下载和安装过程，具体编译请查看[wkhtmltopdf](https://github.com/wkhtmltopdf/wkhtmltopdf)的源码包中的install.md文件。
 
-### 二进制版本wkhtmltopdf安装
+### 二进制版本wkhtmltopdf安装 [推荐]
 下载[wkhtmltopdf](http://wkhtmltopdf.org/downloads.html),选择对应的版本，下载下来后通过rpm -ivh命令进行安装。
 
 然后就会看到缺少一些依赖，所以要安装一些依赖库。
