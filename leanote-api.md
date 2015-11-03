@@ -131,7 +131,7 @@ Method: POST
 ### /user/getSyncState 获取最新同步状态
 ```
 参数: 无
-Method: POST
+Method: GET
 返回:
 错误: {Ok: false, Msg: ""}
 成功: {LastSyncUsn: 3232, LastSyncTime: "上次同步时间"(暂时无用)}
