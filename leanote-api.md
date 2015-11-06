@@ -1,4 +1,4 @@
-# Leanote API v0.1
+# Leanote API v1
 
 ## 前言
 
