@@ -180,7 +180,7 @@ Method: POST
 ### /notebook/deleteNotebook 删除笔记本
 ```
 参数: notebookId, usn(int)
-Method: GET
+Method: POST
 返回: 
 错误: {Ok: false, msg: ""} msg == "conflict" 表示冲突
 成功: {Ok: true}
@@ -301,7 +301,7 @@ Method: POST
 ### /note/deleteTrash 彻底删除笔记
 ```
 参数: noteId, usn
-Method: GET
+Method: POST
 返回: 
 错误: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
 成功: type.UpdateRet
