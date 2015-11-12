@@ -237,6 +237,8 @@ Method: GET
 	Content string 必传
 	Abstract string 可选, 当是markdown笔记时必须传
 	IsMarkdown bool 可选
+	CreatedTime string 可选, 如2012-12-01 12:32:11
+	UpdatedTime string 可选, 如2012-12-01 12:32:11
 	Files []type.NoteFiles 数组  可选
 Method: POST
 返回: 
@@ -288,6 +290,7 @@ http://leanote.com 不绝对, 因为用户可以自建服务, 所以在开发时
 	Abstract string 可选, 当是markdown笔记时必须传
 	IsMarkdown bool 可选	
 	IsTrash bool 是否是trash 可选
+	UpdatedTime string 可选, 如2012-12-01 12:32:11
 	Files []type.NoteFiles 数组  可选
 Method: POST
 返回: 
