@@ -95,16 +95,3 @@ Cubieboard使用arm架构的软件包，国内debian软件源支持不多。
     revel run github.com/leanote/leanote
     
 
-# 出现问题：
-```
-INFO  2015/11/13 16:12:25 harness.go:165: Listening on :9000
-TRACE 2015/11/13 16:12:27 harness.go:126: Rebuild
-INFO  2015/11/13 16:12:27 build.go:172: Cleaning dir tmp
-INFO  2015/11/13 16:12:27 build.go:172: Cleaning dir routes
-2015/11/13 16:12:28 reflect.go:441: Failed to find import for arg of type: controllers.NoteOrContent
-2015/11/13 16:12:28 reflect.go:728: Failed to generate name for field. Make sure the field name is valid.
-INFO  2015/11/13 16:12:35 build.go:172: Cleaning dir tmp
-INFO  2015/11/13 16:12:35 build.go:172: Cleaning dir routes
-TRACE 2015/11/13 16:12:35 build.go:94: Exec: [/usr/bin/go build -ldflags -X github.com/leanote/leanote/app.APP_VERSION "" -tags  -o /data/apps/leanote/bin/revel.d/github.com/leanote/leanote/leanote github.com/leanote/leanote/app/tmp]
-TRACE 2015/11/13 16:12:58 app.go:56: Exec app: /data/apps/leanote/bin/revel.d/github.com/leanote/leanote/leanote [/data/apps/leanote/bin/revel.d/github.com/leanote/leanote/leanote -port=46418 -importPath=github.com/leanote/leanote -runMode=dev]
-```
