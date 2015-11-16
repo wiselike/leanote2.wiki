@@ -17,7 +17,7 @@ Leanote已支持[Windows二进制版](http://leanote.org/#download), Windows朋�
 假设将文件下载到 /home/user1下, 解压文件 
 ```
 $> cd /home/user1
-$> unzip master.zip
+$> tar -xzvf leanote-.tar.gz
 ```
 此时在/home/user1目录下有leanote目录, 可以看看里面有什么:
 ```
