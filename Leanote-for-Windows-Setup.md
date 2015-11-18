@@ -189,8 +189,13 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 
 ##**问题汇总**
 
+### 问题 0
 
-####**问题1：**
+"no reachable server" 
+
+请修改conf/app.conf中的 db.host=localhost 为 db.host=127.0.0.1 再重启leanote
+
+### **问题1：**
 
 ```
 Go to /@tests to run the tests.
@@ -205,7 +210,7 @@ github.com/leanote/leanote/app/db.Init()
 数据库配置有问题, 请修改`leanote/conf/app.conf`文件, 是否用户名和密码配置有误?
 
 
-####**问题2: 修改默认80端口?**
+### **问题2: 修改默认80端口?**
 
 修改`leanote/conf/app.conf`, 比如改成9000
 ```
@@ -214,7 +219,7 @@ http.port=9000
 site.url=http://localhost:9000
 ```
 
-####**问题3: 为数据库添加用户**
+### **问题3: 为数据库添加用户**
 
 建立数据库用户：
 打开命令行窗口输入：
