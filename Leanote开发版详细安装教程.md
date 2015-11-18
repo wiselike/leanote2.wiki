@@ -1,4 +1,4 @@
-leanote开发版适合开发人员 或 需要快速更新功能的朋友.
+leanote开发版(源码)适合开发人员 或 需要快速更新功能的朋友.
 
 Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
