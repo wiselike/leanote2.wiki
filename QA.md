@@ -6,6 +6,7 @@
 
 目录:
 
+* [运行出错 "no reachable server"]()
 * [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#%E5%AE%89%E8%A3%85leanote%E5%90%8E%E8%BF%90%E8%A1%8C%E5%87%BA%E9%94%99)
 * [Leanote运行成功, 但不能登录](https://github.com/leanote/leanote/wiki/QA#leanote%E8%BF%90%E8%A1%8C%E6%88%90%E5%8A%9F-%E4%BD%86%E4%B8%8D%E8%83%BD%E7%99%BB%E5%BD%95)
 * [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#%E4%BF%AE%E6%94%B9leanote%E8%BF%90%E8%A1%8C%E7%AB%AF%E5%8F%A3)
@@ -18,6 +19,12 @@
 * [二进制版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
 * [导出PDF配置 wkhtmltopdf](https://github.com/leanote/leanote/wiki/QA#%E5%AF%BC%E5%87%BApdf%E9%85%8D%E7%BD%AE-wkhtmltopdf)
+
+## no reachable server
+
+请确保数据库是否启动, 如果确定已启动 可以 尝试将 conf/app.conf `db.host=localhost` 改为 `db.host=127.0.0.1`
+
+修改后请重新启动Leanote.
 
 ## 安装Leanote后运行出错
 
@@ -51,12 +58,6 @@ db.password= # if not exists, please leave it blank
 db.urlEnv=${MONGODB_URL} # set url from env
 ```
 即数据库名为leanote, 用户名和密码为空, 请检查是否正确.
-
-如果出现
-"no reachable server"
-请确保数据库是否启动, 如果确定已启动 可以 尝试将 `db.host=localhost` 改为 `db.host=127.0.0.1`
-
-修改后请重新启动Leanote.
 
 ## Leanote运行成功, 但不能登录
 
