@@ -6,7 +6,7 @@
 
 目录:
 
-* [运行出错 "no reachable server"]()
+* [运行出错 "no reachable server"](https://github.com/leanote/leanote/wiki/QA#no-reachable-server)
 * [安装Leanote后运行出错](https://github.com/leanote/leanote/wiki/QA#%E5%AE%89%E8%A3%85leanote%E5%90%8E%E8%BF%90%E8%A1%8C%E5%87%BA%E9%94%99)
 * [Leanote运行成功, 但不能登录](https://github.com/leanote/leanote/wiki/QA#leanote%E8%BF%90%E8%A1%8C%E6%88%90%E5%8A%9F-%E4%BD%86%E4%B8%8D%E8%83%BD%E7%99%BB%E5%BD%95)
 * [修改Leanote运行端口](https://github.com/leanote/leanote/wiki/QA#%E4%BF%AE%E6%94%B9leanote%E8%BF%90%E8%A1%8C%E7%AB%AF%E5%8F%A3)
