@@ -1,4 +1,4 @@
-# Leanote开发版在Windows下详细安装方法
+# Leanote开发版(源码)在Windows下详细安装方法
 
 注意: Leanote已支持windows二进制版安装, 安装方法请参考 [leanote二进制安装方法-Windows](https://github.com/leanote/leanote/wiki/Leanote%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B---Windows)
 
