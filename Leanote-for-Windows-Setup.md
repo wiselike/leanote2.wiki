@@ -106,9 +106,19 @@ MongoDB 到此安装完成！
 
 在新打开的命令行
 输入（注意空格）
+
+注意你安装的mongdb的版本
+
+mongodb v2的导入命令为:
 ```
 mongorestore  -h localhost -d leanote  --directoryperdb C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
 ```
+
+mongodb v3的导入命令为:
+```
+mongorestore -h localhost -d leanote --dir C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
+```
+
 完成数据导入，如下图：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image017.png)
