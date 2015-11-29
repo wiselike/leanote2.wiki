@@ -1,6 +1,4 @@
-推荐安装开发版, 这样方便更新.
-
-Leanote已支持[Windows二进制版](http://leanote.org/#download), Windows朋友也可参考该教程安装.
+本教程适合Mac, linux用户. 对于windows用户, 请参考[Leanote二进制版安装教程 Windows](https://github.com/leanote/leanote/wiki/Leanote%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B---Windows)
 
 安装步骤:
 
