@@ -19,11 +19,16 @@ git merge tmp # 合并到本地
 
 重启Leanote.
 
-如果运行有问题, 如 "cannot find package "github.com/PuerkitoBio/goquery" in any of:..." 类似的信息, 原因是Leanote增加了新的依赖, 此时可以使用go get命令下载新包, 如下载"github.com/PuerkitoBio/goquery"
+如果运行有问题
+- 如 "cannot find package "github.com/PuerkitoBio/goquery" in any of:..." 类似的信息, 原因是Leanote增加了新的依赖, 此时可以使用go get命令下载新包, 如下载"github.com/PuerkitoBio/goquery"
 ```
 go get github.com/PuerkitoBio/goquery
 ```
-
+- 如 "cannot find package "golang.org/x/crypto/bcrypt" in any of:" 类似的信息, 原因是Leanote增加了新的依赖, 此时可以使用以下命令下载新包。 如下载"github.com/golang/crypto"
+```
+cd $GOPATH/src/golang.org/x/
+git clone https://github.com/golang/crypto.git
+```
 或下载依赖包与源码全集: https://github.com/leanote/leanote-all 
 
 ## 二进制版如何更新leanote?
