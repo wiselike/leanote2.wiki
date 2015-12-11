@@ -10,22 +10,22 @@ All api url are start with /api/, e.g:
 
 Except for  `/auth/login`, `/auth/register`, all other url must include param `token=xxxx`
 
-### 流程
-用户登录后返回一个token, 以后所有的请求都携带该token. 
-在init.go中的拦截器会得到token并调用sessionService判断是否登录了 
+### Flow
+1. Call `/auth/login` and get token
+2. Call other api with token 
 
-## 返回值结构
-* 全部返回JSON, JSON, 除二进制文件(图片, 附件外), 如果返回其它非JSON格式的值, 肯定是出错了
-* 错误信息全部返回 {Ok: false, Msg: "相应的错误信息"}
-* 正确信息返回分两种:
-1. 一些操作型的api, 比如updateUsername, updateLogo之类的, 成功后返回 {Ok: true, Msg:""}
-2. 一些获取型api, 如getNote, 全部返回真实的返回数据, 如返回笔记:
+## Return result structure
+* All result is JSON besides the binary file (image, attachment), if the result is not JSON, it must be wrong.
+* All error result are formatted as {Ok: false, Msg: "error msg"}
+* The correct result has two different formats:
+1. For operation api, such as update notebook, update note, the result is {Ok: true, Msg:""}
+2. For get data api, such as get note, get notebook, the result is the data, such as get note result data:
 ```
 {
   "NoteId": "54bdc7e305fcd13ea3000000",
   "NotebookId": "54bdc65599c37b0da9000003",
   "UserId": "54bdc65599c37b0da9000002",
-  "Title": "笔记标题",
+  "Title": "Note title",
   "Desc": "",
   "Tags": null,
   "Abstract": "",
@@ -41,93 +41,92 @@ Except for  `/auth/login`, `/auth/register`, all other url must include param `t
   "PublicTime": "0001-01-01T00:00:00Z"
 }
 ```
-* 时间类型全是返回如 "2015-01-20T11:13:41.34+08:00" 的格式, (因为golang的time转成Json就是这样, 历史原因)
+
+* All the date result are formatted as "2015-01-20T11:13:41.34+08:00"
+* All Key's first letter are in capitals
 
 -----------------
 
-## Auth 登录与注册
+## Auth Login & Register
 
-### /auth/login 登录 
+### login: /auth/login 
 
 ```
-参数: email, pwd
+Params: email, pwd
 Method: GET
-返回: 
-错误: {"Ok":false, "Msg":"用户名或密码有误"}
-正确: 比如:
+Result: 
+Error: {"Ok":false, "Msg":"pwdError"}
+Success:
 {
-	"Ok":true,
-	"Token":"5500830738f41138e90003232",
-	"UserId":"52d26b4e99c37b609a000001",
-	"Email":"leanote@leanote.com",
-	"Username":"leanote"
+    "Ok":true,
+    "Token":"5500830738f41138e90003232",
+    "UserId":"52d26b4e99c37b609a000001",
+    "Email":"leanote@leanote.com",
+    "Username":"leanote"
 }
 ```
-
-登录成功后将使用token作为之后的请求
-
-### /auth/logout 注销
+### logOut: /auth/logout 
 ```
-参数: token
+Params: token
 Method: GET
-返回:
-错误: {Ok: false, Msg: ""}
-成功: {Ok: true, Msg: ""}
+Return:
+Error: {Ok: false, Msg: ""}
+Success: {Ok: true, Msg: ""}
 ```
 
-### /auth/register 注册
+### Register: /auth/register
 ```
-参数: email, pwd
+Params: email, pwd
 Method: POST
-返回:
-错误: {Ok: false, Msg: ""}
-成功: {Ok: true, Msg: ""}
+Return:
+Error: {Ok: false, Msg: ""}
+Success: {Ok: true, Msg: ""}
 ```
 
 ## User 用户
 ### /user/info 获取用户信息
 ```
-参数: userId
+Params: userId
 Method: GET
-返回:
-错误: {Ok: false, Msg: ""}
-成功: type.User
+Return:
+Error: {Ok: false, Msg: ""}
+Success: type.User
 ```
 
 ### /user/updateUsername 修改用户名
 ```
-参数: username(新用户名)
+Params: username(新用户名)
 Method: POST
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: {Ok: true, Msg: ""}
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: {Ok: true, Msg: ""}
 ```
 
 ### /user/updatePwd 修改密码
 ```
-参数: oldPwd(旧密码), pwd(新密码)
+Params: oldPwd(旧密码), pwd(新密码)
 Method: POST
-返回:
-错误: {Ok: false, Msg: ""}
-成功: {Ok: true, Msg: ""}
+Return:
+Error: {Ok: false, Msg: ""}
+Success: {Ok: true, Msg: ""}
 ```
 
 ### /user/updateLogo 修改头像
 ```
-参数: file(文件)
+Params: file(文件)
 Method: POST
-返回:
-错误: {Ok: false, Msg: ""}
-成功: {Ok: true, Msg: ""}
+Return:
+Error: {Ok: false, Msg: ""}
+Success: {Ok: true, Msg: ""}
 ```
 
 ### /user/getSyncState 获取最新同步状态
 ```
-参数: 无
+Params: 无
 Method: GET
-返回:
-错误: {Ok: false, Msg: ""}
-成功: {LastSyncUsn: 3232, LastSyncTime: "上次同步时间"(暂时无用)}
+Return:
+Error: {Ok: false, Msg: ""}
+Success: {LastSyncUsn: 3232, LastSyncTime: "上次同步时间"(暂时无用)}
 ```
 
 -----
@@ -136,47 +135,47 @@ Method: GET
 
 ### /notebook/getSyncNotebooks 得到需要同步的笔记本 
 ```
-参数: afterUsn(int, 在此usn后的笔记本是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn(int, 在此usn后的笔记本是需要同步的), maxEntry(int, 最大要同步的量)
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: [type.Notebook] 数组
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: [type.Notebook] 数组
 ```
 
 ### /notebook/getNotebooks 得到所有笔记本 
 ```
-无参数
+无Params
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: [type.Notebook] 数组
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: [type.Notebook] 数组
 ```
 
 ### /notebook/addNotebook 添加笔记本
 ```
-参数: title(string), parentNotebookId(string, 父notebookId, 可空), seq(int) 排列
+Params: title(string), parentNotebookId(string, 父notebookId, 可空), seq(int) 排列
 Method: POST
-返回: 
-错误: {Ok: false, Msg:""}
-成功: type.Notebook
+Return: 
+Error: {Ok: false, Msg:""}
+Success: type.Notebook
 ```
 
 ### /notebook/updateNotebook 修改笔记本
 ```
-参数: notebookId, title, parentNotebookId, seq(int), usn(int)
+Params: notebookId, title, parentNotebookId, seq(int), usn(int)
 Method: POST
-返回: 
-错误: {Ok: false, msg: ""} msg == "conflict" 表示冲突
-成功: type.Notebook
+Return: 
+Error: {Ok: false, msg: ""} msg == "conflict" 表示冲突
+Success: type.Notebook
 ```
 
 ### /notebook/deleteNotebook 删除笔记本
 ```
-参数: notebookId, usn(int)
+Params: notebookId, usn(int)
 Method: POST
-返回: 
-错误: {Ok: false, msg: ""} msg == "conflict" 表示冲突
-成功: {Ok: true}
+Return: 
+Error: {Ok: false, msg: ""} msg == "conflict" 表示冲突
+Success: {Ok: true}
 ```
 
 ----
@@ -186,57 +185,57 @@ Method: POST
 
 ### /note/getSyncNotes 获取需要同步的笔记
 ```
-参数: afterUsn(int, 在此usn后的笔记是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn(int, 在此usn后的笔记是需要同步的), maxEntry(int, 最大要同步的量)
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: [type.Note] 数组, 笔记不包含Abstract和Content
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: [type.Note] 数组, 笔记不包含Abstract和Content
 ```
 
 
 ### /note/getNotes 获得某笔记本下的笔记(无内容)
 ```
-参数: notebookId
+Params: notebookId
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: [type.Note] 数组, 笔记不包含Abstract和Content
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: [type.Note] 数组, 笔记不包含Abstract和Content
 ```
 
 ### /note/getNoteAndContent 获得笔记与内容
 ```
-参数: noteId
+Params: noteId
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: type.Note
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: type.Note
 ```
 
 ### /note/getNoteContent 获得笔记内容
 ```
-参数: noteId
+Params: noteId
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: type.NoteContent
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: type.NoteContent
 ```
 
 ### /note/addNote 添加笔记
 ```
-参数: (注意首字大写)
-	NotebookId string 必传
-	Title string 必传
-	Tags []string 可选
-	Content string 必传
-	Abstract string 可选, 当是markdown笔记时必须传
-	IsMarkdown bool 可选
-	CreatedTime string 可选, 如2012-12-01 12:32:11
-	UpdatedTime string 可选, 如2012-12-01 12:32:11
-	Files []type.NoteFiles 数组  可选
+Params: (注意首字大写)
+    NotebookId string 必传
+    Title string 必传
+    Tags []string 可选
+    Content string 必传
+    Abstract string 可选, 当是markdown笔记时必须传
+    IsMarkdown bool 可选
+    CreatedTime string 可选, 如2012-12-01 12:32:11
+    UpdatedTime string 可选, 如2012-12-01 12:32:11
+    Files []type.NoteFiles 数组  可选
 Method: POST
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: type.Note, 不包含Abstract, Content
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: type.Note, 不包含Abstract, Content
 ```
 
 **关于笔记中的图片/附件**
@@ -273,31 +272,31 @@ http://leanote.com 不绝对, 因为用户可以自建服务, 所以在开发时
 当更新了笔记某个属性时, 只要传某个属性就行, 其它不用传, 比如把笔记拉入了trash, 那么就传IsTrash: true
 
 ```
-参数: (注意首字大写)
-	NoteId string 必传
-	Usn int 必传
-	NotebookId string 可选
-	Title string 可选
-	Tags []string 可选
-	Content string 可选
-	Abstract string 可选, 当是markdown笔记时必须传
-	IsMarkdown bool 可选	
-	IsTrash bool 是否是trash 可选
-	UpdatedTime string 可选, 如2012-12-01 12:32:11
-	Files []type.NoteFiles 数组  可选
+Params: (注意首字大写)
+    NoteId string 必传
+    Usn int 必传
+    NotebookId string 可选
+    Title string 可选
+    Tags []string 可选
+    Content string 可选
+    Abstract string 可选, 当是markdown笔记时必须传
+    IsMarkdown bool 可选  
+    IsTrash bool 是否是trash 可选
+    UpdatedTime string 可选, 如2012-12-01 12:32:11
+    Files []type.NoteFiles 数组  可选
 Method: POST
-返回: 
-错误: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
-成功: type.Note, 不包含Abstract和Content
+Return: 
+Error: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
+Success: type.Note, 不包含Abstract和Content
 ```
 
 ### /note/deleteTrash 彻底删除笔记
 ```
-参数: noteId, usn
+Params: noteId, usn
 Method: POST
-返回: 
-错误: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
-成功: type.UpdateRet
+Return: 
+Error: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
+Success: type.UpdateRet
 ```
 
 -------
@@ -306,58 +305,58 @@ Method: POST
 
 ### /tag/getSyncTags 获取需要同步的标签
 ```
-参数: afterUsn(int, 在此usn后的标签是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn(int, 在此usn后的标签是需要同步的), maxEntry(int, 最大要同步的量)
 Method: GET
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: [type.Tag] 数组
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: [type.Tag] 数组
 ```
 
 ### /tag/addTag 添加标签
 ```
-参数: tag(string)
+Params: tag(string)
 Method: POST
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: type.Tag
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: type.Tag
 ```
 
 ### /tag/deleteTag 删除标签 
 ```
-参数: tag(string)
+Params: tag(string)
 Method: POST
-返回: 
-错误: {Ok: false, Msg: ""}
-成功: type.UpdateRet
+Return: 
+Error: {Ok: false, Msg: ""}
+Success: type.UpdateRet
 ```
 
 ### File 文件(获取图片, 附件)
 
 ### /file/getImage 获取图片
 ```
-参数: fileId
+Params: fileId
 Method: GET
-返回: 
-错误: 非二进制文件数据
-成功: 二进制文件
+Return: 
+Error: 非二进制文件数据
+Success: 二进制文件
 ```
 
 ### /file/getAttach 获取附件
 ```
-参数: fileId
+Params: fileId
 Method: GET
-返回: 
-错误: 非二进制文件数据
-成功: 二进制文件
+Return: 
+Error: 非二进制文件数据
+Success: 二进制文件
 ```
 
 ### /file/getAllAttachs 获取所有附件
 ```
-参数: noteId
+Params: noteId
 Method: GET
-返回: 
-错误: 非二进制文件数据
-成功: 二进制文件
+Return: 
+Error: 非二进制文件数据
+Success: 二进制文件
 ```
 
 --------
@@ -368,11 +367,11 @@ Method: GET
 
 ```
 User {
-	UserId  string
-	Username string
-	Email string
-	Verified bool
-	Logo string
+    UserId  string
+    Username string
+    Email string
+    Verified bool
+    Logo string
 }
 ```
 
@@ -380,85 +379,85 @@ User {
 
 ```
 Notebook {
-	NotebookId        
-	UserId           
-	ParentNotebookId // 上级
-	Seq              int // 排序
-	Title            string 
-	IsBlog           bool  
-	IsDeleted	 bool
-	CreatedTime      time.Time   
-	UpdatedTime      time.Time 
-	
-	// 更新序号
-	Usn int  // UpdateSequenceNum 
+    NotebookId        
+    UserId           
+    ParentNotebookId // 上级
+    Seq              int // 排序
+    Title            string 
+    IsBlog           bool  
+    IsDeleted    bool
+    CreatedTime      time.Time   
+    UpdatedTime      time.Time 
+    
+    // 更新序号
+    Usn int  // UpdateSequenceNum 
 }
 ```
 
 ### type.Note 笔记
 ```
 Note {
-	NoteId     string
-	NotebookId string
-	UserId     string
-	Title      string
-	Tags       []string
-	Content    string
-	IsMarkdown bool
-	IsBlog     bool 
-	IsTrash bool
-	Files []NoteFile // 图片, 附件
-	CreatedTime time.Time
-	UpdatedTime time.Time
-	PublicTime time.Time
-	
-	// 更新序号
-	Usn int
+    NoteId     string
+    NotebookId string
+    UserId     string
+    Title      string
+    Tags       []string
+    Content    string
+    IsMarkdown bool
+    IsBlog     bool 
+    IsTrash bool
+    Files []NoteFile // 图片, 附件
+    CreatedTime time.Time
+    UpdatedTime time.Time
+    PublicTime time.Time
+    
+    // 更新序号
+    Usn int
 }
 ```
 
 ### type.NoteContent 笔记内容
 ```
 NoteContent {
-	NoteId string
-	UserId string
-	Content string
+    NoteId string
+    UserId string
+    Content string
 }
 ```
 
 ### type.NoteFile 笔记文件(图片,附件)
 ```
 NoteFile {
-	FileId string // 服务器端Id
-	LocalFileId string // 客户端Id
-	Type string // images/png, doc, xls, 根据fileName确定
-	Title string
-	HasBody bool // 传过来的值是否要更新内容, 如果有true, 则必须传文件
-	IsAttach bool // 是否是附件, 不是附件就是图片
+    FileId string // 服务器端Id
+    LocalFileId string // 客户端Id
+    Type string // images/png, doc, xls, 根据fileName确定
+    Title string
+    HasBody bool // 传过来的值是否要更新内容, 如果有true, 则必须传文件
+    IsAttach bool // 是否是附件, 不是附件就是图片
 }
 ```
 
 ### type.Tag 标签
 ```
 Tag {
-	TagId string
-	UserId string
-	Tag string 
-	CreatedTime
-	UpdatedTime
-	IsDeleted bool  // 删除位
-	// 更新序号
-	Usn 
+    TagId string
+    UserId string
+    Tag string 
+    CreatedTime
+    UpdatedTime
+    IsDeleted bool  // 删除位
+    // 更新序号
+    Usn 
 }
 ```
 
-### type.UpdateRe 更新后返回的值, 包含Usn
+### type.UpdateRe 更新后Return的值, 包含Usn
 ```
 ReUpdate {
-	Ok bool
-	Msg string
-	
-	// 更新序号
-	Usn int
+    Ok bool
+    Msg string
+    
+    // 更新序号
+    Usn int
 }
 ```
