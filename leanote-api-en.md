@@ -49,7 +49,7 @@ Except for  `/auth/login`, `/auth/register`, all other url must include param `t
 
 ## Auth Login & Register
 
-### login: /auth/login 
+### Login: /auth/login 
 
 ```
 Params: email, pwd
@@ -65,7 +65,7 @@ Success:
     "Username":"leanote"
 }
 ```
-### logOut: /auth/logout 
+### Logout: /auth/logout 
 ```
 Params: token
 Method: GET
@@ -83,8 +83,8 @@ Error: {Ok: false, Msg: ""}
 Success: {Ok: true, Msg: ""}
 ```
 
-## User 用户
-### /user/info 获取用户信息
+## User
+### Get user's info: /user/info
 ```
 Params: userId
 Method: GET
@@ -93,116 +93,115 @@ Error: {Ok: false, Msg: ""}
 Success: type.User
 ```
 
-### /user/updateUsername 修改用户名
+### Update username: /user/updateUsername
 ```
-Params: username(新用户名)
+Params: username
 Method: POST
 Return: 
 Error: {Ok: false, Msg: ""}
 Success: {Ok: true, Msg: ""}
 ```
 
-### /user/updatePwd 修改密码
+### Update password /user/updatePwd
 ```
-Params: oldPwd(旧密码), pwd(新密码)
+Params: oldPwd(old password), pwd(new password)
 Method: POST
 Return:
 Error: {Ok: false, Msg: ""}
 Success: {Ok: true, Msg: ""}
 ```
 
-### /user/updateLogo 修改头像
+### Update logo: /user/updateLogo
 ```
-Params: file(文件)
+Params: file(avatar file)
 Method: POST
 Return:
 Error: {Ok: false, Msg: ""}
 Success: {Ok: true, Msg: ""}
 ```
 
-### /user/getSyncState 获取最新同步状态
+### Get user's latest sync state: /user/getSyncState
 ```
-Params: 无
+Params: no params
 Method: GET
 Return:
 Error: {Ok: false, Msg: ""}
-Success: {LastSyncUsn: 3232, LastSyncTime: "上次同步时间"(暂时无用)}
+Success: {LastSyncUsn: 3232, LastSyncTime: "2015-01-20T11:13:41.34+08:00"}
 ```
 
 -----
 
-## Notebook 笔记本
+## Notebook
 
-### /notebook/getSyncNotebooks 得到需要同步的笔记本 
+### Get notebooks which need be synced: /notebook/getSyncNotebooks 
 ```
-Params: afterUsn(int, 在此usn后的笔记本是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn(int, the usn bigger than it is need be synced), maxEntry(int)
 Method: GET
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: [type.Notebook] 数组
+Success: [type.Notebook] Array
 ```
 
-### /notebook/getNotebooks 得到所有笔记本 
+### Get all notebooks: /notebook/getNotebooks 
 ```
-无Params
+No params
 Method: GET
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: [type.Notebook] 数组
+Success: [type.Notebook] Array
 ```
 
-### /notebook/addNotebook 添加笔记本
+### Create notebook: /notebook/addNotebook
 ```
-Params: title(string), parentNotebookId(string, 父notebookId, 可空), seq(int) 排列
+Params: title(string), parentNotebookId(string, parent notebookId, optional), seq(int sequence)
 Method: POST
 Return: 
 Error: {Ok: false, Msg:""}
 Success: type.Notebook
 ```
 
-### /notebook/updateNotebook 修改笔记本
+### Update notebook: /notebook/updateNotebook
 ```
 Params: notebookId, title, parentNotebookId, seq(int), usn(int)
 Method: POST
 Return: 
-Error: {Ok: false, msg: ""} msg == "conflict" 表示冲突
+Error: {Ok: false, msg: ""} msg == "conflict" means the notebook posted is conflicted with server
 Success: type.Notebook
 ```
 
-### /notebook/deleteNotebook 删除笔记本
+### Delete notebook: /notebook/deleteNotebook
 ```
 Params: notebookId, usn(int)
 Method: POST
 Return: 
-Error: {Ok: false, msg: ""} msg == "conflict" 表示冲突
+Error: {Ok: false, msg: ""} msg == "conflict"
 Success: {Ok: true}
 ```
 
 ----
 
-## Note 笔记
+## Note
 
-
-### /note/getSyncNotes 获取需要同步的笔记
+### Get notes which need be synced: /note/getSyncNotes
 ```
-Params: afterUsn(int, 在此usn后的笔记是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn(int,  the usn bigger than it is need be synced), maxEntry(int)
 Method: GET
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: [type.Note] 数组, 笔记不包含Abstract和Content
+Success: [type.Note] Array, Exclude Abstract and Content
 ```
 
 
-### /note/getNotes 获得某笔记本下的笔记(无内容)
+### Get notebook's notes (Exclude content) /note/getNotes
 ```
 Params: notebookId
 Method: GET
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: [type.Note] 数组, 笔记不包含Abstract和Content
+Success: [type.Note] Array, Exclude Abstract and Content
 ```
 
-### /note/getNoteAndContent 获得笔记与内容
+### Get note and content: /note/getNoteAndContent
 ```
 Params: noteId
 Method: GET
@@ -211,7 +210,7 @@ Error: {Ok: false, Msg: ""}
 Success: type.Note
 ```
 
-### /note/getNoteContent 获得笔记内容
+### Get note's content: /note/getNoteContent
 ```
 Params: noteId
 Method: GET
@@ -220,22 +219,22 @@ Error: {Ok: false, Msg: ""}
 Success: type.NoteContent
 ```
 
-### /note/addNote 添加笔记
+### Create note: /note/addNote
 ```
-Params: (注意首字大写)
-    NotebookId string 必传
-    Title string 必传
-    Tags []string 可选
-    Content string 必传
-    Abstract string 可选, 当是markdown笔记时必须传
-    IsMarkdown bool 可选
-    CreatedTime string 可选, 如2012-12-01 12:32:11
-    UpdatedTime string 可选, 如2012-12-01 12:32:11
-    Files []type.NoteFiles 数组  可选
+Params: (Note the first letter is capitalized)
+    NotebookId string required
+    Title string required
+    Tags []string optional
+    Content string required
+    Abstract string optional
+    IsMarkdown bool optional
+    CreatedTime string optional, e.g: 2012-12-01 12:32:11
+    UpdatedTime string optional, e.g: 2012-12-01 12:32:11
+    Files []type.NoteFiles Array optional
 Method: POST
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: type.Note, 不包含Abstract, Content
+Success: type.Note, Exclude Abstract and Content
 ```
 
 **关于笔记中的图片/附件**
@@ -267,7 +266,7 @@ addNote时必须要把Files, 和相关的图片/附件一起传到服务器中
 
 http://leanote.com 不绝对, 因为用户可以自建服务, 所以在开发时需要可配置
 
-### /note/updateNote 更新笔记
+### Update note: /note/updateNote
 
 当更新了笔记某个属性时, 只要传某个属性就行, 其它不用传, 比如把笔记拉入了trash, 那么就传IsTrash: true
 
