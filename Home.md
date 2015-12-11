@@ -24,7 +24,8 @@
 * [Leanote source leanote源码导读](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
 
 ## API & Synchronization
-* [Leanote API](https://github.com/leanote/leanote/wiki/leanote-api)
+* [Leanote API (English)](https://github.com/leanote/leanote/wiki/leanote-api-en)
+* [Leanote API (中文)](https://github.com/leanote/leanote/wiki/leanote-api)
 * [Leanote Synchronization Leanote同步机制] (https://github.com/leanote/leanote/wiki/Leanote-Synchronization)
 
 ## Leanote blog theme api
