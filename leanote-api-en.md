@@ -268,50 +268,50 @@ http://leanote.com 不绝对, 因为用户可以自建服务, 所以在开发时
 
 ### Update note: /note/updateNote
 
-当更新了笔记某个属性时, 只要传某个属性就行, 其它不用传, 比如把笔记拉入了trash, 那么就传IsTrash: true
+You just pass the param that has been modified, so if the titled is modified and the content is not modified, you don't need pass the content.
 
 ```
-Params: (注意首字大写)
-    NoteId string 必传
-    Usn int 必传
-    NotebookId string 可选
-    Title string 可选
-    Tags []string 可选
-    Content string 可选
-    Abstract string 可选, 当是markdown笔记时必须传
-    IsMarkdown bool 可选  
-    IsTrash bool 是否是trash 可选
-    UpdatedTime string 可选, 如2012-12-01 12:32:11
-    Files []type.NoteFiles 数组  可选
+Params: (Note the first letter is capitalized)
+    NoteId string required
+    Usn int required
+    NotebookId string optional
+    Title string optional
+    Tags []string optional
+    Content string optional
+    Abstract string optional
+    IsMarkdown bool optional
+    IsTrash bool optional
+    UpdatedTime string optional e.g: 2012-12-01 12:32:11
+    Files []type.NoteFiles optional
 Method: POST
 Return: 
-Error: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
-Success: type.Note, 不包含Abstract和Content
+Error: {Ok: false, msg: ''} msg == 'conflict' means conflicted!!
+Success: type.Note, Exclude Abstract and Content
 ```
 
-### /note/deleteTrash 彻底删除笔记
+### Delete note permanently: /note/deleteTrash
 ```
 Params: noteId, usn
 Method: POST
 Return: 
-Error: {Ok: false, msg: ''} msg == 'conflict' 表示冲突
+Error: {Ok: false, msg: ''} msg == 'conflict' means conflicted!!
 Success: type.UpdateRet
 ```
 
 -------
 
-## Tag 标签
+## Tag
 
-### /tag/getSyncTags 获取需要同步的标签
+### /tag/getSyncTags
 ```
-Params: afterUsn(int, 在此usn后的标签是需要同步的), maxEntry(int, 最大要同步的量)
+Params: afterUsn, maxEntry
 Method: GET
 Return: 
 Error: {Ok: false, Msg: ""}
-Success: [type.Tag] 数组
+Success: [type.Tag] Array
 ```
 
-### /tag/addTag 添加标签
+### /tag/addTag
 ```
 Params: tag(string)
 Method: POST
@@ -320,7 +320,7 @@ Error: {Ok: false, Msg: ""}
 Success: type.Tag
 ```
 
-### /tag/deleteTag 删除标签 
+### /tag/deleteTag
 ```
 Params: tag(string)
 Method: POST
@@ -329,40 +329,40 @@ Error: {Ok: false, Msg: ""}
 Success: type.UpdateRet
 ```
 
-### File 文件(获取图片, 附件)
+### File (image, attachment)
 
-### /file/getImage 获取图片
+### /file/getImage
 ```
 Params: fileId
 Method: GET
 Return: 
-Error: 非二进制文件数据
-Success: 二进制文件
+Error: Not binary data
+Success: binary data
 ```
 
-### /file/getAttach 获取附件
+### /file/getAttach
 ```
 Params: fileId
 Method: GET
 Return: 
-Error: 非二进制文件数据
-Success: 二进制文件
+Error: Not binary data
+Success: binary data
 ```
 
-### /file/getAllAttachs 获取所有附件
+### /file/getAllAttachs
 ```
 Params: noteId
 Method: GET
 Return: 
-Error: 非二进制文件数据
-Success: 二进制文件
+Error: Not binary data
+Success: binary data
 ```
 
 --------
 
-## 数据类型
+## Data structure
 
-### type.User 用户信息
+### type.User
 
 ```
 User {
@@ -374,26 +374,25 @@ User {
 }
 ```
 
-### type.Notebook 笔记本
+### type.Notebook
 
 ```
 Notebook {
     NotebookId        
     UserId           
-    ParentNotebookId // 上级
-    Seq              int // 排序
+    ParentNotebookId 
+    Seq              int
     Title            string 
     IsBlog           bool  
     IsDeleted    bool
     CreatedTime      time.Time   
     UpdatedTime      time.Time 
     
-    // 更新序号
     Usn int  // UpdateSequenceNum 
 }
 ```
 
-### type.Note 笔记
+### type.Note
 ```
 Note {
     NoteId     string
@@ -405,17 +404,16 @@ Note {
     IsMarkdown bool
     IsBlog     bool 
     IsTrash bool
-    Files []NoteFile // 图片, 附件
+    Files []NoteFile // image, attachment
     CreatedTime time.Time
     UpdatedTime time.Time
     PublicTime time.Time
     
-    // 更新序号
     Usn int
 }
 ```
 
-### type.NoteContent 笔记内容
+### type.NoteContent
 ```
 NoteContent {
     NoteId string
@@ -424,19 +422,19 @@ NoteContent {
 }
 ```
 
-### type.NoteFile 笔记文件(图片,附件)
+### type.NoteFile
 ```
 NoteFile {
-    FileId string // 服务器端Id
-    LocalFileId string // 客户端Id
-    Type string // images/png, doc, xls, 根据fileName确定
+    FileId string // server file id
+    LocalFileId string // client local file id
+    Type string // images/png, doc, xls
     Title string
-    HasBody bool // 传过来的值是否要更新内容, 如果有true, 则必须传文件
-    IsAttach bool // 是否是附件, 不是附件就是图片
+    HasBody bool // If it's true, the file must be posted
+    IsAttach bool //
 }
 ```
 
-### type.Tag 标签
+### type.Tag
 ```
 Tag {
     TagId string
@@ -444,19 +442,17 @@ Tag {
     Tag string 
     CreatedTime
     UpdatedTime
-    IsDeleted bool  // 删除位
-    // 更新序号
+    IsDeleted bool
     Usn 
 }
 ```
 
-### type.UpdateRe 更新后Return的值, 包含Usn
+### type.UpdateRe
 ```
 ReUpdate {
     Ok bool
     Msg string
     
-    // 更新序号
     Usn int
 }
 ```
