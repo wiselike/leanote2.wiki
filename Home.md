@@ -11,7 +11,7 @@
 
 -----------
 
-* [Leanote源码详细安装教程--适合Mac, linux用户](https://github.com/leanote/leanote/wiki/leanote%E5%BC%80%E5%8F%91%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
+* [Leanote源码详细安装教程-适合Mac, linux用户](https://github.com/leanote/leanote/wiki/leanote%E5%BC%80%E5%8F%91%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B)
 * [Leanote源码详细安装教程-Windows](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
 
 -------
