@@ -87,7 +87,7 @@ The import data cmd in mognodb v2 and mongodb v3 is different.
 
 For mongodb v2:
 ```
-$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
 For mongodb v3:
 ```
