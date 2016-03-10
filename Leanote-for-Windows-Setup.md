@@ -154,12 +154,12 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用
 
 在新打开的命令行窗口输入：
 ```
-go install github.com\revel\cmd\revel  
+go install github.com\\revel\\cmd\\revel  
 
 # 生成revel命令
 # 继续输入
 
-revel run github.com\leanote\leanote  
+revel run github.com\\leanote\\leanote  
 
 # 启动leanote  
 ```
