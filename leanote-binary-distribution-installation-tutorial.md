@@ -36,7 +36,7 @@ Fast download:
 * 64-bit linux mongodb 2.6.4: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 * 64-bit linux mongodb 3.0.1: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
-Download the file to /home/user1, extract the file.
+Download the file to /home/user1, and extract the file.
 ```
 $> cd /home/user1
 $> tar -xzvf mongodb-linux-x86_64-2.6.4.tgz/
@@ -59,7 +59,7 @@ $> source /etc/profile
 
 ### Test mongodb
 
-Make a new folder data under /home/user1 to store data.
+Make a new directory data under /home/user1 to store data.
 ```
 mkdir /home/user1/data
 ```
@@ -69,13 +69,13 @@ mkdir /home/user1/data
 mongod --dbpath /home/user1/data
 ```
 
-Now mongod has started, you can open terminal and test using mongodb.
+Now mongod has started, you can open a terminal and test using mongodb.
 ```
 $> mongo
 > show dbs
 ```
 
-Now your mongodb installation is complete, let's import initial data for mongodb.
+Now your mongodb installation is completed. Let's import leatnote's initial data to mongodb.
 
 ## Import initial leanote data
 
@@ -126,13 +126,13 @@ Edit /home/user1/leanote/conf/app.conf, You need to modify `app.secret`, please 
 ```
 $> cd /home/user1/leanote/bin
 $> bash run.sh (or sh run.sh)
-# if the terminal print the following message, it means success.
+# if the following message is printed in the terminal, it means success.
 ...
 TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/user1/leanote/bin/src/github.com/leanote/leanote/conf/routes
 Go to /@tests to run the tests.
 Listening on :9000...
 ```
-Congratulations, open you browser and enter http://localhost:9000, just enjoy it.
+Congratulations! Open you browser and enter http://localhost:9000. Just enjoy it.
 
 ## Trouble shooting
 
@@ -194,7 +194,7 @@ For mongodb v3:
 1 #return 1 means success 
 ```
 
-You must modify db.username and db.password on the configuration of mongodb. 
+You must modify db.username and db.password in the configuration of mongodb. 
 
 Modify file: `conf/app.conf`
 ```
@@ -206,9 +206,9 @@ db.username=root # if not exists, please leave blank
 db.password=abc123 # if not exists, please leave blank
 ```
 
-After you have added the root user, you can re-run mongod, and open access authentication. You can enter ctrl+c to exit mongodb.
+After you added the root user, you can restart mongod with authentication enabled. You can enter ctrl+c to exit mongodb.
 
-Start mongodb with authorization:
+Start mongodb with authentication:
 
 ```
 $> mongod --dbpath /home/user1/data --auth
