@@ -14,7 +14,7 @@ i18n.languages=en-us,zh-cn,zh-hk,pt-pt,fr-fr,en-dk
 
 ## 3. Add lang to tinymce editor
 
-Copy /public/tinymce/langs/en-us.js to /public/tinymce/langs/en-dk.js and tranlate it.
+Copy `/public/tinymce/langs/en-us.js` to `/public/tinymce/langs/en-dk.js` and tranlate it.
 
 ## 4. Build to generate i18n js file
 ```
