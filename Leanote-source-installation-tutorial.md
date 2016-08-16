@@ -45,7 +45,10 @@ $> source /etc/profile
 Now check whether `go` is installed successfully:
 ```
 $> go version
-# if the terminal prints a message similar to the following, the installation is successful:
+```
+
+If the terminal prints a message similar to the following, the installation is successful:
+```
 go version go1.3.1 linux/amd64
 ```
 
@@ -179,14 +182,14 @@ notebooks
 The initial `users` table has two accounts:
 ```
 user1 username: admin, password: abc123 (administrator who can manage background system)
-user2 username: demo@leanote.com, password: demo@leanote.com (just for experiencing)
+user2 username: demo@leanote.com, password: demo@leanote.com (just for demostration)
 ```
 
 ## 5. Configure `leanote`
 
 The configuration of `leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
 
-One MANDATORY setting that you are **strongly suggested** to modify is `app.secret`, please change it to a different value to avoid potential security issues.
+One setting that you are **strongly suggested** to modify is `app.secret`, please change it to a different value to avoid potential security issues.
 
 Other optional changes you can make includes `db.username`, `db.password` and etc..
 
