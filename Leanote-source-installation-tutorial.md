@@ -127,7 +127,7 @@ $> mkdir /home/user1/data
 
 Then start the `mongodb` database server. You might want it to run in the background, so append `$` to the end: 
 ```
-$> mongod --dbpath /home/user1/data $
+$> mongod --dbpath /home/user1/data &
 ```
 
 Now `mongodb` is up and running, you can open a new terminal (or in the same terminal session if you have `mongod` run in the background) and launch it:
