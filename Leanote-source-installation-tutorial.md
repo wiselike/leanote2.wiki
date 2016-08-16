@@ -189,13 +189,15 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for demostrat
 
 The configuration of `leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
 
-One setting that you are **strongly suggested** to modify is `app.secret`, please change it to a different value to avoid potential security issues.
+One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged, to avoid potential security issues.
 
 Other optional changes you can make includes `db.username`, `db.password` and etc..
 
 ## 6.  Run `leanote`
 
-If you have successfully come to this stage, there is just one more step to go. Make sure the `mongodb` is still up and running, and your `9000` port (the default port, which can be changed later) is open. Then run:
+If you have successfully come to this stage, there is just one more step to go. 
+
+**Make sure the `mongodb` is still up and running**, and your `9000` port (the default port, which can be changed later) is open. Then run:
 ```
 $> revel run github.com/leanote/leanote
 ```
