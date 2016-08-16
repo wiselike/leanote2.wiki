@@ -226,18 +226,19 @@ gi
 ```
 http.port=80
 
-site.url=http://localhost
+site.url=http://localhost:80
 ```
 
 ### Issue: How to add database administrator?
 
 `Mongodb` by default doesn't create any account, which is considered insecure. Therefore, after you have imported the initial data, you need to add a new user to the `leanote` database, just like the `root` account in `mysql`. Note that the "account" here is distinct from the "user" in the "user" table: it is the account used to connect to `leanote` database.
 
-The "add user" commandin `mongodb v2` and `mongodb v3` are different:
+The "add user" command in `mongodb v2` and `mongodb v3` are different:
 
 - For mongodb v2:
 
 ```
+$> mongo
 > use leanote;
 # add a new user, root, password is abc123
 > db.addUser("root", "abc123");
@@ -254,6 +255,7 @@ The "add user" commandin `mongodb v2` and `mongodb v3` are different:
 
 - For mongodb v3:
 ```
+$> mongo
 > use leanote;
 # # add a new user, root, password is abc123
 > db.createUser({
@@ -268,7 +270,7 @@ The "add user" commandin `mongodb v2` and `mongodb v3` are different:
 
 You also need to modify `db.username` and `db.password` in the configuration file of `mongodb`. 
 
-Edit the file `conf/app.conf`:
+Edit the file `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`:
 ```
 # mongdb
 db.host=localhost
