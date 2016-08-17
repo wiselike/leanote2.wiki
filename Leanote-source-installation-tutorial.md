@@ -1,6 +1,6 @@
 **Leanote source distribution is suitable for developers or those who need to use the new features sooner.**
 
-**Installation steps:**
+**Installation overview:**
 
 1. Install the execution environment -- `golang`
 2. Fetch the `leanote` source code
@@ -146,12 +146,12 @@ Open a terminal and type in the following command to import initial data. Note t
 
 - For mongodb v2:
 ```
-$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --directoryperdb /home/$USER/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
 ```
 
 - For mongodb v3:
 ```
-$> mongorestore -h localhost -d leanote --dir /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --dir /home/$USER/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
 ```
 
 Now `mongodb` has created a `leanote` database, you can have a peek into it, for instance query how many tables `leanote` database has:
@@ -189,7 +189,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for demostrat
 
 The configuration of `leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
 
-One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged, to avoid potential security issues.
+One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged. This is to avoid potential security issues.
 
 Other optional changes you can make includes `db.username`, `db.password` and etc..
 
@@ -204,7 +204,7 @@ $> revel run github.com/leanote/leanote
 
 Note that if you are using revel 0.12 or above, please refer to [this post](https://github.com/leanote/leanote/pull/98)
 
-Congratulations, now fire up you browser and enter `http://localhost:9000` (or `http://IP_ADDRESS_OF_SERVER:9000`) into the address bar. Voilà! Welcome to `leanote`!
+Congratulations, now fire up you browser and enter `http://localhost:9000` (or `http://IP_ADDRESS_OF_SERVER:9000`) into the address bar. Voilà! Welcome to `leanote` and happy note-taking!
 
 
 ## 7. Trouble shooting
