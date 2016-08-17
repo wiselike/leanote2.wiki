@@ -191,7 +191,7 @@ The configuration of `leanote` is controlled by this file: `/home/user1/gopackag
 
 One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged. This is to avoid potential security issues.
 
-Other optional changes you can make includes `db.username`, `db.password` and etc..
+Other optional changes you can make includes `db.username`, `db.password` (more on these in the Trouble Shooting section) and etc..
 
 ## 6.  Run `leanote`
 
