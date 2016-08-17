@@ -6,19 +6,19 @@ We also greatly appreciate your support by submitting issues or helping refine t
 
 # Table of Content:
 
-* [Error on runtime: "no reachable server"](https://github.com/leanote/leanote/wiki/_new#1-error-on-runtime-no-reachable-server)
-* [Error on runtime: "panic: auth fails"](2-error-on-runtime-panic-auth-fails)
-* [Leanote is running but I cannot log on](3-leanote-is-running-but-i-cannot-log-on)
-* [How to change Leanote's port](4-how-to-change-leanotes-port)
-* [How to bind a domain?](how-to-bind-a-domain)
-* [How to add new users to mongodb database?](how-to-add-new-users-to-mongodb-database)
-* [How to add admin account to Leanote?](how-to-add-admin-account-to-leanote)
-* [How to setup https access for leanote?](how-to-setup-https-access-for-leanote)
-* [Import of github.com/revel/revel/modules/testrunner failed](import-of-githubcomrevelrevelmodulestestrunner-failed)
-* [How to update the dev version of leanote?](how-to-update-the-dev-version-of-leanote)
-* [How to update the binary version of leanote?](how-to-update-the-binary-version-of-leanote)
-* [Why "site.url"?](why-siteurl)
-* [Export as PDF configuration: wkhtmltopdf](export-as-pdf-configuration-wkhtmltopdf)
+* [Error on runtime: "no reachable server"](https://github.com/leanote/leanote/wiki/Leanote-QA-English#1-error-on-runtime-no-reachable-server)
+* [Error on runtime: "panic: auth fails"](https://github.com/leanote/leanote/wiki/Leanote-QA-English#2-error-on-runtime-panic-auth-fails)
+* [Leanote is running but I cannot log on](https://github.com/leanote/leanote/wiki/Leanote-QA-English#3-leanote-is-running-but-i-cannot-log-on)
+* [How to change Leanote's port](https://github.com/leanote/leanote/wiki/Leanote-QA-English#4-how-to-change-leanotes-port)
+* [How to bind a domain?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#5-how-to-bind-a-domain)
+* [How to add new users to mongodb database?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#6-how-to-add-new-users-to-mongodb-database)
+* [How to add admin account to Leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#7-how-to-add-admin-account-to-leanote)
+* [How to setup https access for leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#8-how-to-setup-https-access-for-leanote)
+* [Import of github.com/revel/revel/modules/testrunner failed](https://github.com/leanote/leanote/wiki/Leanote-QA-English#9-import-of-githubcomrevelrevelmodulestestrunner-failed)
+* [How to update the dev version of leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#10-how-to-update-the-dev-version-of-leanote)
+* [How to update the binary version of leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#11-how-to-update-the-binary-version-of-leanote)
+* [Why "site.url"?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#12-why-siteurl)
+* [Export as PDF configuration: wkhtmltopdf](https://github.com/leanote/leanote/wiki/Leanote-QA-English#13-export-as-pdf-configuration-wkhtmltopdf)
 
 ## 1. Error on runtime: "no reachable server"
 
