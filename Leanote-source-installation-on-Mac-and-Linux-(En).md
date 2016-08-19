@@ -2,8 +2,8 @@
 
 `leanote` source distribution is suitable for developers or those who need to use the new features sooner.
 
-- For **binary** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-distribution-installation-tutorial). 
-- For **source** installation on Windows, see here.
+- For **binary** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-installation-on-Mac-and-Linux-(En)). 
+- For **source** installation on Windows, see [here](https://github.com/leanote/leanote/wiki/leanote-source-installation-on-Windows-(En)).
 - For **binary** installation on Windows, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-installation-on-Windows-(En)).
 
 -------------
