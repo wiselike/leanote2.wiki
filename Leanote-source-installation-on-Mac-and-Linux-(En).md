@@ -220,6 +220,9 @@ Note that if you are using revel 0.12 or above, please refer to [this post](http
 Congratulations, now fire up you browser and enter `http://localhost:9000` (or `http://IP_ADDRESS_OF_SERVER:9000`) into the address bar. Voilà! Welcome to `leanote` and happy note-taking!
 
 
--------------
-## 7. [Trouble shooting](https://github.com/leanote/leanote/wiki/Leanote-QA-English#here-is-a-list-of-faq-regarding-the-installationconfiguration-of-leanote-for-user-manual-please-go-to-leanote-usage-manual)
+------------
+# Trouble shooting
+
+If you encounter issues or want to know more about `leanote`'s configurations, refer to the [FAQ page](https://github.com/leanote/leanote/wiki/Leanote-QA-English).
+
 
