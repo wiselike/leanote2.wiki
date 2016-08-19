@@ -135,7 +135,7 @@ To verify the installation of `mongodb`, make a new folder (e.g. `data`) under `
 $> mkdir /home/user1/data
 ```
 
-Then start the `mongodb` database server. You might want it to run in the background, so append `$` to the end: 
+Then start the `mongodb` database server. You might want it to run in the background, so append `&` to the end: 
 ```
 $> mongod --dbpath /home/user1/data &
 ```
@@ -151,7 +151,7 @@ Should no error pops up, your `mongodb` installation is complete, let's import i
 -------------
 ## 4. Import initial `leanote` data
 
-Leanote's initial data is stored in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
+`leanote`'s initial data is stored in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
 
 Open a terminal and type in the following command to import initial data. Note the difference between the version 2 and 3 of `mongodb`:
 
