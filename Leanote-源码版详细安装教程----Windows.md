@@ -1,66 +1,54 @@
-# 本教程适合 Windows 用户的**源码版**安装。
+## 本教程适合 Windows 用户的**源码版**安装。
 
-- Mac, Linux 用户的源码版安装，参见[这里]()。
-- Windows 用户的二进制版安装，参见[这里]()。
-- Windows 用户的源码版安装，参见[这里]()。
+- Windows 用户的二进制版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
+- Mac, Linux 用户的源码版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)。
+- Mac, Linux 用户的二进制版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)。
 
+注意：为增加本程序兼容性，请尽量按照本程序操作（ **`32位系统`**，源码安装位置：**`C盘`** ），如需要自定义环境，请随机应变。
 
+-----------------------------
+# 安装步骤:
 
-# Leanote开发版(源码)在Windows下详细安装方法
-
-注意: Leanote已支持windows二进制版安装, 安装方法请参考 [leanote二进制安装方法-Windows](https://github.com/leanote/leanote/wiki/Leanote%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B---Windows)
-
-注意：为增加本程序兼容性，请尽量按照本程序操作（ **`32位系统`**，源码安装位置：**`C盘`** ），如需要自定义环境，请随机应变！！！
-
-----------
-
-##目录
-1.  下载环境
-2.  安装Golang
-3.  MongoDB安装
-4.  安装Leanote源码
-5.  导入初始数据
-6.  配置Leanote
-7.  运行Leanote
+1. 下载安装文件。
+2. 安装`golang`。
+3. 安装`mongodb`。
+4. 安装`leanote`源码。
+5. 导入初始数据。
+6. 配置`leanote`。
+7. 运行`leanote`。
 
 
-----------
+------------------
 
+## 1. 下载安装文件（以32位为例）
 
-####**一、 下载环境：（以32位为例）**
+* `golang`下载: http://www.golangtc.com/static/go/1.4.2/go1.4.2.windows-386.msi
+* `mongodb`下载: https://fastdl.mongodb.org/win32/mongodb-win32-i386-2.6.8-signed.msi?_ga=1.163324924.1783433278.1426342651  
+* `leanote-all` 依赖环境与源码下载: https://github.com/leanote/leanote-all/archive/master.zip  
 
-* Golang下载: http://www.golangtc.com/static/go/1.4.2/go1.4.2.windows-386.msi
-* mongodb下载: https://fastdl.mongodb.org/win32/mongodb-win32-i386-2.6.8-signed.msi?_ga=1.163324924.1783433278.1426342651  
-* leanote-all 依赖环境与源码下载: https://github.com/leanote/leanote-all/archive/master.zip  
+------------------------
+## 2. 安装`golang`
 
-
-####**二、 安装Golang**
+使用下载的`golang`安装包安装：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image001.png)
 
-一直点击点击下一步，默认安装，如下图
-
-![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image002.jpg)
-
-安装完成后，直接按WinKey+R 输入cmd 打开命令行，
-输入 ```go version``` 如出现如下显示，说明Golang安装正确。
+一直点击点击下一步，默认安装。
+安装完成后，直接按`WinKey+R`， 输入`cmd` 打开命令行，输入 ```go version``` 如出现如下显示，说明`golang`安装正确。
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image003.png)
 
-安装完成后，直接按WinKey+R 输入cmd 打开命令行，
-输入 ```go version``` 如出现如下显示，说明Golang安装正确。
-
-![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image004.png)
-
-增加GO的`GOPATH`环境变量
+给增加`GO`添加 `GOPATH` 和 `GOROOT` 环境变量:
 右键我的电脑 — 属性 – 高级 – 环境变量 – 如下图
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image005.png)
 
-注意俩个变量的区别 ！！！
+注意俩个变量的区别。
 
+-------------------------------------
+## 3. 安装`mongodb`
 
-####**三、 MongoDB安装**
+### 3.1 安装 `mongodb`
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image006.png)
 
@@ -72,54 +60,55 @@
 
 点击 **Finish** 安装完毕!
 
-在C盘根目录下建立`dbanote`目录用于放置笔记的数据文件
+### 3.2 测试`mongodb`
+
+在`C`盘根目录下建立`dbanote`目录用于放置笔记的数据文件，如下图：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image011.png)
 
-直接按WinKey+R 输入cmd 打开命令行，输入
+直接按`WinKey+R`， 输入`cmd` 打开命令行，输入以下命令（不含`C:\>`）:
 ```
 C:\>mongod --dbpath C:\dbanote 
 ```
+
 启动数据库，界面如下：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image012.png)
 
 ####**★注意:此时这个命令行窗口最小化，不要关闭！切记！！！** 
-重新打开一个终端, 使用下mongodb（直接按WinKey+R 输入cmd 打开命令行）
-输入:
+重新打开一个终端 (直接按`WinKey+R`, 输入`cmd` 打开命令行），输入:
 ```
 C:\> mongo
-C:\> show dbs
-...数据库列表
 ```
+行首出现`>` 表示进入`mongo` 的交互程序。此时输入：
+```
+> show dbs
+```
+
 如下图：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image014.png)
 
-MongoDB 到此安装完成！
+`mongodb` 到此安装完成！
 
+--------------------------------------
+## 4. 安装`leanote`源码
 
-####**四、 安装Leanote源码**
-
-解压将之前下载的 Leanote-all 依赖环境与源码包，将src文件夹复制或移动到
-位置 ``C:\Go``  下：如下图，如出现覆盖确认对话框，点击确认
+解压之前下载的 `leanote-all` 源码包，将`src`文件夹复制或移动到 `C:\Go` 下（如下图示），如出现覆盖确认对话框，点击确认。
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image016.png)
 
+-----------------------
+## 5. 导入初始数据
 
-####**五、 导入初始数据**
+按`win+R`，输入`cmd`，回车，打开新的命令行，复制并运行以下命令。注意对应你安装的`mongdb`的版本：
 
-在新打开的命令行
-输入（注意空格）
-
-注意你安装的mongdb的版本
-
-mongodb v2的导入命令为:
+- `mongodb v2` 的导入命令为:
 ```
 mongorestore  -h localhost -d leanote  --directoryperdb C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
 ```
 
-mongodb v3的导入命令为:
+- `mongodb v3` 的导入命令为:
 ```
 mongorestore -h localhost -d leanote --dir C:\Go\src\github.com\leanote\leanote\mongodb_backup\leanote_install_data
 ```
@@ -128,8 +117,7 @@ mongorestore -h localhost -d leanote --dir C:\Go\src\github.com\leanote\leanote\
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image017.png)
 
-测试导入数据：
-继续在导入数据的命令行输入：
+为测试导入数据，继续在导入数据的命令行输入：
 ```
 C:\> mongo
 > show dbs          # 查看数据库
@@ -138,60 +126,61 @@ leanote  0.078GB        # Leanote 导入成功的数据库
 local    0.078GB 
 ```
 
-####**★注意：导入成功的数据已经包含2个用户**
+**注意：导入成功的数据已经包含2个用户**
 ```
 user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)  
 user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
 
+---------------------
+## 6. 配置`leanote`
 
-####**六、 配置Leanote**
+`leanote`的配置存储在文件 `conf/app.conf` 中。
 
-文件:     ``leanote/conf/app.conf``
-
-请修改` app.secret `参数, 请随意修改一个值, 若不修改, 会有安全问题!
-如下图：
+请务必修改`app.secret`一项, 在若干个随机位置处，将字符修改成一个其他的值, 否则会有安全隐患! 
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image019.png)
 
+其它的配置可暂时保持不变, 若需要配置数据库信息, 请参照 [leanote问题汇总](https://github.com/leanote/leanote/wiki/QA)。
 
-####**七、 运行Leanote**
+---------------------------------
+## 7. 运行`leanote`
 
 在新打开的命令行窗口输入：
 ```
-go install github.com\\revel\\cmd\\revel  
-
-# 生成revel命令
-# 继续输入
-
+go install github.com\revel\cmd\revel
+```
+生成`revel`命令，继续输入：
+```
 revel run github.com\\leanote\\leanote  
-
-# 启动leanote  
 ```
 
 正常启动界面 如下图：
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image021.png)
 
-####**★注意：此时这个命令行窗口不关闭，最小化（与之前的MongoDB命令行窗口一样）**
+####**★注意：此时这个命令行窗口不关闭，最小化（与之前的`mongodb`命令行窗口一样）**
 
-到此，Windows下安装Leanote正式结束，记得之前的  **俩个命令行窗口**   不能关闭。
-现在你就可以打开浏览器，输入`http://localhost`
-用之前导入原始数据包含的用户:
+到此，Windows下安装`leanote`正式结束，记得之前的  **俩个命令行窗口不能关闭**。
+现在你就可以打开浏览器，输入`http://localhost`，用之前导入原始数据包含的用户:
 
 ```
 user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)
 user2 username: demo@leanote.com, password: demo@leanote.com (仅共体验使用)
 ```
+
 来访问你的自建笔记环境了。
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image023.png)
 
-**为兴趣而生，Leanote笔记因为有你才精彩！**
 
-如果运行有问题或想要进一步配置Leanote, 请参照 [Leanote问题汇总](https://github.com/leanote/leanote/wiki/QA).
+-----------------------------------
+# `leanote` 安装/配置问题汇总
+
+如果运行有问题或想要进一步配置`leanote`, 请参照 [leanote问题汇总](https://github.com/leanote/leanote/wiki/QA)。
 
 
+--------------------------------
 ##**问题汇总**
 
 ### 问题 0
