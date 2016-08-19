@@ -1,6 +1,6 @@
 **This tutorial explains doing a *source code* installation on Mac and Linux systems.**
 
-`leanote` source distribution is suitable for developers or those who need to use the new features sooner.**
+`leanote` source distribution is suitable for developers or those who need to use the new features sooner.
 
 - For **source** installation on Windows, see here.
 - For **binary** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-distribution-installation-tutorial). 
