@@ -150,7 +150,7 @@ Go to /@tests to run the tests.
 Listening on :9000...
 ```
 
-恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧!
+恭喜你, 打开浏览器输入: `http://localhost:9000` 体验`leanote`吧!
 
 -----------------------------------
 # `leanote` 安装/配置问题汇总
