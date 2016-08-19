@@ -1,4 +1,4 @@
-**This tutorial explains doing a **source code** installation on Mac and Linux systems.**
+**This tutorial explains doing a *source code* installation on Mac and Linux systems.**
 
 `leanote` source distribution is suitable for developers or those who need to use the new features sooner.**
 
