@@ -4,7 +4,7 @@ If you wish to experience the new feature sooner or help develop `leanote`, plea
 
 - For **source** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/Leanote-source-installation-on-Mac-and-Linux-(En)).
 - For **binary** installation on Windows, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-installation-on-Windows-(En)).
-- For **source** installation on Windows, see here.
+- For **source** installation on Windows, see [here](https://github.com/leanote/leanote/wiki/leanote-source-installation-on-Windows-(En)).
 
 ----------------
 # Installation Overiew:
