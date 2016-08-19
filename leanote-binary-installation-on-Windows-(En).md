@@ -1,7 +1,7 @@
-This tutorial explains doing a **source code** installation on Windows systems.
+This tutorial explains doing a **binary** installation on Windows systems.
 
 - For **source code** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/Leanote-source-installation-tutorial).
-- For **binary** installation on Windows, see here.
+- For **source** installation on Windows, see here.
 - For **binary** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-distribution-installation-tutorial). 
 
 -------
@@ -20,6 +20,8 @@ Choose and download the binary file corresponding to your system from [here](htt
 
 Suppose it is saved in `C:\user1`, extract it there to get the installation folder `C:\users1\leanote`.
 
+
+-------
 ## 2. Install the database -- `mongodb`
 
 ### 2.1 Install `mongodb`
@@ -49,7 +51,7 @@ to start the database, see the screenshot below.
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image012.png)
 
 ####**★NOTE: you can minimize this window for now, but DO NOT CLOSE IT!** 
-Now open up another command line window （WinKey+R, then `cmd`）, type in `mongo` to enter the interactive session of `mongo` (NOT including `C:\>`):
+Now open up another command line window （`Win+R`, then `cmd`）, type in `mongo` to enter the interactive session of `mongo` (NOT including `C:\>`):
 ```
 C:\> mongo
 ```
@@ -64,61 +66,70 @@ If you see something like the screenshot below, the installation of `mongodb` is
 
 
 
+-------
 ## 3. Import initial data into `mongodb`
 
-按win+R，输入`cmd`，回车，打开新的命令行
+Type in `quit()` to exit from the previous `mongo` interactive session. Then copy n paste the command below into your command line. Note the difference between version 2 and 3 of `mongodb`:
 
-注意你安装的mongdb的版本
-
-mongodb v2的导入命令为:
+- For mongodb v2:
 ```
 mongorestore  -h localhost -d leanote  --directoryperdb C:\user1\leanote\mongodb_backup\leanote_install_data
 ```
 
-mongodb v3的导入命令为:
+- For mongodb v3:
 ```
 mongorestore -h localhost -d leanote --dir C:\user1\leanote\mongodb_backup\leanote_install_data
 ```
 
-完成数据导入，如下图：
+The screenshot below shows the import process:
 
 ![enter image description here](http://7xi5m5.com1.z0.glb.clouddn.com/leanote/image/image017.png)
 
-测试导入数据：
-继续在导入数据的命令行输入：
+To test the import, type in `mongo` in the same command line session, then `show dbs` to show the databases:
+
 ```
 C:\> mongo
-> show dbs          # 查看数据库
+> show dbs          # show all databases
 admin    (empty)
-leanote  0.078GB        # Leanote 导入成功的数据库
+leanote  0.078GB        # Imported Leanote data
 local    0.078GB 
 ```
 
-**注意：导入成功的数据已经包含2个用户**
+**Note that the imported database contains 2 user accounts by default**
 ```
-user1 username: admin, password: abc123 (管理员, 只有该用户可以管理后台)  
-user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用)
+user1 username: admin, password: abc123 (administrator, used for backend management and control)  
+user2 username: demo@leanote.com, password: demo@leanote.com (for demonstration purposes)
 ```
 
-## 配置leanote
-文件: conf/app.conf
+-------
+## 4. Configure `leanote`
 
-请修改要修改app.secret, 请随意修改一个值, 若不修改, 会有安全问题!
+The configurations of `leanote` is stored in the file `conf/app.conf`. 
 
-其它的配置请保持不变, 若需要配置数据库信息, 请查看下文 "问题3"
+One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged. This is to avoid potential security issues.
 
-## 运行leanote
+Other settings can remain as they are for now. For some database related settings, see the [FAQ page](https://github.com/leanote/leanote/wiki/Leanote-QA-English).
 
-以 **管理员权限** 打开cmd
+
+-------
+## 5. Run `leanote`
+
+Open up a command line session using **administrator privilege**, then run the following (NOT including `C:\>`):
 ```
-$> cd C:\users\leanote\bin
-$> run.bat
-# 最后出现以下信息证明运行成功
+C:\> cd C:\users\leanote\bin
+C:\> run.bat
+```
+
+Printings similar to this indicates `leanote` has started successfully:
+```
 ...
 TRACE 2013/06/06 15:01:27 watcher.go:72: Watching: /home/life/leanote/bin/src/github.com/leanote/leanote/conf/routes
 Go to /@tests to run the tests.
 Listening on :9000...
 ```
-恭喜你, 打开浏览器输入: `http://localhost:9000` 体验leanote吧!
+Congratulations, now fire up you browser and enter `http://localhost:9000` into the address bar. Voilà! Welcome to `leanote` and happy note-taking!
 
-如果运行有问题或想要进一步配置Leanote, 请参照 [Leanote问题汇总](https://github.com/leanote/leanote/wiki/QA).
+
+------------
+If you encounter issues or want to know more about `leanote`'s configurations, refer to the [FAQ page](https://github.com/leanote/leanote/wiki/Leanote-QA-English).
+
