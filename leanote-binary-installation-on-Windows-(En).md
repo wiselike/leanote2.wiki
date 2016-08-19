@@ -1,4 +1,4 @@
-**This tutorial explains doing a **binary** installation on Windows systems.**
+**This tutorial explains doing a *binary* installation on Windows systems.**
 
 - For **source code** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/Leanote-source-installation-tutorial).
 - For **source** installation on Windows, see here.
