@@ -153,7 +153,7 @@ Should no error pops up, your `mongodb` installation is complete, let's import i
 
 `leanote`'s initial data is stored in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
 
-Open a terminal and type in the following command to import initial data. Note the difference between the version 2 and 3 of `mongodb`:
+Open a terminal and paste in the following command to import initial data. Note the difference between the version 2 and 3 of `mongodb`:
 
 - For mongodb v2:
 ```
