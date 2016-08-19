@@ -2,7 +2,8 @@
 
 -----------
 Difference between the binary and source installation: binary version is the pre-compiled version that doesn't require any development environment to be installed; Source code version of `leanote` requires the DE of `golang`.
-（安装 `leanote 二进制和源码的区别: 二进制版是编译好的 `leanote`, 不用安装开发环境. `leanote` 源码安装, 需要安装编译环境 `golang`.）
+
+安装 `leanote` 二进制和源码的区别: 二进制版是编译好的 `leanote`, 不用安装开发环境. `leanote` 源码安装, 需要安装编译环境 `golang`.
 
 ------------
 * Detailed **binary** installation instructions (二进制版详细安装教程)
