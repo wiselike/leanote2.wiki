@@ -1,5 +1,12 @@
-**Leanote source distribution is suitable for developers or those who need to use the new features sooner.**
+**This tutorial explains doing a **source code** installation on Mac and Linux systems.**
 
+`leanote` source distribution is suitable for developers or those who need to use the new features sooner.**
+
+- For **source** installation on Windows, see here.
+- For **binary** installation on Mac and Linux, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-distribution-installation-tutorial). 
+- For **binary** installation on Windows, see [here](https://github.com/leanote/leanote/wiki/leanote-binary-installation-on-Windows-(En)).
+
+-------------
 **Installation overview:**
 
 1. Install the execution environment -- `golang`
@@ -9,6 +16,7 @@
 5. Use `revel` to run `leanote`
 
 
+-------------
 ## 1. Install `golang`
 
 Go to http://golang.org and download the newest golang(1.3.1+) corresponding to your OS.
@@ -52,6 +60,7 @@ If the terminal prints a message similar to the following, the installation is s
 go version go1.3.1 linux/amd64
 ```
 
+-------------
 ## 2. Fetch `leanote`
 
 
@@ -89,6 +98,7 @@ $> go get github.com/leanote/leanote/app
 It may take a while to download these files, please be patient.
 The source code of `leanote` is stored in `/home/user1/gopackage/src/github.com/leanote/leanote`.
 
+-------------
 ## 3. Install `mongodb`
 
 ### 3.1 Download `mongodb` and configure
@@ -138,6 +148,7 @@ $> mongo
 
 Should no error pops up, your `mongodb` installation is complete, let's import initial data to `mongodb`.
 
+-------------
 ## 4. Import initial `leanote` data
 
 Leanote's initial data is stored in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
@@ -185,6 +196,7 @@ user1 username: admin, password: abc123 (administrator who can manage background
 user2 username: demo@leanote.com, password: demo@leanote.com (just for demostration)
 ```
 
+-------------
 ## 5. Configure `leanote`
 
 The configuration of `leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
@@ -193,6 +205,7 @@ One setting that you are **strongly suggested** to modify is `app.secret`, pleas
 
 Other optional changes you can make includes `db.username`, `db.password` (more on these in the Trouble Shooting section) and etc..
 
+-------------
 ## 6.  Run `leanote`
 
 If you have successfully come to this stage, there is just one more step to go. 
@@ -207,5 +220,6 @@ Note that if you are using revel 0.12 or above, please refer to [this post](http
 Congratulations, now fire up you browser and enter `http://localhost:9000` (or `http://IP_ADDRESS_OF_SERVER:9000`) into the address bar. Voilà! Welcome to `leanote` and happy note-taking!
 
 
+-------------
 ## 7. [Trouble shooting](https://github.com/leanote/leanote/wiki/Leanote-QA-English#here-is-a-list-of-faq-regarding-the-installationconfiguration-of-leanote-for-user-manual-please-go-to-leanote-usage-manual)
 
