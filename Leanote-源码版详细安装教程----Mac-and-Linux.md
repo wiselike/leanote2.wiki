@@ -1,3 +1,11 @@
+# 本教程适合 Mac 及 linux 用户的**源码版**安装。
+
+- Mac, Linux 用户的源码版安装，参见[这里]()。
+- Windows 用户的二进制版安装，参见[这里]()。
+- Windows 用户的源码版安装，参见[这里]()。
+
+
+
 leanote开发版(源码)适合开发人员 或 需要快速更新功能的朋友.
 
 Windows朋友请查看: [Windows下安装Leanote方法](https://github.com/leanote/leanote/wiki/Leanote-for-Windows-Setup)
