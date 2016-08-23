@@ -19,12 +19,12 @@
 -------------
 ## 1. Install `golang`
 
-Go to http://golang.org and download the newest golang(1.3.1+) corresponding to your OS.
+Go to http://golang.org and download the newest golang(1.4+) corresponding to your OS.
 
 Suppose you downloaded the .tar.gz file to your HOME directory (e.g. /home/user1), extract the file there:
 ```
 $> cd /home/user1
-$> tar -xzvf go1.3.1.linux-amd64.tar.gz
+$> tar -xzvf go1.6.linux-amd64.tar.gz
 ```
 
 Make a new directory `gopackage` under `/home/user1`, to store the `go` packages and the compiled files:
@@ -57,7 +57,7 @@ $> go version
 
 If the terminal prints a message similar to the following, the installation is successful:
 ```
-go version go1.3.1 linux/amd64
+go version go1.6 linux/amd64
 ```
 
 -------------
