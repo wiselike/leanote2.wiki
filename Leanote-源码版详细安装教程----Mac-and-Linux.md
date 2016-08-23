@@ -19,18 +19,18 @@
 ---------------------------------
 ## 1. 安装 `golang`
 
-到 `golang.org` 官网下载最新版的`golang`。如果被墙, 可以在 `http://golangtc.com/download` 下载。
+到 `golang.org` 官网下载最新版的`golang`, Leanote至少需要golang 1.4。如果被墙, 可以在 `http://golangtc.com/download` 下载。
 
-以下为 1.3.1 版本的快速下载链接:
+以下为 1.6 版本的快速下载链接:
 
-* linux 64位: http://www.golangtc.com/static/go/go1.3.1.linux-amd64.tar.gz
-* linux 32位: http://www.golangtc.com/static/go/go1.3.1.linux-386.tar.gz
+* linux 64位: http://www.golangtc.com/static/go/1.6/go1.6.linux-amd64.tar.gz
+* linux 32位: http://www.golangtc.com/static/go/1.6/go1.6.linux-386.tar.gz
 
 假设将文件下载到 `/home/user1` 下, 解压文件：
 
 ```
 $> cd /home/user1
-$> tar -xzvf go1.3.1.linux-amd64.tar.gz
+$> tar -xzvf go1.6.linux-amd64.tar.gz
 ```
 
 在 `/home/user1` 下新建一个目录`gopackage`, 这里面会放`go`的包和编译后的文件：
@@ -62,7 +62,7 @@ $> go version
 ```
 若出现类似以下信息证明安装成功
 ```
-go version go1.3.1 linux/amd64
+go version go1.6 linux/amd64
 ```
 
 ----------------------------
@@ -104,8 +104,8 @@ $> go get github.com/leanote/leanote/app
 
 到 [mongodb 官网](http://www.mongodb.org/downloads) 下载相应系统的最新版安装包，或者从以下链接下载旧版本：
 
+* 64位 linux mongodb 3.0.1 下载链接(推荐): https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 * 64位 linux mongodb 2.6.4 下载链接: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
-* 64位 linux mongodb 3.0.1 下载链接: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 下载到 `/home/user1`下, 直接解压即可:
 ```
