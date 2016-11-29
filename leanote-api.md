@@ -331,7 +331,7 @@ Method: POST
 
 ### /tag/deleteTag 删除标签 
 ```
-参数: tag(string)
+参数: tag(string),usn(int)
 Method: POST
 返回: 
 错误: {Ok: false, Msg: ""}
