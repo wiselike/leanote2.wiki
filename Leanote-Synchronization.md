@@ -15,7 +15,7 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 
 同步基本的步骤如下:
 
-1. Pull: 判断服务端是否有新数据, 即 通过 本地LastSyncUsn 和 服务器端Usn对比, 如果本地LoastSyncUsn < 服务器端Usn, 表示服务端有修改, 此时需要同步服务器上的数据到本地. 详情请见 "同步数据".
+1. Pull: 判断服务端是否有新数据, 即 通过 本地LastSyncUsn 和 服务器端Usn对比, 如果本地LastSyncUsn < 服务器端Usn, 表示服务端有修改, 此时需要同步服务器上的数据到本地. 详情请见 "同步数据".
 2. Push: 将本地修改的数据发送到服务器端. 详情请见 "发送改变".
 3. 保存状态: 获取最新同步状态, 保存服务器端最新的Usn为本地LastSyncUsn.
 
