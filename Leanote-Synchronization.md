@@ -32,7 +32,7 @@ Leanote主要由Notebook, Note, Tag, File(图片/附件)组成. File依附于Not
 
 同步Notebook, Note, Tag的步骤基本一致, 现拿同步Notebook作为示例, 伪代码为:
 
-```
+```javascript
 // 获取远程要同步的数据
 var lastSyncUsn = getLastSyncUsn(); // 本地保存的上次同步的Usn
 function syncNotebook(lastSyncUsn) {
@@ -104,7 +104,7 @@ function updateNotebookToLocal(notebooks) {
 发送改变, 即得到本地修改过的Notebook, Note, Tag, 然后将修改后的信息发送到服务器端. 所以本地需要有一个标识来识别哪些数据改变了. 比如可以设置一个IsDirty的字段来标识. 如果本地的Note修改了, 更新该Note的IsDirty为true, 待发送改变成功后, 设其IsDirty=false.
 
 下面通过发送Notebook改变作为例子:
-```
+```javascript
 function sendNotebookChanges() {
 	var dirtyNotebooks = getDirtyNotebooks();
 	for(var i = 0; i < dirtNotebooks.length; ++i) {
