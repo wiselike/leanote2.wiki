@@ -129,7 +129,7 @@ $> source /etc/profile
 ```
 
 
-### 3.2 测试`c`安装
+### 3.2 测试`Mongodb`安装
 
 先在`/home/user1`下新建一个目录`data`存放`Mongodb`数据:
 ```
