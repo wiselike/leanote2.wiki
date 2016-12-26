@@ -120,8 +120,8 @@ notebooks
 
 The initial `users` table has two accounts:
 ```
-user1 username: admin, password: abc123 (administrator who can manage background system)
-user2 username: demo@leanote.com, password: demo@leanote.com (just for demostration)
+user1 username: admin, password: abc123 (administrator who can manage Leanote system)
+user2 username: demo@leanote.com, password: demo@leanote.com (just for demonstration)
 ```
 
 -------------
