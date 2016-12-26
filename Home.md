@@ -1,9 +1,9 @@
-## How to install `leanote` (如何安装 `leanote`)
+## How to install `Leanote` (如何安装 `Leanote`)
 
 -----------
-Difference between the binary and source installation: binary version is the pre-compiled version that doesn't require any development environment to be installed; Source code version of `leanote` requires the DE of `golang`.
+Difference between the binary and source installation: binary version is the pre-compiled version that doesn't require any development environment to be installed; Source code version of `Leanote` requires the DE of `Golang`.
 
-安装 `leanote` 二进制和源码的区别: 二进制版是编译好的 `leanote`, 不用安装开发环境. `leanote` 源码安装, 需要安装编译环境 `golang`.
+安装 `Leanote` 二进制和源码的区别: 二进制版是编译好的 `Leanote`, 不用安装开发环境. `Leanote` 源码安装, 需要安装编译环境 `Golang`.
 
 ------------
 * Detailed **binary** installation instructions (二进制版详细安装教程)
@@ -28,31 +28,31 @@ Difference between the binary and source installation: binary version is the pre
 
 -------
 
-* FAQ in the usage/installation of `leanote` (使用/安装 `leanote` 常见问题汇总)
+* FAQ in the usage/installation of `Leanote` (使用/安装 `Leanote` 常见问题汇总)
     - [English](https://github.com/leanote/leanote/wiki/Leanote-QA-English)
     - [中文](https://github.com/leanote/leanote/wiki/QA)
-* [How to update `leanote` (see also in the FAQ page) (如何升级 `leanote`)] (https://github.com/leanote/leanote/wiki/How-to-Upgrade-Leanote)
+* [How to update `Leanote` (see also in the FAQ page) (如何升级 `Leanote`)] (https://github.com/leanote/leanote/wiki/How-to-Upgrade-Leanote)
 
 -------
-## How to develop `leanote` (如何二次开发 `leanote`)
+## How to develop `Leanote` (如何二次开发 `Leanote`)
 
-* [How to develop `leanote` (如何对 `leanote` 进行二次开发)](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91leanote)
-* [Overview of `leanote`'s source code (`leanote` 源码导读)](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
+* [How to develop `Leanote` (如何对 `Leanote` 进行二次开发)](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91leanote)
+* [Overview of `Leanote`'s source code (`Leanote` 源码导读)](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
 * [Translating (翻译)] (https://github.com/leanote/leanote/wiki/Translating)
 
 
 -------
 ## API & Synchronization (命令接口与数据同步)
 
-* [`leanote` API v1 (English)](https://github.com/leanote/leanote/wiki/leanote-api-en)
-* [`leanote` API v1 (中文)](https://github.com/leanote/leanote/wiki/leanote-api)
-* [`leanote` Synchronization (`leanote` 同步机制)] (https://github.com/leanote/leanote/wiki/Leanote-Synchronization)
+* [`Leanote` API v1 (English)](https://github.com/leanote/leanote/wiki/leanote-api-en)
+* [`Leanote` API v1 (中文)](https://github.com/leanote/leanote/wiki/leanote-api)
+* [`Leanote` Synchronization (`Leanote` 同步机制)] (https://github.com/leanote/leanote/wiki/Leanote-Synchronization)
 
 -------
-## `leanote` blog theme API (`leanote` 博客主题 API)
+## `Leanote` blog theme API (`Leanote` 博客主题 API)
 
-* [`leanote` blog theme api (中文版)](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api)
-* [`leanote` blog theme api (English)](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api_en)
+* [`Leanote` blog theme api (中文版)](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api)
+* [`Leanote` blog theme api (English)](https://github.com/leanote/leanote/wiki/leanote-blog-theme-api_en)
 
 
 -------
