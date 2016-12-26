@@ -38,13 +38,12 @@ Or, you could use the following links to get the versions that are validated to 
 Note that there will be slight differences in the following steps between version 2 and 3 of `mongodb`.
 
 Fast download:
-* 64-bit linux mongodb 2.6.4: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 * 64-bit linux mongodb 3.0.1: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 Save the file to `/home/user1`, then extract it:
 ```
 $> cd /home/user1
-$> tar -xzvf mongodb-linux-x86_64-2.6.4.tgz/
+$> tar -xzvf mongodb-linux-x86_64-3.0.1.tgz/
 ```
 
 To make sure that you can reference the `mongodb` command from anywhere, configure its environment variable by
@@ -55,7 +54,7 @@ sudo vim /etc/profile
 
 Here I'm using the `vim` editor, feel free to use whatever text editor you prefer (e.g. `nano`). Add the following line to the file, and remember to replace with you own username and version strings:
 ```
-export PATH=$PATH:/home/user1/mongodb-linux-x86_64-2.6.4/bin
+export PATH=$PATH:/home/user1/mongodb-linux-x86_64-3.0.1/bin
 ```
 
 To make your modification take effect:
@@ -90,14 +89,8 @@ Should no error pops up, your `mongodb` installation is complete, let's import i
 
 Open a terminal and paste in the following command to import initial data. Note the difference between the version 2 and 3 of `mongodb`:
 
-- For mongodb v2:
 ```
-$> mongorestore -h localhost -d leanote --directoryperdb /home/$USER/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
-```
-
-- For mongodb v3:
-```
-$> mongorestore -h localhost -d leanote --dir /home/$USER/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --dir PATH_TO_LEANOTE/mongodb_backup/leanote_install_data/
 ```
 
 Now `mongodb` has created a `leanote` database, you can have a peek into it, for instance query how many tables `leanote` database has:
@@ -134,7 +127,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for demostrat
 -------------
 ## 4. Configure `leanote`
 
-The configuration of `leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
+The configuration of `leanote` is controlled by this file: `PATH_TO_LEANOTE/conf/app.conf`.
 
 One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged. This is to avoid potential security issues.
 
