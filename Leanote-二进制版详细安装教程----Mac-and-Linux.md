@@ -32,13 +32,12 @@ $> tar -xzvf leanote-darwin-amd64.v2.0.bin.tar.gz
 
 到 [mongodb 官网](http://www.mongodb.org/downloads) 下载相应系统的最新版安装包，或者从以下链接下载旧版本：
 
-* 64位 linux mongodb 2.6.4 下载链接: http://www.mongodb.org/dr//fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.6.4.tgz/download
 * 64位 linux mongodb 3.0.1 下载链接: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.1.tgz
 
 下载到 `/home/user1`下, 直接解压即可:
 ```
 $> cd /home/user1
-$> tar -xzvf mongodb-linux-x86_64-2.6.4.tgz/
+$> tar -xzvf mongodb-linux-x86_64-3.0.1.tgz/
 ```
 
 为了快速使用`mongodb`命令, 可以配置环境变量。编辑 `~/.profile`或`/etc/profile` 文件， 将`mongodb/bin`路径加入即可:
@@ -47,16 +46,15 @@ $> sudo vim /etc/profile
 ```
 此处实例使用了`vim`文本编辑器，你可以使用自己熟悉的编辑器。
 
-在`/etc/profile`中添加以下行，注意把用户名（`user1`）和相应的文件目录名（`mongodb-linux-x86_64-2.6.4`）替换成自己系统中的名称：
+在`/etc/profile`中添加以下行，注意把用户名（`user1`）和相应的文件目录名（`mongodb-linux-x86_64-3.0.1`）替换成自己系统中的名称：
 ```
-export PATH=$PATH:/home/user1/mongodb-linux-x86_64-2.6.4/bin
+export PATH=$PATH:/home/user1/mongodb-linux-x86_64-3.0.1/bin
 ```
 
 保存修改后，在终端运行以下命令使环境变量生效:
 ```
 $> source /etc/profile
 ```
-
 
 ### 2.2 测试`mongodb`安装
 
@@ -86,14 +84,8 @@ $> mongo
 
 `leanote`初始数据存放在 `/home/user1/leanote/mongodb_backup/leanote_install_data`中。
 
-打开终端， 输入以下命令导入数据。注意`mongodb v2` 与 `v3` 版本导入数据的区别：
+打开终端， 输入以下命令导入数据。
 
-- `mongodb` v2 导入数据命令:
-```
-$> mongorestore -h localhost -d leanote --directoryperdb /home/user1/leanote/mongodb_backup/leanote_install_data/
-```
-
-- `mongodb v3` 导入数据命令:
 ```
 $> mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
