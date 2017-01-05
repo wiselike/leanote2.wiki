@@ -18,6 +18,7 @@
 * [开发版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E5%BC%80%E5%8F%91%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [二进制版如何更新leanote?](https://github.com/leanote/leanote/wiki/QA#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E5%A6%82%E4%BD%95%E6%9B%B4%E6%96%B0leanote)
 * [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
+* [客户端不能同步图片](https://github.com/leanote/leanote/wiki/QA#%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%B8%8D%E8%83%BD%E5%90%8C%E6%AD%A5%E5%9B%BE%E7%89%87)
 * [导出PDF配置 wkhtmltopdf](https://github.com/leanote/leanote/wiki/QA#%E5%AF%BC%E5%87%BApdf%E9%85%8D%E7%BD%AE-wkhtmltopdf)
 
 ## no reachable server
