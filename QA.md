@@ -285,11 +285,15 @@ go get github.com/PuerkitoBio/goquery
 在新版下运行leanote.
 
 ## 为什么需要 site.url
-site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000
+site.url是外网可访问的域名, 比如你可以配置为http://a.com, 但在运行leanote可以设端口为9000, 再通过Nginx转发到9000. 如果外网地址是80端口, 请不要填写http://a.com:80, 而只要为http://a.com即可!
 
 site.url用于生成笔记内的图片/附件路径.
 
 若使用nginx转发到https方式部署leanote，site.url需要配置成https://a.com ；否则在博客页面输出的css和js是以http链接形式展现在html中，高版本浏览器比如firefox会直接block掉这部分内容，从而页面显示不正常。更多信息请查看https://github.com/leanote/leanote/issues/228
+
+## 客户端不能同步图片
+请确保site.url和在客户端登录时填写的自建服务地址相同!
+
 
 ## 导出PDF配置 wkhtmltopdf
 Leanote的PDF导出使用了wkhtmltopdf, 所以需要先安装wkhtmltopdf, 然后以管理员身份登录Leanote管理后台配置wkhtmltopdf路径.
@@ -316,3 +320,4 @@ yum install -y fontconfig libX11 libXext libXrender xorg-x11-fonts-Type1 xorg-x1
 
 ### 中文问题
 在测试了将google页面导出成pdf，并检查pdf内容正常后，可以试一下使用命令**wkhtmltopdf http://baidu.com baidu.pdf**看一下中文页面是否能正常导出。若导出后中文内容为空白则是linux系统缺少中文字体。可以从windwows机器的windwows/fonts目录拷贝几个中文字体文件(微软雅黑之类的)到linux系统的/usr/share/fonts目录，然后再去测试下导出百度页面。
+
