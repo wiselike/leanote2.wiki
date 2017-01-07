@@ -322,8 +322,11 @@ yum install -y fontconfig libX11 libXext libXrender xorg-x11-fonts-Type1 xorg-x1
 ### 中文问题
 在测试了将google页面导出成pdf，并检查pdf内容正常后，可以试一下使用命令**wkhtmltopdf http://baidu.com baidu.pdf**看一下中文页面是否能正常导出。若导出后中文内容为空白则是linux系统缺少中文字体。可以从windwows机器的windwows/fonts目录拷贝几个中文字体文件(微软雅黑之类的)到linux系统的/usr/share/fonts目录，然后再去测试下导出百度页面。
 
+
 ### 不能导出PDF?
-Leanote导出PDF不成功不会提示, 请按照以下步骤检查
+
+Leanote导出PDF不成功不会提示, 请按照以下步骤检查:
+
 1. wkhtmltopdf安装是否成功? 请通过 `wkhtmltopdf http://baidu.com baidu.pdf` 检查
 2. wkhtmltopdf的路径在Leanote是否正确设置? 请复制你设置的路径到控制台导出试试, 比如 `/usr/bin/wkhtmltopdf http://baidu.com baidu.pdf`
 3. 导出还有问题? 请检查你的conf/app.conf中设置的`site.url`是否可以访问, Leanote导出PDF时会访问笔记链接, 这个链接的前缀就是 `site.url`
