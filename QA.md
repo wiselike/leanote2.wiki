@@ -325,7 +325,7 @@ yum install -y fontconfig libX11 libXext libXrender xorg-x11-fonts-Type1 xorg-x1
 
 ### 不能导出PDF?
 
-Leanote导出PDF不成功不会提示, 请按照以下步骤检查:
+如果导出PDF没有出现下载文件的提示, 证明导出出错, 请按照以下步骤检查:
 
 1. wkhtmltopdf安装是否成功? 请通过 `wkhtmltopdf http://baidu.com baidu.pdf` 检查
 2. wkhtmltopdf的路径在Leanote是否正确设置? 请复制你设置的路径到控制台导出试试, 比如 `/usr/bin/wkhtmltopdf http://baidu.com baidu.pdf`
