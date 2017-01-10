@@ -154,6 +154,11 @@ Congratulations, now fire up you browser and enter `http://localhost:9000` into 
 
 
 ------------
+
+# Attention!!!!!
+
+Please note that you run `Mongodb` with no `auth` option which mentioned in this paper, if your server is exposed to the internet, anyone can access and modify and delete it!!!!!! So it's very dangerous to run `Mongodb` in this way. You must add user and password to `Mongodb` and run it with `auth` option. Please see [How to add new users to mongodb database?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#6-how-to-add-new-users-to-mongodb-database)
+
 # Trouble shooting
 
 If you encounter issues or want to know more about `Leanote`'s configurations, refer to the [FAQ page](https://github.com/leanote/leanote/wiki/Leanote-QA-English).
