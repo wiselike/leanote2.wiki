@@ -318,6 +318,10 @@ Download the new binary version of `leanote`, then copy these folders/files from
 
 If deploy your `leanote` by forwarding https traffic using `nginx`, then `site.url` needs to be set as `https://a.com`. Otherwise in the exported blog pages, `css` and `js` are shown as `http` links in html, which will be blocked by new versions of browsers like `firefox`, resulting erroneous page display. For more details see https://github.com/leanote/leanote/issues/228.
 
+## Cannot sync images
+
+Please make sure that the `site.url` on `conf/app.conf` is same as the `Host` which set on desktop app.
+
 ## 13. Export as PDF configuration: wkhtmltopdf
 
 `leanote` utilizes `wkhtmltopdf` to export PDFs, so it needs to be installed first.
