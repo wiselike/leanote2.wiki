@@ -131,7 +131,9 @@ Listening on :9000...
 
 恭喜你, 打开浏览器输入: `http://localhost:9000` 体验`leanote`吧!
 
------------------------------------
+# 注意!!!!!!!!!!!!!!
+按照本教程启动`Mongodb`是没有权限控制的, 如果你的Leanote服务器暴露在外网, 任何人都可以访问你的Mongodb并修改, 所以这是极其危险的!!!!!!!!!!! 请务必为Mongodb添加用户名和密码并以`auth`启动, 方法请见: [为mongodb数据库添加用户](https://github.com/leanote/leanote/wiki/QA#%E5%A6%82%E4%BD%95%E7%BB%91%E5%AE%9A%E5%9F%9F%E5%90%8D)
+
 # `leanote` 安装/配置问题汇总
 
 如果运行有问题或想要进一步配置`leanote`, 请参照 [leanote问题汇总](https://github.com/leanote/leanote/wiki/QA)。
