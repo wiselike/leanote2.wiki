@@ -1,4 +1,4 @@
-# Here is a list of FAQ regarding the installation/configuration of `leanote`. For user manual please go to [Leanote usage manual](http://leanote.leanote.com/post/Leanote-manual-project).
+Here is a list of FAQ regarding the installation/configuration of `leanote`. For user manual please go to [Leanote usage manual](http://leanote.leanote.com/post/Leanote-manual-project).
 
 If you encounter any issues during the installation or usage of `leanote`, please don't hesitate to contact me at leanote@leanote.com.
 
@@ -18,6 +18,7 @@ We also greatly appreciate your support by submitting issues or helping refine t
 * [How to update the dev version of leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#10-how-to-update-the-dev-version-of-leanote)
 * [How to update the binary version of leanote?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#11-how-to-update-the-binary-version-of-leanote)
 * [Why "site.url"?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#12-why-siteurl)
+* [Cannot sync images](https://github.com/leanote/leanote/wiki/Leanote-QA-English#cannot-sync-images)
 * [Export as PDF configuration: wkhtmltopdf](https://github.com/leanote/leanote/wiki/Leanote-QA-English#13-export-as-pdf-configuration-wkhtmltopdf)
 
 ## 1. Error on runtime: "no reachable server"
