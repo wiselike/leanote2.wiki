@@ -1,39 +1,48 @@
 # Run leanote by docker
 ## Use binary installation
 It is simple to just use binary installation to start leanote.
-- Dockerfile for the standalone leanote server
+- ```Dockerfile``` for the standalone leanote server
   ```yml
   FROM alpine:3.3
   RUN apk --update add curl && \
-      curl -L http://sourceforge.net/projects/leanote-bin/files/1.4.2/leanote-linux-amd64-v1.4.2.bin.tar.gz/download >> \
-      /usr/local/leanote-linux-amd64-v1.4.2.bin.tar.gz && \
+      curl -L http://sourceforge.net/projects/leanote-bin/files/2.3/leanote-linux-amd64-v2.3.bin.tar.gz/download >> \
+      /usr/local/leanote-linux-amd64.bin.tar.gz && \
       apk del --purge curl && \
       rm -rf /var/cache/apk/*
 
-  RUN tar -xzvf /usr/local/leanote-linux-amd64-v1.4.2.bin.tar.gz -C /usr/local
+  RUN tar -xzvf /usr/local/leanote-linux-amd64.bin.tar.gz -C /usr/local
+  RUN chmod +x /usr/local/leanote/bin/run.sh
+  RUN hash=$(< /dev/urandom tr -dc A-Za-z0-9 | head -c${1:-64};echo;); \
+      sed -i "s/app.secret=.*$/app.secret=$hash #/" /usr/local/leanote/conf/app.conf; \
+      sed -i "s/db.host=.*$/db.host=db/" /usr/local/leanote/conf/app.conf; \
+      sed -i "s/http.addr=.*$/http.addr=\${HTTP_ADDR}/" /usr/local/leanote/conf/app.conf;
+
   EXPOSE 9000
   WORKDIR  /usr/local/leanote/bin
-  ENTRYPOINT ["sh","run.sh"]
+  ENTRYPOINT ["sh", "run.sh"]
   ```
-- Docker compose file for leanote server and MongoDB
+- ```docker-compose.yml``` file for leanote server and MongoDB
   ```yml
-  leanote-db:
-  restart: always
-  image: mongo:3.2.3
-  volumes:
-    - ./mongo-data:/data/db
+    version: '2'
 
-  leanote-server:
-  restart: always
-  build: .
-  dockerfile: Dockerfile-leanote-bin
+  services:
+    db:
+      restart: always
+      image: mongo:3.2.3
+      volumes:
+        - leanote_data:/data/db
+
+    server:
+      depends_on:
+        - db
+      restart: always
+      build: .
+      ports:
+       - "localhost:9000:9000"
+      links:
+        - db:mongodb
   volumes:
-    - ./leanote-conf/app.conf:/usr/local/leanote/conf/app.conf
-    - ./leanote-conf/run.sh:/usr/local/leanote/bin/run.sh
-    - ./leanote-conf/public:/usr/local/leanote/public
-    - ./leanote-conf/files:/usr/local/leanote/files
-  links:
-    - leanote-db:mongodb
+      leanote_data:
   ```
 
 ## Use source installation
