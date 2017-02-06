@@ -1,6 +1,8 @@
 # Run leanote by docker
 ## Use binary installation
-It is simple to just use binary installation to start leanote.
+It is simple to use binary distribution to start leanote on a linux computer with docker installed.
+
+Create a new folder called ```leanote``` and create two files as below; ```Dockerfile``` and ```docker-compose.yml```
 - ```Dockerfile``` for the standalone leanote server
   ```yml
   FROM alpine:3.3
@@ -44,6 +46,14 @@ It is simple to just use binary installation to start leanote.
   volumes:
       leanote_data:
   ```
+
+Now from within that folder simply run:
+```
+docker-compose build
+docker-compose up -d
+```
+
+Then browse to [http://localhost:9000](http://localhost:9000)
 
 ## Use source installation
 TBD
