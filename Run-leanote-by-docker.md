@@ -23,7 +23,7 @@ It is simple to just use binary installation to start leanote.
   ```
 - ```docker-compose.yml``` file for leanote server and MongoDB
   ```yml
-    version: '2'
+  version: '2'
 
   services:
     db:
