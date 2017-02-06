@@ -17,7 +17,7 @@ Create a new folder called ```leanote``` and create two files as below; ```Docke
   RUN hash=$(< /dev/urandom tr -dc A-Za-z0-9 | head -c${1:-64};echo;); \
       sed -i "s/app.secret=.*$/app.secret=$hash #/" /usr/local/leanote/conf/app.conf; \
       sed -i "s/db.host=.*$/db.host=db/" /usr/local/leanote/conf/app.conf; \
-      sed -i "s/http.addr=.*$/http.addr=\${HTTP_ADDR}/" /usr/local/leanote/conf/app.conf;
+      sed -i "s/site.url=.*$/site.url=\${SITE_URL} /" /usr/local/leanote/conf/app.conf;
 
   EXPOSE 9000
   WORKDIR  /usr/local/leanote/bin
@@ -35,6 +35,8 @@ Create a new folder called ```leanote``` and create two files as below; ```Docke
         - leanote_data:/data/db
 
     server:
+      environment:
+        - SITE_URL="http://localhost:9000"
       depends_on:
         - db
       restart: always
@@ -54,6 +56,8 @@ docker-compose up -d
 ```
 
 Then browse to [http://localhost:9000](http://localhost:9000)
+
+If you proxy leanote with nginx later, change ```SITE_URL="http://localhost:9000"``` to reflect your external url.
 
 ## Use source installation
 TBD
