@@ -1,5 +1,5 @@
 # Technologies and Architecture Overview
-Leanote is a web application written in Googles [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/).
+Leanote is a web application written in Googles [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the XX JavaScript framework. (XX=placeholder)
 
 ## Install Leanote
 See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
