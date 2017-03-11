@@ -20,15 +20,16 @@ npm -v
 See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
 ## Run Leanote
-Run Leanote with dev mode:
+Go to the applications `/app` folder and run `go get` to install dependencies. Then you should be able to run Leanote with dev mode or production mode.
+
+Dev mode:
 ```
 $> revel run github.com/leanote/leanote dev [port]
 eg:
 $> revel run github.com/leanote/leanote dev 9000
 ```
 
-Run Leanote with product mode:
-
+Production mode:
 ```
 $> revel run github.com/leanote/leanote prod [port]
 eg:
