@@ -1,5 +1,7 @@
 ## Technologies and Architecture Overview
-Leanote is a web application written in Googles [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the XX JavaScript framework. (XX=placeholder) The database used is MongoDB. [How to install MongoDB and Go](https://github.com/leanote/leanote/wiki/How-to-install-leanote-on-Ubuntu%3F)
+Leanote is a web application written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the XX JavaScript framework. (XX=placeholder) These apps communicate with the `revel` server via REST requests in JSON format.
+
+The database system used is MongoDB. [How to install MongoDB and Go](https://github.com/leanote/leanote/wiki/How-to-install-leanote-on-Ubuntu%3F)
 
 ## Dependencies
 Leanote relied on the `npm` package manager as well as `nodejs` and `gulp`. Install these dependencies using the commands below:
