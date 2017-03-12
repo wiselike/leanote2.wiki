@@ -2,16 +2,17 @@
 
 The main Leanote projects are:
 
-* Leanote Server (https://github.com/leanote/leanote). It’s the Leanote server and web client. Which written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework The data are stored by Mongodb. You can run it on one cloud server, such as amazon aws…. And it’s not recommend that you run it on your computer. Because the server must be running all the time so the clients (Desktop, iOS, Android) could sync data from it. These apps communicate with the Leanote server via REST requests in JSON format.
-* Leanote Desktop App(https://github.com/leanote/desktop-app) which is the Leanote Desktop App. The data is synced from Leanote Server. And you can edit notes offline and sync to Leanote Server when you are online.
-* Leanote iOS(https://github.com/leanote/leanote-ios). The sync mechanism is just like the Leanote Desktop App.
-* Leanote Android(https://github.com/leanote/leanote-android). The sync mechanism is just like the Leanote Desktop App.
+* Leanote Server (https://github.com/leanote/leanote). It’s the Leanote server and web client. Which is written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. The data is stored in a MongoDB database. You can run Mongo in the cloud (recommended) or on your own computer (for development purposes). The server must be running all the time to allow clients (Desktop, iOS, Android) to connect and sync data to it. These apps communicate with the Leanote server via REST requests in JSON format via an [API](https://github.com/leanote/leanote/wiki/leanote-api-en).
+* Leanote Desktop App (https://github.com/leanote/desktop-app) which is the Leanote Desktop App. The data is synced from Leanote Server. The desktop apps allow offline note editing and sync seamlessly with the server once an internet connection is reestablished. Uses Leanote Server API.
+* Leanote iOS (https://github.com/leanote/leanote-ios). Uses Leanote Server [API](https://github.com/leanote/leanote/wiki/leanote-api-en).
+* Leanote Android (https://github.com/leanote/leanote-android). Uses Leanote Server [API](https://github.com/leanote/leanote/wiki/leanote-api-en).
 
 ## Install Leanote Server & Web
 
-If you want to develop Leanote, you must install Leanote (https://github.com/leanote/leanote) at first! Please see [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
+If you want to develop Leanote, you must install the Leanote server (https://github.com/leanote/leanote) first! Please see [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
-### Run Leanote Server & Web
+### Run Leanote Server & Web app
+In order to get Leanote ready for development, [follow this guide](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial) to help you set up the server/web app.
 Go to the applications `/app` folder and run `go get` to install dependencies. Then you should be able to run Leanote with dev mode or production mode.
 
 Dev mode:
