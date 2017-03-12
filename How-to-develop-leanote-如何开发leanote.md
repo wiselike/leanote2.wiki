@@ -1,21 +1,8 @@
 ## Technologies and Architecture Overview
-Leanote is a web application written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the XX JavaScript framework. (XX=placeholder) These apps communicate with the `revel` server via REST requests in JSON format.
+Leanote is a web application written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the jQuery JavaScript framework. These apps communicate with the `revel` server via REST requests in JSON format.
 
 The database system used is MongoDB. [How to install MongoDB and Go](https://github.com/leanote/leanote/wiki/How-to-install-leanote-on-Ubuntu%3F)
 
-## Dependencies
-Leanote relied on the `npm` package manager as well as `nodejs` and `gulp`. Install these dependencies using the commands below:
-
-```
-sudo apt install nodejs nodejs-legacy
-npm install gulp -g
-```
-
-You can confirm your environment is setup correctly by running the following commands, which should output the version numbers of node and npm.
-```
-node -v
-npm -v
-```
 ## Install Leanote
 See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
@@ -37,16 +24,6 @@ $> revel run github.com/leanote/leanote prod 8080
 ```
 
 Please note that, for dev mode, Leanote use "note-dev.html" as the note view, and for product mode, Leanote use "note.html" as the note view.
-
-## Develop Leanote with Eclipse
-
-Firstly, you should install `goclipse plugin`.
-
-Leanote is already a Eclipse project, just import it to Eclipse to modify it.
-
-Tips: you may make a link `leanote/src` to `leanote/app`. The folder `src` is `goclipse`'s default source code directory.
-
-Of course, you can use Sublime to develop Leanote.
 
 ## Build Leanote static file
 Leanote use "Gulp" to build Leanote static file (js and note-dev.html -> note.html). You should install nodejs, gulp firstly.
