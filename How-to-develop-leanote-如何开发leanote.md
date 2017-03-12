@@ -1,12 +1,17 @@
 ## Technologies and Architecture Overview
-Leanote is a web application written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework. Desktop apps are written in [Electron](https://electron.atom.io/) with the jQuery JavaScript framework. These apps communicate with the `revel` server via REST requests in JSON format.
 
-The database system used is MongoDB. [How to install MongoDB and Go](https://github.com/leanote/leanote/wiki/How-to-install-leanote-on-Ubuntu%3F)
+The main Leanote projects are:
 
-## Install Leanote
-See [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
+* Leanote Server (https://github.com/leanote/leanote). It’s the Leanote server and web client. Which written in Google's [Go](https://golang.org/) language using the [revel](https://github.com/revel/revel) framework The data are stored by Mongodb. You can run it on one cloud server, such as amazon aws…. And it’s not recommend that you run it on your computer. Because the server must be running all the time so the clients (Desktop, iOS, Android) could sync data from it. These apps communicate with the Leanote server via REST requests in JSON format.
+* Leanote Desktop App(https://github.com/leanote/desktop-app) which is the Leanote Desktop App. The data is synced from Leanote Server. And you can edit notes offline and sync to Leanote Server when you are online.
+* Leanote iOS(https://github.com/leanote/leanote-ios). The sync mechanism is just like the Leanote Desktop App.
+* Leanote Android(https://github.com/leanote/leanote-android). The sync mechanism is just like the Leanote Desktop App.
 
-## Run Leanote
+## Install Leanote Server & Web
+
+If you want to develop Leanote, you must install Leanote (https://github.com/leanote/leanote) at first! Please see [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
+
+### Run Leanote Server
 Go to the applications `/app` folder and run `go get` to install dependencies. Then you should be able to run Leanote with dev mode or production mode.
 
 Dev mode:
@@ -25,7 +30,7 @@ $> revel run github.com/leanote/leanote prod 8080
 
 Please note that, for dev mode, Leanote use "note-dev.html" as the note view, and for product mode, Leanote use "note.html" as the note view.
 
-## Build Leanote static file
+### Build Leanote Server & web static file
 Leanote use "Gulp" to build Leanote static file (js and note-dev.html -> note.html). You should install nodejs, gulp firstly.
 
 On Leanote home, please run:
@@ -33,6 +38,12 @@ On Leanote home, please run:
 $> npm install
 $> gulp
 ```
+
+## How to develop Leanote Clients
+
+* Leanote Desktop, Please see https://github.com/leanote/desktop-app/wiki
+* Leanote iOS, Please see https://github.com/leanote/leanote-ios
+* Leanote android, Please see https://github.com/leanote/leanote-android
 
 ------------------------------------------
 ## 安装Leanote
