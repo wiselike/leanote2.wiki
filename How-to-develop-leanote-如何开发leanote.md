@@ -11,7 +11,7 @@ The main Leanote projects are:
 
 If you want to develop Leanote, you must install Leanote (https://github.com/leanote/leanote) at first! Please see [Install Leanote](https://github.com/leanote/leanote/wiki/leanote-develop-distribution-installation-tutorial)
 
-### Run Leanote Server
+### Run Leanote Server & Web
 Go to the applications `/app` folder and run `go get` to install dependencies. Then you should be able to run Leanote with dev mode or production mode.
 
 Dev mode:
