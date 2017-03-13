@@ -7,11 +7,13 @@ The main Leanote projects are:
    * Mongodb
    * jQuery (Just jQuery, no other frameworks like Angularjs or React)
    * Bootstrap
+   * Less
 
 * Leanote Desktop App (https://github.com/leanote/desktop-app) which is the Leanote Desktop App. The data is synced from Leanote Server. The desktop apps allow offline note editing and sync seamlessly with the server once an internet connection is reestablished. Uses Leanote Server API. The technologies which the Leanote Server use are:
    * Electron (github.com/electron/electron)
    * jQuery (Just jQuery, no other frameworks like Angularjs or React)
    * Bootstrap
+   * Less
 
 * Leanote iOS (https://github.com/leanote/leanote-ios). Uses Leanote Server [API](https://github.com/leanote/leanote/wiki/leanote-api-en). The technologies which the Leanote Server use are:
    * Objective-c
