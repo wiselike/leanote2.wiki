@@ -135,7 +135,7 @@ $> mongod --dbpath /home/user1/data --auth
 
 **还要修改配置文件** : 修改 leanote/conf/app.conf:
 
-````
+```
 db.host=localhost
 db.port=27017
 db.dbname=leanote # required
