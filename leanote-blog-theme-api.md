@@ -58,9 +58,9 @@ leanote博客模板的语法是`golang`模板语法, `golang`模板语法简洁,
 
 上面的 `$.postUrl`, `$.searchUrl`, `$.singleUrl`, `$.cateUrl`, `$.tagPostsUrl`, `$.themeBaseUrl`是基地址, 还需要在后面加其它信息才能使用, 比如
 
-* 查看一篇文章的链接为 `{{$.posturl}}/相应的文章Id`
+* 查看一篇文章的链接为 `{{$.postUrl}}/相应的文章Id`
 * 以某关键字进行搜索时 `{{$.searchUrl}}?keywords=相应的关键字`
-* 查看某分类下的文章列表时 `{{$.cateurl}}/相应的cateId`
+* 查看某分类下的文章列表时 `{{$.cateUrl}}/相应的cateId`
 * 查看某单页面时 `{{$.singleUrl}}/某单页面id`
 * 查看某标签的文章列表时 `{{$.tagPostsUrl}}/某tag`
 * 引用主题下style.css文件时 `{{$.themeBaseUrl}}/style.css`
