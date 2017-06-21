@@ -19,12 +19,12 @@
 ---------------------------------
 ## 1. 安装 `golang`
 
-到 `golang.org` 官网下载最新版的`golang`, Leanote至少需要golang 1.4。如果被墙, 可以在 `http://golangtc.com/download` 下载。
+到 `golang.org` 官网下载最新版的`golang`, Leanote至少需要golang 1.7。如果被墙, 可以在 `http://golangtc.com/download` 下载。
 
-以下为 1.6 版本的快速下载链接:
+以下为 1.8 版本的快速下载链接:
 
-* linux 64位: http://www.golangtc.com/static/go/1.6/go1.6.linux-amd64.tar.gz
-* linux 32位: http://www.golangtc.com/static/go/1.6/go1.6.linux-386.tar.gz
+* linux 64位: http://www.golangtc.com/static/go/1.8/go1.8.darwin-amd64.pkg
+* linux 32位: http://www.golangtc.com/static/go/1.8/go1.8.linux-386.tar.gz
 
 假设将文件下载到 `/home/user1` 下, 解压文件：
 
