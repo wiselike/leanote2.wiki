@@ -22,7 +22,7 @@
 
 ## 1. 下载安装文件（以32位为例）
 
-* `golang`下载: http://www.golangtc.com/static/go/1.4.2/go1.4.2.windows-386.msi
+* `golang`(1.7+)下载: http://www.golangtc.com/static/go/1.8/go1.8.windows-386.msi
 * `mongodb`下载: https://fastdl.mongodb.org/win32/mongodb-win32-i386-2.6.8-signed.msi?_ga=1.163324924.1783433278.1426342651  
 * `leanote-all` 依赖环境与源码下载: https://github.com/leanote/leanote-all/archive/master.zip  
 
