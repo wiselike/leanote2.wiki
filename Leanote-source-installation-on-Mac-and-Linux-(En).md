@@ -19,7 +19,7 @@
 -------------
 ## 1. Install `Golang`
 
-Go to http://golang.org and download the newest Golang(1.7+) corresponding to your OS.
+Go to http://golang.org and download the latest Golang(1.7+) corresponding to your OS.
 
 Suppose you downloaded the .tar.gz file to your HOME directory (e.g. /home/user1), extract the file there:
 ```
