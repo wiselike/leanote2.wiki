@@ -23,7 +23,7 @@
 ----------
 ## 1. Download necessary files (32 bit)
 
-* Download `golang`: http://www.golangtc.com/static/go/1.4.2/go1.4.2.windows-386.msi
+* Download `golang` (1.7+): http://www.golangtc.com/static/go/1.8/go1.8.windows-386.msi
 * Download `mongodb`: https://fastdl.mongodb.org/win32/mongodb-win32-i386-2.6.8-signed.msi?_ga=1.163324924.1783433278.1426342651  
 * Download `leanote-all` (choose the version suitable for your system): https://github.com/leanote/leanote-all/archive/master.zip  
 
