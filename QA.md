@@ -293,8 +293,7 @@ site.url用于生成笔记内的图片/附件路径.
 若使用nginx转发到https方式部署leanote，site.url需要配置成https://a.com ；否则在博客页面输出的css和js是以http链接形式展现在html中，高版本浏览器比如firefox会直接block掉这部分内容，从而页面显示不正常。更多信息请查看https://github.com/leanote/leanote/issues/228
 
 ## 客户端不能同步图片
-请确保site.url和在客户端登录时填写的自建服务地址相同!
-
+请确保conf/app.conf的`site.url`和在客户端登录时填写的自建服务地址相同!
 
 ## 导出PDF配置 wkhtmltopdf
 Leanote的PDF导出使用了wkhtmltopdf, 所以需要先安装wkhtmltopdf, 然后以管理员身份登录Leanote管理后台配置wkhtmltopdf路径.
