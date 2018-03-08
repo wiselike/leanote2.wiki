@@ -10,7 +10,7 @@ Difference between the binary and source installation: binary version is the pre
 **注意:** 🔔⚠️ ⚠️ ⚠️ ⚠️  强烈建议使用Linux 或 Mac安装Leanote. 在Windows上, Leanote没有足够的测试, 所以不保证能在Windows上正常运行.
 
 **🔔⚠️ ⚠️ ⚠️ ⚠️If you have any installation problem, please read FAQ:**
-
+**🔔⚠️ ⚠️ ⚠️ ⚠️如果你有安装问题, 请一定要查看以下文档, 99%的问题将会解决!!:**
 * [Leanote installation FAQ](https://github.com/leanote/leanote/wiki/Leanote-QA-English)
 * [Leanote安装常见问题集, 必读!!](https://github.com/leanote/leanote/wiki/QA)
 
