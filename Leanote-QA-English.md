@@ -366,7 +366,7 @@ In some systems it may give you a lack of `libpng` error. This could be the `lib
 
 After successfully exporting the google page to PDF, try exporting a page with Chinese language, e.g. `wkhtmltopdf www.ubuntu.org.cn`. If it shows missing characters, it could be the linux system lacks proper Chinese font. You could copy some Chinese font from a Windows system (`windows/fonts`) to `/usr/share/fonts` to fix this.
 
-## 12. Cannot visit via ip
+## 14. Cannot visit via ip
 please find and update `app.conf`
 ```
 http.addr=0.0.0.0 # listen on all ip addresses
