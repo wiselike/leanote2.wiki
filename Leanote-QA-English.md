@@ -371,3 +371,4 @@ please find and update `app.conf`
 ```
 http.addr=0.0.0.0 # listen on all ip addresses
 ```
+Then restart Leanote
