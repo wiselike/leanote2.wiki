@@ -329,3 +329,12 @@ yum install -y fontconfig libX11 libXext libXrender xorg-x11-fonts-Type1 xorg-x1
 1. wkhtmltopdf安装是否成功? 请通过 `wkhtmltopdf http://baidu.com baidu.pdf` 检查
 2. wkhtmltopdf的路径在Leanote是否正确设置? 请复制你设置的路径到控制台导出试试, 比如 `/usr/bin/wkhtmltopdf http://baidu.com baidu.pdf`
 3. 导出还有问题? 请检查你的conf/app.conf中设置的`site.url`是否可以访问, Leanote导出PDF时会访问笔记链接, 这个链接的前缀就是 `site.url`
+
+## 不能通过IP访问
+2.6版默认绑定localhost, 不能通过ip访问Leanote,
+
+请修改 `app.conf`
+```
+http.addr=0.0.0.0 # listen on all ip addresses
+```
+重启Leanote
