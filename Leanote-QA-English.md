@@ -20,6 +20,7 @@ We also greatly appreciate your support by submitting issues or helping refine t
 * [Why "site.url"?](https://github.com/leanote/leanote/wiki/Leanote-QA-English#12-why-siteurl)
 * [Cannot sync images](https://github.com/leanote/leanote/wiki/Leanote-QA-English#cannot-sync-images)
 * [Export as PDF configuration: wkhtmltopdf](https://github.com/leanote/leanote/wiki/Leanote-QA-English#13-export-as-pdf-configuration-wkhtmltopdf)
+* [Cannot visit via ip](https://github.com/leanote/leanote/wiki/Leanote-QA-English#14-cannot-visit-via-ip)
 
 ## 1. Error on runtime: "no reachable server"
 
