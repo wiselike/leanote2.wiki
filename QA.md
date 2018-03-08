@@ -20,7 +20,7 @@
 * [为什么需要 site.url](https://github.com/leanote/leanote/wiki/QA#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-siteurl)
 * [客户端不能同步图片](https://github.com/leanote/leanote/wiki/QA#%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%B8%8D%E8%83%BD%E5%90%8C%E6%AD%A5%E5%9B%BE%E7%89%87)
 * [导出PDF配置 wkhtmltopdf](https://github.com/leanote/leanote/wiki/QA#%E5%AF%BC%E5%87%BApdf%E9%85%8D%E7%BD%AE-wkhtmltopdf)
-
+* [不能通过IP访问](https://github.com/leanote/leanote/wiki/QA#%E4%B8%8D%E8%83%BD%E9%80%9A%E8%BF%87ip%E8%AE%BF%E9%97%AE)
 ## no reachable server
 
 请确保数据库是否启动, 如果确定已启动 可以 尝试将 conf/app.conf `db.host=localhost` 改为 `db.host=127.0.0.1`
