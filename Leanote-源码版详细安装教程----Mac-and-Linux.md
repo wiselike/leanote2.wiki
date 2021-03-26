@@ -3,7 +3,7 @@
 `leanote` 开发版(源码)适合开发人员，或需要快速更新功能的朋友。
 
 - Mac, Linux 用户的二进制版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)。
-- Windows 用户的源码版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
+- [已过时] Windows 用户的源码版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
 - Windows 用户的二进制安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
 
 -----------------------------
@@ -19,18 +19,13 @@
 ---------------------------------
 ## 1. 安装 `golang`
 
-到 `golang.org` 官网下载最新版的`golang`, Leanote至少需要golang 1.7。如果被墙, 可以在 `http://golangtc.com/download` 下载。
-
-以下为 1.8 版本的快速下载链接:
-
-* linux 64位: http://www.golangtc.com/static/go/1.8/go1.8.darwin-amd64.pkg
-* linux 32位: http://www.golangtc.com/static/go/1.8/go1.8.linux-386.tar.gz
+到 `golang.org` 官网下载最新版的`golang`, Leanote至少需要golang 1.15。如果被墙, 可以在 `http://golangtc.com/download` 下载。
 
 假设将文件下载到 `/home/user1` 下, 解压文件：
 
 ```
 $> cd /home/user1
-$> tar -xzvf go1.6.linux-amd64.tar.gz
+$> tar -xzvf go1.15.linux-amd64.tar.gz
 ```
 
 在 `/home/user1` 下新建一个目录`gopackage`, 这里面会放`go`的包和编译后的文件：
@@ -62,41 +57,21 @@ $> go version
 ```
 若出现类似以下信息证明安装成功
 ```
-go version go1.6 linux/amd64
+go version go1.15 linux/amd64
 ```
 
 ----------------------------
 ## 2. 获取`Revel`和 `Leanote` 的源码
 
-### 2.1 方法1 （**推荐方法**）:
-
-请下载 [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip)。解压后，将`src`文件夹复制到 `/home/user1/gopackage/`
+请下载 [leante.zip](https://github.com/leanote/leanote/archive/master.zip)。解压后，将文件夹复制到 `/home/user1/`
 
 使用如下命令生成`revel`二进制命令, 稍后运行`Leanote`需要用到：
 ```
-$> go install github.com/revel/cmd/revel
+$> go install -u github.com/revel/cmd/revel
+$> revel version # 看是否是1.0.0 如果低于1.0.0 则无法运行Leanote
 ```
 
-### 2.2 方法2
-
-该方法使用`Golang`的 `go get` 来下载包, 这个命令会调用`git`, 所以必须先安装`git`。
-
-- `ubuntu`下安装`git`:
-```
-$> sudo apt-get install git-core openssh-server openssh-client
-```
-
-- `centos`下安装`git`: 请参考: http://www.ccvita.com/370.html
-
-获取`Revel`和`Leanote`:
-
-打开终端, 以下命令会下载`Revel`和`Leanote`及依赖包, 时间可能会有点久, 请耐心等待。
-```
-$> go get github.com/revel/cmd/revel
-$> go get github.com/leanote/leanote/app
-```
-
-下载完成后，`Leanote`的源码在`/home/user1/gopackage/src/github.com/leanote/leanote`下。
+下载完成后，`Leanote`的源码在`/home/user1/leanote`下。
 
 ## 3. 安装`Mongodb`
 
@@ -154,12 +129,12 @@ $> mongo
 -------------------------------------
 ## 4. 导入初始数据
 
-`leanote` 初始数据在`/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`中。
+`leanote` 初始数据在`/home/user1/leanote/mongodb_backup/leanote_install_data`中。
 
 打开终端， 输入以下命令导入数据。
 
 ```
-$> mongorestore -h localhost -d leanote --dir /home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data
+$> mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data
 ```
 
 现在在`mongodb`中已经新建了`leanote`数据库, 可用命令查看下`Leanote`有多少张"表":
@@ -201,7 +176,8 @@ user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用
 
 新开一个窗口, 运行:
 ```
-$> revel run github.com/leanote/leanote
+$> cd /home/user1/leanote
+$> revel run -a .
 ```
 
 恭喜你, 打开浏览器输入: `http://localhost:9000` 体验Leanote吧!
