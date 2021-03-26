@@ -2,9 +2,7 @@
 
 `leanote` 开发版(源码)适合开发人员，或需要快速更新功能的朋友。
 
-- Mac, Linux 用户的二进制版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)。
-- [已过时] Windows 用户的源码版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
-- Windows 用户的二进制安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)。
+- Mac, Linux 用户的二进制版安装，参见[这里](https://github.com/leanote/leanote/wiki/Leanote-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)
 
 -----------------------------
 # 安装步骤:
@@ -67,7 +65,7 @@ go version go1.15 linux/amd64
 
 使用如下命令生成`revel`二进制命令, 稍后运行`Leanote`需要用到：
 ```
-$> go install -u github.com/revel/cmd/revel
+$> go get -u github.com/revel/cmd/revel
 $> revel version # 看是否是1.0.0 如果低于1.0.0 则无法运行Leanote
 ```
 
