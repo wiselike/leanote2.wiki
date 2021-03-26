@@ -19,12 +19,12 @@
 -------------
 ## 1. Install `Golang`
 
-Go to http://golang.org and download the latest Golang(1.7+) corresponding to your OS.
+Go to http://golang.org and download the latest Golang(1.15+) corresponding to your OS.
 
 Suppose you downloaded the .tar.gz file to your HOME directory (e.g. /home/user1), extract the file there:
 ```
 $> cd /home/user1
-$> tar -xzvf go1.6.linux-amd64.tar.gz
+$> tar -xzvf go1.15.linux-amd64.tar.gz
 ```
 
 Make a new directory `gopackage` under `/home/user1`, to store the `go` packages and the compiled files:
@@ -57,46 +57,24 @@ $> go version
 
 If the terminal prints a message similar to the following, the installation is successful:
 ```
-go version go1.6 linux/amd64
+go version go1.15 linux/amd64
 ```
 
 -------------
 ## 2. Fetch `Leanote`
 
-
-### 2.1 Method 1 (**Recommend**): 
-
-Download [leante-all-master.zip](https://github.com/leanote/leanote-all/archive/master.zip). Extract it to any folder and move the `src` directory to `/home/user1/gopackage/`:
+Download [leante.zip](https://github.com/leanote/leanote/archive/master.zip). Extract it to any folder:
 
 ```
-$> wget https://github.com/leanote/leanote-all/archive/master.zip
-$> unzip master.zip
-$> cp -r ./master/src /home/user1/gopackage
+$> cd /home/user1
+$> wget https://github.com/leanote/leanote/archive/master.zip leanote.zip
+$> unzip leanote.zip
 ```
 
 Then use the following command to generate `revel` which will be used to run `Leanote`:
 ```
-$> go install github.com/revel/cmd/revel
+$> go get -u github.com/revel/cmd/revel
 ```
-
-### 2.2 Method 2
-
-Alternatively, you could also use `go get`to download the `Leanote` package. As `go get` will call the `git` and `mercurial` commands, you need to install them first.
-
-To Install `git`:
-
-```
-$> sudo apt-get install git-core mercurial openssh-server openssh-client
-```
-
-Then Fetch `Revel`, `Leanote` and related dependencies:
-```
-$> go get github.com/revel/cmd/revel
-$> go get github.com/leanote/leanote/app
-```
-
-It may take a while to download these files, please be patient.
-The source code of `Leanote` is stored in `/home/user1/gopackage/src/github.com/leanote/leanote`.
 
 -------------
 ## 3. Install `Mongodb`
@@ -147,14 +125,14 @@ $> mongo
 Should no error pops up, your `Mongodb` installation is complete, let's import initial data to `Mongodb`.
 
 -------------
-## 4. Import initial `c` data
+## 4. Import initial data
 
-`Leanote`'s initial data is stored in `/home/user1/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data`
+`Leanote`'s initial data is stored in `/home/user1/leanote/mongodb_backup/leanote_install_data`
 
 Open a terminal and paste in the following command to import initial data.
 
 ```
-$> mongorestore -h localhost -d leanote --dir /home/$USER/gopackage/src/github.com/leanote/leanote/mongodb_backup/leanote_install_data/
+$> mongorestore -h localhost -d leanote --dir /home/user1/leanote/mongodb_backup/leanote_install_data/
 ```
 
 Now `Mongodb` has created a `leanote` database, you can have a peek into it, for instance query how many tables `leanote` database has:
@@ -191,7 +169,7 @@ user2 username: demo@leanote.com, password: demo@leanote.com (just for demonstra
 -------------
 ## 5. Configure `Leanote`
 
-The configuration of `Leanote` is controlled by this file: `/home/user1/gopackage/src/github.com/leanote/leanote/conf/app.conf`.
+The configuration of `Leanote` is controlled by this file: `/home/user1/leanote/conf/app.conf`.
 
 One setting that you are **strongly suggested** to modify is `app.secret`, please change arbitrary number of digits of the string to something different, but keeping the string length unchanged. This is to avoid potential security issues.
 
@@ -204,10 +182,9 @@ If you have successfully come to this stage, there is just one more step to go.
 
 **Make sure the `Mongodb` is still up and running**, and your `9000` port (the default port, which can be changed later) is open. Then run:
 ```
-$> revel run github.com/leanote/leanote
+$> cd /home/user1/leanote
+$> revel run -a .
 ```
-
-Note that if you are using revel 0.12 or above, please refer to [this post](https://github.com/leanote/leanote/pull/98)
 
 Congratulations, now fire up you browser and enter `http://localhost:9000` (or `http://IP_ADDRESS_OF_SERVER:9000`) into the address bar. Voilà! Welcome to `Leanote` and happy note-taking!
 
