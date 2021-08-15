@@ -40,14 +40,14 @@ Difference between the binary and source installation: binary version is the pre
 * FAQ in the usage/installation of `Leanote` (使用/安装 `Leanote` 常见问题汇总)
     - [English](https://github.com/leanote/leanote/wiki/Leanote-QA-English)
     - [中文](https://github.com/leanote/leanote/wiki/QA)
-* [How to update `Leanote` (see also in the FAQ page) (如何升级 `Leanote`)] (https://github.com/leanote/leanote/wiki/How-to-Upgrade-Leanote)
+* [How to update `Leanote` (see also in the FAQ page)(如何升级 `Leanote`)](https://github.com/leanote/leanote/wiki/How-to-Upgrade-Leanote)
 
 -------
 ## How to develop `Leanote` (如何二次开发 `Leanote`)
 
 * [How to develop `Leanote` (如何对 `Leanote` 进行二次开发)](https://github.com/leanote/leanote/wiki/How-to-develop-leanote-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91leanote)
 * [Overview of `Leanote`'s source code (`Leanote` 源码导读)](https://github.com/leanote/leanote/wiki/Leanote-source-leanote源码导读)
-* [Translating (翻译)] (https://github.com/leanote/leanote/wiki/Translating)
+* [Translating (翻译)](https://github.com/leanote/leanote/wiki/Translating)
 
 
 -------
@@ -55,7 +55,7 @@ Difference between the binary and source installation: binary version is the pre
 
 * [`Leanote` API v1 (English)](https://github.com/leanote/leanote/wiki/leanote-api-en)
 * [`Leanote` API v1 (中文)](https://github.com/leanote/leanote/wiki/leanote-api)
-* [`Leanote` Synchronization (`Leanote` 同步机制)] (https://github.com/leanote/leanote/wiki/Leanote-Synchronization)
+* [`Leanote` Synchronization (`Leanote` 同步机制)](https://github.com/leanote/leanote/wiki/Leanote-Synchronization)
 
 -------
 ## `Leanote` blog theme API (`Leanote` 博客主题 API)
