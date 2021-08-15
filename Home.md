@@ -31,9 +31,9 @@ Difference between the binary and source installation: binary version is the pre
     * For Mac and Linux users (Mac, linux 用户)
         * [English](https://github.com/leanote/leanote/wiki/Leanote-source-installation-on-Mac-and-Linux-(En))
         * [中文](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Mac-and-Linux)
-    * For Windows users (Windows 用户 [已过时])
-        * [English](https://github.com/leanote/leanote/wiki/leanote-source-installation-on-Windows-(En))
-        * [中文](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)
+    * ~For Windows users (Windows 用户 [已过时!!])~
+        * ~[English](https://github.com/leanote/leanote/wiki/leanote-source-installation-on-Windows-(En))~
+        * ~[中文](https://github.com/leanote/leanote/wiki/Leanote-%E6%BA%90%E7%A0%81%E7%89%88%E8%AF%A6%E7%BB%86%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B----Windows)~
 
 -------
 
