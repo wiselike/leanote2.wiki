@@ -1,7 +1,7 @@
 ## How to install `Leanote` (如何安装 `Leanote`)
 
 -----------
-Difference between the binary and source installation: binary version is the pre-compiled version that doesn't require any development environment to be installed; Source code version of `Leanote` requires the DE of `Golang`.
+Difference between the binary and source installation: binary version is the pre-compiled version that doesn't require any development environment to be installed; Source code version of `Leanote` requires `Golang`.
 
 **Attention:** 🔔 ⚠️⚠️ ⚠️ ⚠️  Please install Leanote on Linux or Mac. There isn't enough tests on Windows, so there might be some problems on Windows.
 
