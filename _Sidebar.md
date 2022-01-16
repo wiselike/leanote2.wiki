@@ -14,19 +14,19 @@
 
 * [Home-of-leanote-official](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home-of-leanote-official)
 * [How-to-develop-leanote-如何开发leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-develop-leanote-如何开发leanote)
-* [How-to-install-leanote-on-Ubuntu?](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-install-leanote-on-Ubuntu?)'
+* [How-to-install-leanote-on-Ubuntu?](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-install-leanote-on-Ubuntu%3F)
 * [How-to-Upgrade-Leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-Upgrade-Leanote)
 * [Install-Mongodb](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Install-Mongodb)
 * [leanote-api-en](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-api-en)
 * [leanote-api](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-api)
-* [leanote-binary-installation-on-Mac-and-Linux-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-binary-installation-on-Mac-and-Linux-(En))'
-* [leanote-binary-installation-on-Windows-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-binary-installation-on-Windows-(En))'
+* [leanote-binary-installation-on-Mac-and-Linux-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-binary-installation-on-Mac-and-Linux-(En))
+* [leanote-binary-installation-on-Windows-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-binary-installation-on-Windows-(En))
 * [leanote-blog-theme-api_en](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-blog-theme-api_en)
 * [leanote-blog-theme-api](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-blog-theme-api)
 * [leanote-develop-distribution-installation-tutorial](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-develop-distribution-installation-tutorial)
 * [Leanote-QA-English](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-QA-English)
-* [Leanote-source-installation-on-Mac-and-Linux-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-installation-on-Mac-and-Linux-(En))'
-* [leanote-source-installation-on-Windows-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-source-installation-on-Windows-(En))'
+* [Leanote-source-installation-on-Mac-and-Linux-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-installation-on-Mac-and-Linux-(En))
+* [leanote-source-installation-on-Windows-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-source-installation-on-Windows-(En))
 * [Leanote-source-leanote源码导读](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-leanote源码导读)
 * [Leanote-Synchronization](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-Synchronization)
 * [Leanote-二进制版详细安装教程----Mac-and-Linux](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-二进制版详细安装教程----Mac-and-Linux)
