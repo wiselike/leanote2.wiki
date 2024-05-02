@@ -1,26 +1,34 @@
-# ¿ª·¢²Î¿¼
+# å¼€å‘å‚è€ƒ
 
-Ä¿Ç°´úÂëÒÑ¾­ºÏÈëÁË´ó²¿·ÖµÄctaoist¹¦ÄÜ£¬ËùÒÔÏÖÔÚµÄAPIÓ¦¸ÃÒÔctaoistµÄwikiÎª±ê×¼¡£  
-ÒòÎªctaoistµÄwikiÄÚÈİ½éÉÜ½ÏÉÙ£¬ºÜ¶à²»Éæ¼°µÄÄÚÈİ£¬»¹ÊÇĞè²Î¿¼leanoteµÄwiki¡£  
+ç›®å‰ä»£ç å·²ç»åˆå…¥äº†å¤§éƒ¨åˆ†çš„ctaoiståŠŸèƒ½ï¼Œæ‰€ä»¥ç°åœ¨çš„APIåº”è¯¥ä»¥ctaoistçš„wikiä¸ºæ ‡å‡†ã€‚  
+å› ä¸ºctaoistçš„wikiå†…å®¹ä»‹ç»è¾ƒå°‘ï¼Œå¾ˆå¤šä¸æ¶‰åŠçš„å†…å®¹ï¼Œè¿˜æ˜¯éœ€å‚è€ƒleanoteçš„wikiã€‚  
 
-# wikiÄ¿Â¼
+# dockerä¸€é”®éƒ¨ç½²è¿è¡Œ
 
-ÎªÁË±ãÓÚ¿ª·¢£¬½«Á½¸öwikiÔ­Ê¼µÄÎÄµµ¶¼ÔÚÕâÀï×öÁË±¸·İ¡£
++ [Docker Deploy Method](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/docker-deploy-method-dockerä¸€é”®éƒ¨ç½²æ–¹æ³•--Linux)
 
-## ctaoistµÄÔ­Ê¼wiki
+# dockerç¼–è¯‘ç¯å¢ƒæ­å»º
 
-**½«ctaoistµÄÔ­Ê¼wiki£¬ÔÚÕâÀï×öÁË±¸·İ**
-+ Ô­Ê¼wikiÁ´½ÓÎª£ºhttps://github.com/ctaoist/leanote.wiki.git
++ [How to build in docker](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/how-to-build-in-docker-dockerç¼–è¯‘ç¯å¢ƒæ­å»ºæ–¹æ³•--Linux)
+
+# wikiç›®å½•
+
+ä¸ºäº†ä¾¿äºå¼€å‘ï¼Œå°†ä¸¤ä¸ªwikiåŸå§‹çš„æ–‡æ¡£éƒ½åœ¨è¿™é‡Œåšäº†å¤‡ä»½ã€‚
+
+## ctaoistçš„åŸå§‹wiki
+
+**å°†ctaoistçš„åŸå§‹wikiï¼Œåœ¨è¿™é‡Œåšäº†å¤‡ä»½**
++ åŸå§‹wikié“¾æ¥ä¸ºï¼šhttps://github.com/ctaoist/leanote.wiki.git
     * [Home-of-leanote-ctaoist](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home-of-leanote-ctaoist)
     * [leanote-ctaoist-blog-theme-api](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-ctaoist-blog-theme-api)
     * [leanote-install](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Leanote-install)
 
-## leanoteµÄÔ­Ê¼wiki
+## leanoteçš„åŸå§‹wiki
 
-**½«leanoteµÄÔ­Ê¼wiki£¬ÔÚÕâÀï×öÁË±¸·İ**
-+ Ô­Ê¼wikiÁ´½ÓÎª£ºhttps://github.com/leanote/leanote.wiki.git
+**å°†leanoteçš„åŸå§‹wikiï¼Œåœ¨è¿™é‡Œåšäº†å¤‡ä»½**
++ åŸå§‹wikié“¾æ¥ä¸ºï¼šhttps://github.com/leanote/leanote.wiki.git
     * [Home-of-leanote-official](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home-of-leanote-official)
-    * [How-to-develop-leanote-ÈçºÎ¿ª·¢leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-develop-leanote-ÈçºÎ¿ª·¢leanote)
+    * [How-to-develop-leanote-å¦‚ä½•å¼€å‘leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-develop-leanote-å¦‚ä½•å¼€å‘leanote)
     * [How-to-install-leanote-on-Ubuntu?](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-install-leanote-on-Ubuntu%3F)
     * [How-to-Upgrade-Leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-Upgrade-Leanote)
     * [Install-Mongodb](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Install-Mongodb)
@@ -34,14 +42,14 @@
     * [Leanote-QA-English](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-QA-English)
     * [Leanote-source-installation-on-Mac-and-Linux-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-installation-on-Mac-and-Linux-(En))
     * [leanote-source-installation-on-Windows-(En)](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//leanote-source-installation-on-Windows-(En))
-    * [Leanote-source-leanoteÔ´Âëµ¼¶Á](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-leanoteÔ´Âëµ¼¶Á)
+    * [Leanote-source-leanoteæºç å¯¼è¯»](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-source-leanoteæºç å¯¼è¯»)
     * [Leanote-Synchronization](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-Synchronization)
-    * [Leanote-¶ş½øÖÆ°æÏêÏ¸°²×°½Ì³Ì----Mac-and-Linux](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-¶ş½øÖÆ°æÏêÏ¸°²×°½Ì³Ì----Mac-and-Linux)
-    * [Leanote-¶ş½øÖÆ°æÏêÏ¸°²×°½Ì³Ì----Windows](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-¶ş½øÖÆ°æÏêÏ¸°²×°½Ì³Ì----Windows)
-    * [Leanote¿ª·¢°æÔÚCubieboardÉÏÏêÏ¸°²×°½Ì³Ì](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote¿ª·¢°æÔÚCubieboardÉÏÏêÏ¸°²×°½Ì³Ì)
-    * [Leanote-Ô´Âë°æÏêÏ¸°²×°½Ì³Ì----Mac-and-Linux](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-Ô´Âë°æÏêÏ¸°²×°½Ì³Ì----Mac-and-Linux)
-    * [Leanote-Ô´Âë°æÏêÏ¸°²×°½Ì³Ì----Windows](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-Ô´Âë°æÏêÏ¸°²×°½Ì³Ì----Windows)
+    * [Leanote-äºŒè¿›åˆ¶ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Mac-and-Linux](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-äºŒè¿›åˆ¶ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Mac-and-Linux)
+    * [Leanote-äºŒè¿›åˆ¶ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Windows](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-äºŒè¿›åˆ¶ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Windows)
+    * [Leanoteå¼€å‘ç‰ˆåœ¨Cubieboardä¸Šè¯¦ç»†å®‰è£…æ•™ç¨‹](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanoteå¼€å‘ç‰ˆåœ¨Cubieboardä¸Šè¯¦ç»†å®‰è£…æ•™ç¨‹)
+    * [Leanote-æºç ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Mac-and-Linux](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-æºç ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Mac-and-Linux)
+    * [Leanote-æºç ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Windows](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Leanote-æºç ç‰ˆè¯¦ç»†å®‰è£…æ•™ç¨‹----Windows)
     * [QA](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//QA)
     * [Translating](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//Translating)
-    * [¿Í»§¶ËÍ¼Æ¬,-¸½¼şÏÂÔØÓëÉÏ´«](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//¿Í»§¶ËÍ¼Æ¬,-¸½¼şÏÂÔØÓëÉÏ´«)
-    * [¿Í»§¶ËÍ¼Æ¬»º´æ´¦Àí](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//¿Í»§¶ËÍ¼Æ¬»º´æ´¦Àí)
+    * [å®¢æˆ·ç«¯å›¾ç‰‡,-é™„ä»¶ä¸‹è½½ä¸ä¸Šä¼ ](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//å®¢æˆ·ç«¯å›¾ç‰‡,-é™„ä»¶ä¸‹è½½ä¸ä¸Šä¼ )
+    * [å®¢æˆ·ç«¯å›¾ç‰‡ç¼“å­˜å¤„ç†](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki//å®¢æˆ·ç«¯å›¾ç‰‡ç¼“å­˜å¤„ç†)
