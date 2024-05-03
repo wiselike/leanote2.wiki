@@ -2,12 +2,27 @@
 
 ## 第一步：下载arm64的编译镜像包
 
-下载leanote_arm64_build.tar.gz文件到arm64设备上
+下载leanote_arm64_build.tar.xz文件到arm64设备上  
+[leanote_arm64_build.tar.xz.00](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.00)  
+[leanote_arm64_build.tar.xz.01](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.01)  
+[leanote_arm64_build.tar.xz.02](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.02)  
+[leanote_arm64_build.tar.xz.03](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.03)  
+```sh
+# 文件拼接
+cat leanote_arm64_build.tar.xz.00 leanote_arm64_build.tar.xz.01 leanote_arm64_build.tar.xz.02 leanote_arm64_build.tar.xz.03 > leanote_arm64_build.tar.xz;
+
+# md5sum leanote_arm64_build.*
+7eb9f7f0a10c17821a2a5566b9c28e81  leanote_arm64_build.tar.xz
+7de79847e14b392ce628e8dab3681cbe  leanote_arm64_build.tar.xz.00
+26ce7a59277666687525959639df92fe  leanote_arm64_build.tar.xz.01
+397fcedd62460dd12fdf412ceeae4f64  leanote_arm64_build.tar.xz.02
+6cf98997152c592fe1b69ebaedc098fd  leanote_arm64_build.tar.xz.03
+```
 
 ## 第二步：导入docker镜像包
 
 ```sh
-docker import leanote_arm64_build.tar.gz  leanote_build
+docker import leanote_arm64_build.tar.xz  leanote_build
 ```
 
 ## 第三步：运行leanote的编译容器，并进入容器
@@ -64,7 +79,7 @@ make gulp
 ```
 3. 打包镜像
 ```sh
-docker export --name leanote_build | gzip > leanote_build.tar.gz
+docker export leanote_build | xz > leanote_build.tar.xz
 ```
 
 
