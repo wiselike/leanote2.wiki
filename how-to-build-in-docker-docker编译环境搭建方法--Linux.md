@@ -1,6 +1,6 @@
 # amd64/arm64 架构docker中编译leanote环境的搭建方法
 
-### 第一步：下载已制作好的编译镜像包
+### 第一步：下载已制作好的编译镜像包（根据自己设备类型，选择arm64或者amd64包下载，不可两个都下载）
 
 + amd64设备，请按此步骤：  
 amd64设备，下载leanote_amd64_build.tar.xz文件到设备上  
@@ -93,7 +93,7 @@ npm install --global grunt@1.5.3
 make gulp
 cd /root;
 wget https://golang.google.cn/dl/go1.19.13.linux-amd64.tar.gz
-# (arm64的需下载: wget https://golang.google.cn/dl/go1.19.13.linux-amd64.tar.gz)
+# (arm64的设备需下载: wget https://golang.google.cn/dl/go1.19.13.linux-amd64.tar.gz)
 tar xf go1.19.13.linux-*.tar.gz
 ln -sf /root/go/bin/go /usr/bin/go
 go env -w GOPROXY="https://goproxy.cn,direct"
@@ -105,7 +105,7 @@ cp ~/bin/revel /bin/
 cd /root/leanote-of-unofficial;
 make build
 ```
-3. 打包镜像
+3. 打包镜像（退出容器镜像，再执行打包）
 ```sh
 docker export leanote_build | xz > leanote_build.tar.xz
 ```

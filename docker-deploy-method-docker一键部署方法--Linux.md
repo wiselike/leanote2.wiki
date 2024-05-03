@@ -1,6 +1,6 @@
 # amd64/arm64 架构docker运行环境搭建方法
 
-### 第一步：下载run包
+### 第一步：下载run包（根据自己设备类型，选择arm64或者amd64包下载，不可两个都下载）
 
 amd64机器，下载[leanote-amd64-run.tar.xz](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-amd64-run.tar.xz)文件到amd64设备上
 ```sh
