@@ -2,7 +2,11 @@
 
 ## 第一步：下载arm64的run包
 
-下载leanote-arm64-run.tar.xz文件到arm64设备上
+下载[leanote-arm64-run.tar.xz](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-arm64-run.tar.xz)文件到arm64设备上
+```sh
+# md5sum leanote-arm64-run.tar.xz
+d96894dd084aa60bcb48643c616c561f  leanote-arm64-run.tar.xz
+```
 
 ## 第二步：解压run包
 
