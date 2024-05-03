@@ -1,33 +1,38 @@
-# arm64 架构docker运行环境搭建方法
+# amd64/arm64 架构docker运行环境搭建方法
 
-## 第一步：下载arm64的run包
+### 第一步：下载run包
 
-下载[leanote-arm64-run.tar.xz](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-arm64-run.tar.xz)文件到arm64设备上
+amd64机器，下载[leanote-amd64-run.tar.xz](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-amd64-run.tar.xz)文件到amd64设备上
+```sh
+# md5sum leanote-amd64-run.tar.xz
+95fba7b5f1554ff6720b8efb81c64aa2  leanote-amd64-run.tar.xz
+```
+arm64机器，下载[leanote-arm64-run.tar.xz](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-arm64-run.tar.xz)文件到arm64设备上
 ```sh
 # md5sum leanote-arm64-run.tar.xz
 d96894dd084aa60bcb48643c616c561f  leanote-arm64-run.tar.xz
 ```
 
-## 第二步：解压run包
+### 第二步：解压run包
 
 使用tar命令解压run包
 ```sh
-tar  xf  leanote-arm64-run.tar.xz
+tar  xf  leanote-*-run.tar.xz
 ```
 
-## 第三步：进入run目录，并构建镜像，取名为leanote
+### 第三步：进入run目录，并构建镜像，取名为leanote
 
 ```sh
-cd leanote-arm64-run;
+cd leanote-*-run;
 docker build -t leanote .
 ```
 
-## 第四步：运行leanote容器
+### 第四步：运行leanote容器
 
 ```sh
 docker run -itd --init -p 9000:9000 --restart=always --name leanote -v /etc/localtime:/etc/localtime leanote
 ```
-## 其他事项说明
+### 其他运行事项说明
 
 1. 默认端口使用9000  
 2. leanote容器运行起来后，可以使用地址进行访问（请将127.0.0.1替换为你的IP）：  
