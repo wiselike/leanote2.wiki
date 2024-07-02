@@ -3,6 +3,7 @@
 * [Home](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home)
 * [Docker Deploy Method-docker一键部署方法](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/docker-deploy-method-docker一键部署方法--Linux)
 * [How to build in docker-docker编译环境搭建方法](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/how-to-build-in-docker-docker编译环境搭建方法--Linux)
+* [使用leanote客户端迁移笔记](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/how-to-migrate)
 
 # 备份的wiki目录
 

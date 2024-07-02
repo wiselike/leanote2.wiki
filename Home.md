@@ -11,6 +11,10 @@
 
 + [How to build in docker](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/how-to-build-in-docker-docker编译环境搭建方法--Linux)
 
+# 将现有笔记迁移到leanote-of-unofficial的方法
+
++ [使用leanote客户端迁移笔记](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/how-to-migrate)
+
 # wiki目录
 
 为了便于开发，将两个wiki原始的文档都在这里做了备份。
