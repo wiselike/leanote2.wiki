@@ -3,7 +3,7 @@
 * 这里要先重点感谢“独立观察员”同学，他实现了官方不支持的“笔记的批量导入导出”功能，详见[链接](https://dlgcy.com/leanote-windows-client-v2.8.0/)
 
 基本原理为：
-基于官方，合入了RP(https://github.com/leanote/desktop-app/pull/339)，实现笔记的批量导入导出。
+基于官方，合入了RP([https://github.com/leanote/desktop-app/pull/339](https://github.com/leanote/desktop-app/pull/339))，实现笔记的批量导入导出。
 
 ### 第一步：下载带批量导入导出功能的leanote客户端
 
@@ -18,7 +18,7 @@ c60b06991f491c83349617321f6ec86c  leanote-desktop-windows.7z.002
 ```
 
 
-下载地址2：https://pan.baidu.com/s/1Tbply_DwZhnNwRFo_ZhH8Q?pwd=6666
+下载地址2：[https://pan.baidu.com/s/1Tbply_DwZhnNwRFo_ZhH8Q?pwd=6666](https://pan.baidu.com/s/1Tbply_DwZhnNwRFo_ZhH8Q?pwd=6666)
 ```sh
 sha256sum leanote-desktop-windows_v2.8.0.zip
 6809663135572f532d998a7f026d6a3b2a8ea8126e50864a9b4e94a73831134c  leanote-desktop-windows_v2.8.0.zip
