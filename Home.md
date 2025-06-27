@@ -22,7 +22,7 @@
 ## ctaoist的原始wiki
 
 **将ctaoist的原始wiki，在这里做了备份**
-+ 原始wiki链接为：https://github.com/ctaoist/leanote.wiki.git
++ 原始wiki链接为：https://github.com/ctaoist/leanote/wiki
     * [Home-of-leanote-ctaoist](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home-of-leanote-ctaoist)
     * [leanote-ctaoist-blog-theme-api](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-ctaoist-blog-theme-api)
     * [leanote-install](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Leanote-install)
@@ -30,7 +30,7 @@
 ## leanote的原始wiki
 
 **将leanote的原始wiki，在这里做了备份**
-+ 原始wiki链接为：https://github.com/leanote/leanote.wiki.git
++ 原始wiki链接为：https://github.com/leanote/leanote/wiki
     * [Home-of-leanote-official](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/Home-of-leanote-official)
     * [How-to-develop-leanote-如何开发leanote](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-develop-leanote-如何开发leanote)
     * [How-to-install-leanote-on-Ubuntu?](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/How-to-install-leanote-on-Ubuntu%3F)
