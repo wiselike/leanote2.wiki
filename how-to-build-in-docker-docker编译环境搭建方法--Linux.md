@@ -4,10 +4,10 @@
 
 + amd64设备，请按此步骤：  
 amd64设备，下载leanote_amd64_build.tar.xz文件到设备上  
-[leanote_amd64_build.tar.xz.00](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_amd64_build.tar.xz.00)  
-[leanote_amd64_build.tar.xz.01](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_amd64_build.tar.xz.01)  
-[leanote_amd64_build.tar.xz.02](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_amd64_build.tar.xz.02)  
-[leanote_amd64_build.tar.xz.03](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_amd64_build.tar.xz.03)  
+[leanote_amd64_build.tar.xz.00](https://github.com/wiselike/leanote2/wiki/leanote_amd64_build.tar.xz.00)  
+[leanote_amd64_build.tar.xz.01](https://github.com/wiselike/leanote2/wiki/leanote_amd64_build.tar.xz.01)  
+[leanote_amd64_build.tar.xz.02](https://github.com/wiselike/leanote2/wiki/leanote_amd64_build.tar.xz.02)  
+[leanote_amd64_build.tar.xz.03](https://github.com/wiselike/leanote2/wiki/leanote_amd64_build.tar.xz.03)  
 
 ```sh
 # 文件拼接
@@ -23,10 +23,10 @@ b44a8b0eb78537586e53414886b88a58  leanote_amd64_build.tar.xz.03
 
 + arm64设备，请按此步骤：
 下载leanote_arm64_build.tar.xz文件到arm64设备上  
-[leanote_arm64_build.tar.xz.00](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.00)  
-[leanote_arm64_build.tar.xz.01](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.01)  
-[leanote_arm64_build.tar.xz.02](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.02)  
-[leanote_arm64_build.tar.xz.03](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote_arm64_build.tar.xz.03)  
+[leanote_arm64_build.tar.xz.00](https://github.com/wiselike/leanote2/wiki/leanote_arm64_build.tar.xz.00)  
+[leanote_arm64_build.tar.xz.01](https://github.com/wiselike/leanote2/wiki/leanote_arm64_build.tar.xz.01)  
+[leanote_arm64_build.tar.xz.02](https://github.com/wiselike/leanote2/wiki/leanote_arm64_build.tar.xz.02)  
+[leanote_arm64_build.tar.xz.03](https://github.com/wiselike/leanote2/wiki/leanote_arm64_build.tar.xz.03)  
 
 ```sh
 # 文件拼接
@@ -57,7 +57,7 @@ docker run -it leanote_build  bash
 （请在容器中执行如下命令）  
 
 ```sh
-cd /root/leanote-of-unofficial/;
+cd /root/leanote2/;
 # 仅编译尝试
 make build;
 # 仅重新编译js文件
@@ -84,8 +84,8 @@ apt install vim wget curl less tzdata  net-tools iproute2 iputils-ping locales g
 curl -fsSL https://deb.nodesource.com/setup_8.x |  bash -
 apt-get install -y nodejs
 cd /root;
-git clone https://github.com/wiselike/leanote-of-unofficial.git
-cd /root/leanote-of-unofficial
+git clone https://github.com/wiselike/leanote2.git
+cd /root/leanote2
 export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 npm install
 npm install --global gulp@2.3.0
@@ -102,7 +102,7 @@ git clone https://github.com/wiselike/revel-cmd.git
 cd /root/revel-cmd;
 make;
 cp ~/bin/revel /bin/
-cd /root/leanote-of-unofficial;
+cd /root/leanote2;
 make build
 ```
 3. 打包镜像（退出容器镜像，再执行打包）

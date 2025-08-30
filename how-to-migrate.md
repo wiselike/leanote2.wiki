@@ -8,8 +8,8 @@
 ### 第一步：下载带批量导入导出功能的leanote客户端
 
 下载地址1：  
-[leanote-desktop-windows.7z.001](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-desktop-windows.7z.001)  
-[leanote-desktop-windows.7z.002](https://github.com/wiselike/leanote-of-unofficial-nolicensed/wiki/leanote-desktop-windows.7z.001)   
+[leanote-desktop-windows.7z.001](https://github.com/wiselike/leanote2/wiki/leanote-desktop-windows.7z.001)  
+[leanote-desktop-windows.7z.002](https://github.com/wiselike/leanote2/wiki/leanote-desktop-windows.7z.001)   
 
 ```sh
 # md5sum leanote-desktop-windows.*
