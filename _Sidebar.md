@@ -44,4 +44,4 @@
 
 # Information
 
-* [ChangeLog](https://github.com/wiselike/leanote2/blob/master/README.md)
+* [ChangeLog](https://github.com/wiselike/leanote2/blob/master/Changelog.md)
