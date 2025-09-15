@@ -19,7 +19,7 @@ docker run -itd --init -p 9000:9000 --restart=always --name leanote2 -v /etc/loc
 http://127.0.0.1:9000/
 3. 默认账户：  
 user1 username: admin, password: abc123 (管理员, 只有该用户才有权管理后台, 请及时修改密码)  
-user2 username: demo@leanote.com, password: demo@leanote.com (仅供体验使用)  
+user2 username: demo, password: abc123 (仅供体验使用)  
 4. leanote2数据和配置  
 leanote2的所有数据都在容器里的 /www/leanote 目录里，配置文件在 /www/leanote/src/github.com/wiselike/leanote2/conf/app.conf 中。  
 5. 手动安装自行编译的leanote（编译方法详见[how-to-build-in-docker-docker编译环境搭建方法--Linux](https://github.com/wiselike/leanote2/wiki/how-to-build-in-docker-docker编译环境搭建方法--Linux)）  
