@@ -25,6 +25,22 @@ leanote2的所有数据都在容器里的 /www/leanote 目录里，配置文件�
 5. 手动安装自行编译的leanote（编译方法详见[how-to-build-in-docker-docker编译环境搭建方法--Linux](https://github.com/wiselike/leanote2/wiki/how-to-build-in-docker-docker编译环境搭建方法--Linux)）  
 方法：将编译后的leanote拷贝到运行容器的/www目录下，替换同名文件、文件夹，再重启容器即可。
 
+### 补充强烈建议：使用挂载/www的方式创建容器
+
+使用上面第一步、第二步可以快速搭建服务，但是数据完全保存在容器内部的/www目录内。一旦重建容器，数据就会完全全部丢失。
+为了不丢数据，强烈建议使用挂载/www的方式创建容器
+
+```sh
+# 将容器内的/www目录拷贝出来
+docker cp leanote2:/www /data;
+
+# 删除旧leanote2容器
+docker rm -f leanote2;
+
+# 重新使用挂载/www目录的方式创建新leanote2容器
+docker run -itd --init -p 9000:9000 --restart=always --name leanote2 -v /data:/www -v /etc/localtime:/etc/localtime wiselike2/leanote2
+```
+
 #### 其他补充：上面下载的运行镜像包的手动制作方法
 
 依赖压缩包：  
