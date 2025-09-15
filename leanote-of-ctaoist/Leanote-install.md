@@ -4,7 +4,7 @@
 
 ## 从 2.6 升级
 
-由于略微调整了数据库，升级先需要先运行 [leanote_2.6.1_to_2.7.0.py](https://gist.github.com/ctaoist/981d660fa5e9c853428f794c6603a98f) 更新数据库。
+由于略微调整了数据库，升级先需要先运行 [leanote_2.6.1_to_2.7.0.py](https://github.com/wiselike/leanote2/wiki/leanote-of-ctaoist/leanote_2.6.1_to_2.7.0.py) 更新数据库。
 
 >建议升级前先**备份数据库**，以防万一
 
@@ -14,7 +14,7 @@ python3 leanote_2.6.1_to_2.7.0.py dbhost dbname dbuser dbpasswd
 
 ## 只升级二进制文件
 
-1. 先运行 [leanote_2.6.1_to_2.7.0.py](https://gist.github.com/ctaoist/981d660fa5e9c853428f794c6603a98f) 更新数据库
+1. 先运行 [leanote_2.6.1_to_2.7.0.py](https://github.com/wiselike/leanote2/wiki/leanote-of-ctaoist/leanote_2.6.1_to_2.7.0.py) 更新数据库
 
 2. 在 [Releases 页面](https://github.com/ctaoist/leanote/releases)下载最新版解压，然后：
 
