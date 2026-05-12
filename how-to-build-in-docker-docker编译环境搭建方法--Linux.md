@@ -26,6 +26,26 @@ make gulp;
 make release;
 ```
 
+### (可选)第五步：如果需在容器里运行起来
+
+（在容器内，执行如下命令）  
+
+```sh
+# 安装数据服务
+apt update; apt install mongodb;
+# 启动数据库
+service mongodb start;
+# 安装默认数据
+cd /root/leanote2/mongodb_backup/leanote_install_data;
+mongorestore -h 127.0.0.1 -d leanote --dir .
+# 启动leanote2服务端
+/root/leanote2; ./tmp/run.sh;
+
+# 用浏览器访问web页面 http://${IP}:9000
+# user1 username: admin, password: abc123 (管理员, 只有该用户才有权管理后台)
+# user2 username: demo, password: abc123 (仅供体验使用)
+```
+
 ## 其他补充：上面下载的编译镜像包的手动制作方法
 （可以在运行起来的容器中执行history命令，可以看到镜像的制作命令）  
 1. 创建，并进入容器
